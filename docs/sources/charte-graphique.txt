@@ -1,0 +1,157 @@
+
+===== Couverture =====
+Charte graphique
+Ludic
+Trouver le bon jeu de société, avec les bonnes règles, pour les bonnes personnes.
+Version 1.0 · Octobre 2026
+Étape 1
+Qui est là ?
+6 joueurs
+Débutants
+Experts
+Trouver un jeu
+
+===== Couleurs =====
+02 · Couleurs
+Chaleureux, lisible, joueur
+Rose pâle #FCEBE2 · état sélectionné
+Carte #F3EDE0 · cartes de liste
+Couleurs principales
+Braise
+#E0552D
+Action et sélection : boutons, puces, flèches. Texte blanc dessus à partir de 18 px gras (3,8:1).
+Encre
+#1E2733
+Titres, texte principal, cadre des écrans, bouton principal. 14,7:1 sur Crème.
+Sable
+#E9E1D2
+Fond de page, de slide et de présentation. Le décor, jamais le contenu.
+Crème
+#FFFBF4
+Surfaces : écrans, cartes, champs. Le fond de tout ce qui se lit.
+Couleurs d'accompagnement
+Rouille
+#B9402C
+Petits textes d'accent : « Étape 1 », prix, liens. 5,5:1 sur Crème.
+Corail
+#F7755B
+Accent sur fond Encre, survol, illustrations. 5,5:1 sur Encre.
+Violet
+#7B54B9
+Communauté : pseudos, variantes de règles, badges. 5,5:1 sur Crème.
+Prune
+#4B4453
+Texte secondaire, légendes, sous-titres. 9:1 sur Crème.
+Brume
+#B0A8B9
+Bordures de puces, états désactivés. Jamais pour du texte (2,3:1).
+
+===== Typographie =====
+03 · Typographie
+Une seule famille, des graisses nettes
+Aa
+Inter
+Regular 400 · Medium 500
+Bold 700 · ExtraBold 800
+Repli : system-ui, sans-serif
+Titre d'écran
+48 / 800 / −3 %
+À quoi ça ressemble
+Titre de section
+30 / 800 / −2 %
+Qui est là ?
+Bouton
+18 / 700
+Trouver un jeu
+Titre de carte
+18 / 700
+Just One
+Corps
+16 / 400 / interligne 1,4
+Un jeu d'ambiance coopératif où chacun donne un indice d'un seul mot.
+Légende
+14 / 500 · Prune
+Rapide, du bluff
+Étiquette
+14 / 700 · Rouille
+Étape 1
+Serrer les gros titres
+Au-delà de 28 px, réduire l'interlettrage de 2 à 3 % et garder un interligne de 1,05 à 1,1.
+Pas de capitales courantes
+Phrases en casse normale, sans point final dans les titres. Capitales réservées aux petits intertitres.
+14 px au minimum
+Aucun texte en dessous de 14 px, quel que soit l'écran. Le gras sert à hiérarchiser, pas à souligner.
+
+===== Formes et composants =====
+04 · Formes et composants
+Des formes rondes, des gestes simples
+Boutons
+Trouver un jeu
+C'est parti
+Annuler
+Encre pour l'action principale d'un écran, Braise pour valider ou lancer, contour pour renoncer.
+Puces de filtre
+6 joueurs
+Débutants
+45 min
+Experts
+2 h et +
+Rempli : choisi. Contour : disponible.
+Parcours et communauté
+Étape 2
+par @clem_ludo
+Cartes
+Carte de liste
+Just One
+Top à 6 débutants
+Codenames
+Bien en équipes
+Carte à choisir
+Officielles
+Simplifiées
+par @clem_ludo
+Variante coop
+par @matt
+Écran · 48
+Carte, bouton · 12
+Puce · rond
+Espacements · 4 · 8 · 12 · 16 · 24 · 32 · 48 px
+
+===== Règles d'usage =====
+05 · Règles d'usage
+Doser, contraster, rester simple
+Répartition des couleurs
+60 % · Sable et Crème
+25 % · Encre
+10 %
+5 %
+Braise : actions et sélections. Violet : communauté. Rouille, Corail, Prune et Brume restent des seconds rôles.
+Associations validées
+Aa
+Encre sur Crème
+14,7:1 · tout texte
+Aa
+Prune sur Crème
+9:1 · texte secondaire
+Aa
+Rouille sur Crème
+5,5:1 · petits accents
+Aa
+Violet sur Crème
+5,5:1 · communauté
+Aa
+Corail sur Encre
+5,5:1 · fond sombre
+Aa
+Blanc sur Braise
+3,8:1 · 18 px gras minimum
+À faire
+Un seul bouton Braise par écran, pour l'action qui compte.
+Sable pour le décor, Crème pour tout ce qui se lit.
+Violet uniquement pour ce qui vient de la communauté.
+Des aplats francs, des coins très arrondis, un cadre Encre autour des écrans.
+À éviter
+Braise en texte courant : passer à Rouille.
+Texte blanc de 14 à 16 px sur fond Braise.
+Brume en texte : elle ne sert qu'aux contours et aux états désactivés.
+Dégradés, ombres marquées, deuxième famille de police.

@@ -1,16 +1,47 @@
-# React + Vite
+# Ludik
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Le Letterboxd des jeux de société : trouver le bon jeu pour son groupe, et les règles
+qui vont avec.
 
-Currently, two official plugins are available:
+**Statut** : landing page de la bêta (jalon J3, 31/10/2026). MVP prévu le 18/12/2026.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Démarrer
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the Oxlint configuration
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run lint` | Oxlint |
+| `npm run preview` | Prévisualiser le build |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Structure
+
+```
+src/
+  Landing.tsx                 page d'accueil
+  components/landing/         sections de la landing (TSX)
+  styles/tokens.css           design tokens (charte v1.0)
+  styles/landing.css          styles de la landing
+  index.css                   reset et base
+tsconfig.json                  TypeScript strict, noEmit (gate du build)
+docs/                          documentation distillée (voir docs/README.md)
+AGENTS.md                      contexte pour les agents IA
+```
+
+## Documentation
+
+Tout le contexte produit, design et technique est dans `docs/` :
+périmètre MVP, parcours, charte, recherche utilisateur, décisions.
+Les documents d'origine ne sont pas versionnés.
+
+## Équipe
+
+Egor Gututui (CEO, recherche) · Romain Clément (CTO, développement) ·
+Arthur Demoisson (CFO, modèle économique et partenariats). Équipe Chisinau, Toulon.

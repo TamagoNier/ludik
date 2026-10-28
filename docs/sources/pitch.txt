@@ -1,0 +1,206 @@
+
+=== slide1.xml ===
+ - ludik
+ - Bon… on joue à quoi ?
+
+=== slide2.xml ===
+ - Trouver un jeu qui convient au groupe
+ - 1
+ - Nombre de joueurs, niveau, temps dispo : difficile de savoir quel jeu sortir
+ - 2
+ - Expliquer les règles prend du temps, surtout à des débutants
+ - 3
+ - Les sites actuels filtrent par type ou par durée, pas selon le groupe présent
+ - « Le jeu n'était pas prévu pour autant de personnes […] ça n'avait aucun sens ce qu'on faisait. »
+ - Matthis, 22 ans
+ - Questionnaire (20+ réponses, 18-30 ans) et entretiens, septembre 2026
+ - 02
+
+=== slide3.xml ===
+ - Notre solution : Ludik
+ - Une appli inspirée de Letterboxd, pour les jeux de société
+ - 1
+ - On décrit le groupe
+ - Nombre de joueurs, niveau, temps disponible
+ - 2
+ - Ludik propose des jeux
+ - Avec les avis d'autres groupes du même type
+ - 3
+ - On choisit ses règles
+ - Officielles, simplifiées ou variantes partagées par les joueurs
+ - En plus : notes, avis et listes de jeux (à essayer, déjà joués, ma collection)
+ - La solution
+ - 03
+
+=== slide4.xml ===
+ - Un marché en bonne santé
+ - 587 M€
+ - de jeux de société vendus en France en 2024
+ - 34 M
+ - de boîtes vendues la même année
+ - ~1 000
+ - nouveaux jeux chaque année
+ - Notre cible pour commencer
+ - Les 20-30 ans qui jouent entre amis, plus les ludothèques et les associations. À Toulon d'abord.
+ - Sources : Circana via Made in FR (2024) ; regles-du-jeu.net (nouveautés)
+ - 04
+
+=== slide5.xml ===
+ - Les solutions qui existent déjà
+ - Solution
+ - Base de jeux
+ - Avis
+ - Listes
+ - Règles partagées
+ - BoardGameGeek
+ - Très complète
+ - Oui
+ - Oui
+ - Non
+ - Myludo
+ - Moyenne (FR)
+ - Oui
+ - Oui
+ - Non
+ - Tric Trac
+ - Média
+ - Critiques
+ - Non
+ - Non
+ - Board Game Arena
+ - Jeu en ligne
+ - Peu
+ - Non
+ - Non
+ - Feuille de papier
+ - -
+ - -
+ - -
+ - Dans la boîte
+ - Ludik
+ - Avec tags
+ - Selon le groupe
+ - Oui
+ - Oui, avec l'auteur
+ - Aucune ne permet de partager des règles modifiées, ni de noter un jeu selon le groupe avec qui on joue.
+ - Source : notre état de l'art (LDK-EA-001), septembre 2026
+ - 05
+
+=== slide6.xml ===
+ - Modèle économique
+ - Appli gratuite avec un peu de pub, et trois sources de revenus :
+ - Premium à 2,99 € par mois
+ - Sans pub, statistiques de collection
+ - Éditeurs
+ - Ils paient pour mettre leurs jeux en avant
+ - Boutiques partenaires
+ - Une commission sur les jeux achetés via Ludik
+ - Nos estimations
+ - 100 € / mois
+ - de coûts au départ (hébergement, maintenance)
+ - 35 abonnés
+ - premium suffisent pour les couvrir
+ - 1 200
+ - utilisateurs actifs si 3 % passent premium
+ - Modèle freemium, sur le principe de Letterboxd
+ - 06
+
+=== slide7.xml ===
+ - Nos premiers utilisateurs : en boutique
+ - Des affiches mettant en avant l’application
+ - À Toulon : L'Atanière, La Boutique JCL, King Jouet
+ - Des soirées tests en ludothèque et en association
+ - Plus tard : Instagram, TikTok et les salons
+ - Stratégie d'acquisition
+ - 07
+
+=== slide8.xml ===
+ - Ce que nos entretiens ont changé
+ - 20+
+ - réponses au questionnaire
+ - 3
+ - entretiens longs
+ - 60 %
+ - disent que les règles les freinent
+ - 82 %
+ - comprennent mieux à l'oral
+ - AU DÉPART
+ - On voulait une appli pour expliquer les règles.
+ - CE QU'ON A ENTENDU
+ - Les règles, ça passe si quelqu'un explique bien. Un jeu mal choisi, ça fait arrêter la partie.
+ - NOTRE CHOIX
+ - Le choix du jeu selon le groupe passe en premier. Les règles perso restent en plus.
+ - Source : synthèse de nos interviews, septembre 2026
+ - 08
+
+=== slide9.xml ===
+ - Nos besoins et la suite
+ - Des testeurs
+ - Ludothèques et associations de Toulon
+ - Des boutiques partenaires
+ - Pour installer les QR codes
+ - Un profil design
+ - Il nous manque dans l'équipe
+ - Novembre 2026
+ - Maquette cliquable
+ - Testée par une quinzaine de joueurs
+ - 18 déc. 2026
+ - Première version
+ - Recherche, tags, avis, règles perso
+ - Début 2027
+ - Tests à Toulon
+ - Avec les boutiques et une ludothèque
+ - Mars 2027
+ - Bilan
+ - On garde, on ajuste ou on change
+ - Prochaines étapes
+ - 09
+
+=== slide10.xml ===
+ - L'équipe
+ - Egor Gututui
+ - CEO
+ - Questionnaire et entretiens
+ - Romain Clément
+ - CTO
+ - Conception de l'appli
+ - Arthur Demoisson
+ - CFO
+ - Modèle économique, boutiques
+ - Équipe Chisinau
+ - 10
+
+=== slide11.xml ===
+ - À quoi ça ressemble
+ - Étape 1
+ - Qui est là ?
+ - 6 joueurs
+ - Débutants
+ - 45 min
+ - Experts
+ - 2 h et +
+ - Trouver un jeu
+ - Étape 2
+ - Pour vous
+ - Just One
+ - Top à 6 débutants
+ - Codenames
+ - Bien en équipes
+ - Skull
+ - Rapide, du bluff
+ - Étape 3
+ - Les règles
+ - Officielles
+ - Simplifiées
+ - par @clem_ludo
+ - Variante coop
+ - par @matt
+ - C'est parti
+ - Maquette du parcours
+ - 11
+
+=== slide12.xml ===
+ - ludik
+ - Trouver le bon jeu pour son groupe, et les règles qui vont avec.
+ - Merci ! Vos questions ?
+ - Egor Gututui, Romain Clément, Arthur Demoisson

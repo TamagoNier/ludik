@@ -1,0 +1,885 @@
+                                                                           Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+                  Note de cadrage du projet Ludik
+Application web et mobile pour choisir un jeu de société, partager des avis et publier des règles
+personnalisées.
+
+
+Code du document            LDK-NC-001
+Version                     1.0
+Date                        16/09/2026
+Statut                      Soumis pour validation
+Module                      PP2 / Création et Gestion de PME
+Équipe                      Équipe Chisinau
+Rédacteurs                  Egor GUTUTUI, Romain CLEMENT, Arthur DEMOISSON
+Destinataire                Enseignant référent
+
+
+Suivi des versions
+Version   Date          Auteurs             Contenu
+0.1       10/09/2026    Équipe Chisinau     Business Model Canvas, premiers profils cibles
+0.2       14/09/2026    Équipe Chisinau     Ajout du funnel AARRR, préparation de la présentation PP2
+1.0       16/09/2026    Équipe Chisinau     Rédaction de la note de cadrage complète
+
+
+
+
+                                           Équipe Chisinau - page 1 / 21
+Sommaire
+    1. Contexte du projet
+    2. Enjeux
+    3. Objectifs
+    4. Analyse des besoins
+    5. Solutions techniques envisagées
+    6. Risques
+    7. Gouvernance et pilotage
+    8. Planning, budget et indicateurs
+    9. Conduite du changement
+    10.Conclusion
+    11.Glossaire
+
+
+Liste des tableaux et schémas
+    • Tableau 1 : Profils cibles
+    • Tableau 2 : SWOT du projet
+    • Tableau 3 : Objectifs qualité, coût, délais
+    • Tableau 4 : Indicateurs suivis (AARRR)
+    • Tableau 5 : Solutions existantes
+    • Tableau 6 : Besoins des parties prenantes
+    • Tableau 7 : Priorisation MoSCoW
+    • Tableau 8 : Choix techniques
+    • Tableau 9 : SWOT des risques
+    • Tableau 10 : Registre des risques
+    • Tableau 11 : Sécurité et conformité
+    • Tableau 12 : Comités
+    • Tableau 13 : Matrice RACI
+    • Tableau 14 : Jalons
+    • Tableau 15 : Budget prévisionnel année 1
+    • Tableau 16 : Actions de conduite du changement
+    • Schéma 1 : Funnel AARRR
+    • Schéma 2 : Architecture cible
+    • Schéma 3 : Étapes du projet
+                                                                              Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+1. Contexte du projet
+
+1.1 D'où vient le projet
+Nous sommes trois étudiants ingénieurs et nous jouons tous régulièrement aux jeux de société. Quand
+nous avons dû choisir un sujet pour le module Création et Gestion de PME, nous sommes partis d'un
+constat que nous faisions nous-mêmes à chaque soirée jeux : on passe beaucoup de temps à choisir un
+jeu, à réunir assez de monde et à expliquer les règles, et parfois la partie ne démarre jamais vraiment.
+
+Pour vérifier que ce n'était pas seulement notre ressenti, nous avons interrogé des jeunes de 18 à 30 ans,
+plutôt "geek", joueurs réguliers ou pas. Les trois difficultés qui reviennent le plus souvent sont les mêmes
+que les nôtres :
+
+    • choisir un jeu de société adapté au groupe et au moment ;
+    • trouver des joueurs ;
+    • transmettre les règles, surtout à des débutants.
+
+Le marché du jeu de société est pourtant en pleine forme (festivals, bars à jeux, plusieurs boutiques
+spécialisées rien qu'à Toulon comme L'Atanière, La Boutique JCL ou King Jouet). Le problème n'est pas le
+manque de jeux, c'est plutôt l'inverse : il y en a trop pour s'y retrouver.
+
+Les sites qui existent déjà, BoardGameGeek en tête, sont très complets mais en anglais et assez
+intimidants. Les sites français comme Myludo ou Tric Trac sont plus orientés collection ou actualité. Aucun
+ne permet de créer et de partager des règles personnalisées d'un jeu (version simplifiée pour des enfants,
+version rééquilibrée, variante maison). C'est là que nous voulons nous placer.
+
+
+1.2 La problématique
+En cours, nous avons reformulé le problème sous la forme demandée :
+
+   Comment pouvons-nous simplifier le processus menant à une partie de jeu de société pour les joueurs
+   semi-réguliers, les ludothèques et les associations ?
+
+Notre réponse s'appelle Ludik. Le pitch que nous utilisons entre nous est "le Letterboxd des jeux de société"
+: une grande base de jeux que l'on peut filtrer par tags, sur laquelle les utilisateurs laissent des avis, créent
+des listes, proposent leurs propres tags, et surtout publient des règles personnalisées par jeu.
+
+
+1.3 Environnement du projet
+Sur le plan technique, tout ce dont nous avons besoin existe et est accessible : frameworks web pour faire
+une application installable sur mobile, API de catalogues de jeux (BoardGameGeek en propose une),
+hébergement peu coûteux chez des fournisseurs français.
+
+Sur le plan réglementaire, nous devrons faire attention à trois choses : le RGPD (nous aurons des comptes
+utilisateurs, potentiellement des mineurs), le droit d'auteur (les règles officielles et les visuels appartiennent
+aux éditeurs) et les conditions d'utilisation des API que nous utiliserons pour alimenter la base.
+
+Sur le plan humain, l'équipe est composée de trois personnes à temps partiel, avec un enseignant référent.
+
+                                             Équipe Chisinau - page 3 / 21
+Nous avons autour de nous un vivier de testeurs (camarades de promo, associations de jeux de Toulon,
+ludothèques) et une cible qui a déjà l'habitude des plateformes de notation type Letterboxd ou Senscritique.
+
+
+1.4 Profils cibles
+Nous avons défini en cours deux profils principaux, auxquels nous ajoutons deux profils "structures" issus
+du Business Model Canvas.
+
+Tableau 1 : Profils cibles
+
+Profil               Description                                        Ce qu'il attend de Ludik
+                   Sociable, joue entre amis plus ou moins              Trouver vite le bon jeu pour la
+Étudiant, moins de
+                   régulièrement, caractère un peu geek, très           soirée, lire des avis de gens qui lui
+25 ans
+                   présent sur Instagram et TikTok                      ressemblent
+Jeune actif,         Amateur de jeux vidéo, joue en couple ou en petit Ne pas se tromper à l'achat,
+environ 30 ans       groupe, budget limité                             découvrir des jeux fiables
+                                                                        Adapter les règles au public, gérer
+                     Passionné, accueille des publics très variés
+Ludothécaire                                                            un fonds de plusieurs centaines de
+                     (enfants, seniors, débutants)
+                                                                        jeux
+                                                                       Intégrer rapidement un nouveau
+Association de jeux Joueurs réguliers qui accueillent régulièrement de
+                                                                       joueur sur un jeu, animer la
+de société          nouveaux membres
+                                                                       communauté
+                                                                             Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+2. Enjeux
+
+2.1 Enjeux stratégiques
+Le premier enjeu est de nous différencier. Des bases de jeux, il en existe déjà ; la fonctionnalité de règles
+personnalisées est ce qui fait que Ludik n'est pas un BoardGameGeek de plus. C'est aussi ce qui doit
+donner envie de revenir.
+
+Le deuxième est de commencer petit. Plutôt que de viser tout de suite la France entière, nous voulons
+d'abord construire une communauté locale à Toulon, en nous appuyant sur les boutiques, les associations
+et les salons. Cela rejoint ce que nous avons vu en cours sur les niches : un problème bien précis pour un
+public bien précis, avant d'élargir.
+
+Le troisième est de ne pas développer dans le vide. Nous voulons valider un Problem-Solution Fit puis un
+Product-Market Fit avant d'investir beaucoup de temps de développement (démarche Lean Startup).
+
+
+2.2 Enjeux opérationnels
+Notre ressource clé est la base de jeux (fiches, tags, règles). Il faudra la constituer rapidement et la
+maintenir propre. Comme une bonne partie du contenu viendra des utilisateurs, la modération est un vrai
+sujet : tags farfelus, avis abusifs, règles de mauvaise qualité.
+
+Il faut aussi que nous arrivions à livrer une version utilisable dans le calendrier du module, avec une équipe
+de trois personnes qui ont des cours et des examens à côté.
+
+
+2.3 Enjeux financiers
+Nous n'avons pas de budget. Les coûts fixes (hébergement, nom de domaine) doivent rester très faibles. À
+moyen terme, nous devons montrer qu'au moins une des sources de revenus identifiées dans le BMC
+fonctionne : publicité, mise en avant payante de jeux pour les éditeurs, promotion d'événements avec les
+salons, version premium, affiliation vers les boutiques partenaires.
+
+Le cours sur le prix nous a aussi rappelé que le prix est un signal : si nous proposons un premium, il devra
+raconter quelque chose (pas de pub, statistiques de collection, accès anticipé) et pas seulement débloquer
+des boutons.
+
+
+2.4 Enjeux réglementaires
+    • Respecter le RGPD dès la conception : ne collecter que le nécessaire, permettre la suppression du
+        compte, héberger en Europe.
+    • Ne pas reproduire les règles officielles ni les visuels des éditeurs sans autorisation. Les règles
+        personnalisées publiées restent la propriété de leurs auteurs.
+    • Respecter les conditions d'utilisation des API de catalogues (attribution, quotas, usage non
+        commercial pour certaines).
+
+
+
+
+                                             Équipe Chisinau - page 5 / 21
+2.5 SWOT
+Tableau 2 : SWOT du projet
+
+          Positif                                        Négatif
+          Forces : fonctionnalité différenciante (règles
+                                                          Faiblesses : temps partiel, peu d'expérience
+          perso), équipe motivée qui fait partie de la
+                                                          produit, base vide au démarrage, aucune
+Interne   cible, ancrage local avec des boutiques et
+                                                          notoriété, dépendance à des catalogues tiers
+          associations accessibles, coûts de départ quasi
+                                                          pour l'amorçage
+          nuls
+        Opportunités : marché dynamique, pas de          Menaces : concurrents établis qui pourraient
+        leader francophone sur le partage de variantes   copier la fonctionnalité, risques juridiques (droit
+Externe de règles, éditeurs et boutiques en recherche    d'auteur, CGU d'API), dérives de contenu
+        de visibilité, habitudes de notation déjà        communautaire, désintérêt si la valeur n'est pas
+        présentes chez la cible                          visible tout de suite
+                                                                              Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+3. Objectifs
+
+3.1 Objectifs qualité, coût, délais
+Nous avons essayé de formuler chaque objectif de façon SMART, avec un indicateur et une date. Les dates
+sont celles de notre planning prévisionnel (section 8) et pourront bouger selon le calendrier du module.
+
+Tableau 3 : Objectifs qualité, coût, délais
+
+Axe        Objectif                                    Indicateur et cible                                Échéance
+        Avoir une base de jeux suffisante pour
+Qualité que la recherche soit utile à l'ouverture      Au moins 2 000 fiches taguées                      31/01/2027
+        de la bêta
+                                                       Temps médian de recherche inférieur à 2
+           Permettre de trouver un jeu adapté en
+Qualité                                                min, satisfaction supérieure ou égale à 28/02/2027
+           moins de deux minutes
+                                                       4/5 lors des tests
+           Garder un contenu communautaire             Moins de 5 % de contenus signalés non              En continu dès
+Qualité
+           fiable                                      traités sous 72 h                                  la bêta
+                                                       Dépenses réelles de l'année 1 inférieures
+Coût       Rester dans un budget étudiant                                                        30/06/2027
+                                                       ou égales à 600 €
+                                                       Au moins 2 partenariats signés
+Coût       Valider un premier flux de revenus                                                             30/04/2027
+                                                       (boutique, éditeur ou salon)
+           Mettre en ligne une landing page avec
+Délais                                                 Page publiée                                       31/10/2026
+           formulaire d'intérêt
+Délais     Livrer un MVP fonctionnel                   Recette validée en comité de pilotage              18/12/2026
+           Ouvrir une bêta publique et avoir une       300 comptes actifs (au moins une action
+Délais                                                                                                    31/03/2027
+           première base d'utilisateurs                par mois)
+
+
+3.2 Indicateurs de suivi
+Nous reprenons le funnel AARRR construit en cours. Chaque étape a son indicateur.
+
+Schéma 1 : Funnel AARRR
+
+Étape         Question                 Leviers prévus
+                                       Instagram et TikTok (contenus "quel jeu choisir", classements),
+              Comment le client
+Acquisition                            présence en salons, partenariats avec les boutiques, bouche à oreille,
+              nous découvre ?
+                                       SEO et landing page
+                                       Inscription rapide puis choix immédiat de tags et de jeux favoris (comme
+              Comment le faire         Letterboxd), suggestions dès les premiers tags, incitation à noter un
+Activation
+              passer à l'action ?      premier jeu, mise en avant d'une règle alternative originale comme effet
+                                       de découverte
+                                       Notifications sur les jeux suivis, listes à enrichir (envie de jouer, déjà
+              Comment le faire
+Rétention                              joué, collection), mises à jour régulières, actus des événements
+              revenir ?
+                                       partenaires, nouvelles règles à tester
+              Comment le
+                                       Partage facile des listes et règles sur les réseaux, crédit visible à
+Referral      transformer en
+                                       l'auteur d'une règle, parrainage, badges de contributeur
+              ambassadeur ?
+              Comment le faire         Premium sans publicité, mise en avant payante pour les éditeurs,
+Revenue
+              acheter davantage ?      fonctionnalités avancées, affiliation vers les boutiques
+
+                                              Équipe Chisinau - page 7 / 21
+Tableau 4 : Indicateurs suivis (AARRR)
+
+Étape         Indicateur                                                  Cible fin de bêta (mars 2027)
+              Visiteurs uniques par mois, taux de conversion visiteur
+Acquisition                                                               3 000 visiteurs, 10 % de conversion
+              vers inscrit
+              Part des inscrits ayant choisi 3 tags et noté un jeu dans
+Activation                                                                60 %
+              les 24 h
+Rétention     Utilisateurs encore actifs 30 jours après inscription       35 %
+                                                                          0,3 par utilisateur, 200 partages par
+Referral      Invitations envoyées par utilisateur, partages sociaux
+                                                                          mois
+Revenue       Partenaires payants, conversion premium                     2 partenaires, 2 % de conversion
+Concernant le retour sur investissement : avec moins de 600 € de coûts annuels, deux partenariats de mise
+en avant à 300 € par an ou une trentaine d'abonnés premium à 2,99 € par mois suffisent à équilibrer. Mais
+pour la première année, ce que nous cherchons surtout à "gagner", c'est la preuve que le produit intéresse
+des gens (données d'usage, verbatims), ce qui conditionnera la suite.
+                                                                                Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+4. Analyse des besoins
+
+4.1 Ce qui existe déjà
+Tableau 5 : Solutions existantes
+
+Solution                  Points forts                                    Limites par rapport à notre besoin
+                          La base la plus complète au monde,              En anglais, interface dense et vieillissante,
+BoardGameGeek
+                          API publique                                    difficile pour un débutant
+                          Francophone, gestion de collection,             Peu de personnalisation, pas de règles
+Myludo
+                          communauté                                      alternatives
+Tric Trac                 Actualité et critiques en français              Orienté média, peu d'outils personnels
+                                                                          Ne traite pas le jeu physique ni
+Board Game Arena          Jeu en ligne, très grosse audience
+                                                                          l'apprentissage des règles
+Letterboxd (notre         Onboarding très bien pensé, listes,
+                                                                          Cinéma uniquement
+inspiration)              partage social, premium
+Côté infrastructure, nous partons de zéro. Nous avons nos ordinateurs, des comptes GitHub et des outils
+gratuits (Figma, Discord, Obsidian pour la documentation).
+
+
+4.2 Besoins des parties prenantes
+Tableau 6 : Besoins des parties prenantes
+
+Partie prenante               Rôle                     Besoins
+Utilisateurs (joueurs,
+                                                       Trouver un jeu vite, avis fiables, listes personnelles, règles
+ludothécaires,                Bénéficiaires
+                                                       adaptées à leur public, partage facile
+associations)
+                                                 Respect du calendrier, livrables documentés, démarche
+Enseignant référent           Maîtrise d'ouvrage entrepreneuriale visible (BMC, AARRR, validation du
+                                                 marché)
+                                                       Technologies que nous maîtrisons ou pouvons apprendre
+Équipe Chisinau               Maîtrise d'œuvre
+                                                       vite, périmètre clair, répartition des tâches
+                              Partenaires et
+Boutiques, éditeurs, salons                            Visibilité ciblée, statistiques d'audience, simplicité
+                              futurs clients
+Hébergeur, fournisseurs
+                              Prestataires             Respect des CGU et des quotas
+d'API
+
+
+4.3 Exigences et priorisation
+Nous avons classé les exigences par type (fonctionnelle, non fonctionnelle, technique, opérationnelle) et
+priorisé avec la méthode MoSCoW. Le MVP de décembre ne contiendra que les "Must".
+
+Tableau 7 : Priorisation MoSCoW
+
+Réf. Exigence                                                            Type                Priorité
+      Base de jeux alimentée depuis des catalogues
+F01                                                                      Fonctionnelle       Must
+      existants, complétée à la main
+      Recherche et filtres par tags (durée, nombre de joueurs,
+F02                                                            Fonctionnelle                 Must
+      âge, complexité, ambiance)
+
+                                               Équipe Chisinau - page 9 / 21
+Réf. Exigence                                                    Type             Priorité
+      Compte utilisateur avec onboarding rapide (choix de
+F03                                                              Fonctionnelle    Must
+      tags et jeux favoris)
+      Notes et avis, avec retour d'expérience par configuration
+F04                                                             Fonctionnelle     Must
+      de groupe (à 2, à 5, avec des enfants...)
+      Création et publication de règles personnalisées par jeu,
+F05                                                             Fonctionnelle     Must
+      avec le nom de l'auteur
+      Listes personnelles (envie de jouer, déjà joué,
+F06                                                              Fonctionnelle    Must
+      collection)
+      Modération : signalement, file de traitement, validation
+F07                                                              Fonctionnelle    Must
+      des tags
+F08 Tags proposés par la communauté                              Fonctionnelle    Should
+      Recommandation selon le contexte ("ce soir, 4 joueurs,
+F09                                                              Fonctionnelle    Should
+      45 minutes")
+F10 Notifications sur les jeux suivis                            Fonctionnelle    Should
+F11 Partage sur les réseaux sociaux, badges contributeurs        Fonctionnelle    Should
+F12 Section actualités et événements des partenaires             Fonctionnelle    Could
+F13 Offre premium (sans pub, statistiques, export)               Fonctionnelle    Could
+F14 Liens d'affiliation vers les boutiques partenaires           Fonctionnelle    Could
+      Mise en relation entre joueurs pour organiser des                           Won't pour la v1 (voir
+F15                                                              Fonctionnelle
+      parties                                                                     remarque ci-dessous)
+      Réponse des recherches en moins de 500 ms dans 95          Non
+N01                                                                               Must
+      % des cas                                                  fonctionnelle
+      Interface responsive pensée mobile d'abord,                Non
+N02                                                                               Should
+      accessibilité RGAA AA visée                                fonctionnelle
+                                                                 Non
+N03 Disponibilité de 99 % hors maintenance                                        Should
+                                                                 fonctionnelle
+      Authentification sécurisée (mots de passe hachés,
+T01                                                              Technique        Must
+      connexion Google en option)
+T02 API REST documentée pour séparer le front du back            Technique        Must
+T03 Déploiement en conteneurs avec intégration continue          Technique        Should
+      Sauvegardes quotidiennes chiffrées et restauration
+T04                                                              Technique        Must
+      testée
+O01 Charte graphique                                             Opérationnelle   Must
+O02 Charte communautaire et procédure de modération              Opérationnelle   Must
+O03 Documentation utilisateur et FAQ                             Opérationnelle   Should
+Remarque sur F15 : "trouver des joueurs" est l'une des trois difficultés remontées par notre enquête, mais le
+BMC ne prévoit pas de fonctionnalité dédiée. Nous avons choisi de ne pas la traiter dans la première
+version, parce que cela demande une masse d'utilisateurs que nous n'aurons pas au début. Elle sera
+réétudiée pour une v2 une fois la communauté installée.
+                                                                            Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+5. Solutions techniques envisagées
+Les choix ci-dessous sont ceux que nous proposons. L'un des objectifs fixés en PP2 étant justement de
+"trouver les technologies", ils seront discutés et validés au premier comité de pilotage.
+
+
+5.1 Technologies
+Tableau 8 : Choix techniques
+
+Couche            Choix                                    Pourquoi
+                                                           Une seule base de code pour le web et le mobile,
+                  Progressive Web App en React             installable sur téléphone, et c'est dans la continuité
+Front
+                  avec TypeScript                          de ce que nous avons appris (HTML, CSS,
+                                                           JavaScript)
+                  Node.js avec NestJS, API REST            Même langage que le front, structure en modules qui
+Back
+                  documentée                               nous permet de découper proprement
+Base de                                                    Fiable, gère bien les relations entre jeux, tags, règles
+                  PostgreSQL
+données                                                    et utilisateurs, recherche plein texte intégrée
+                                                           Recherche instantanée tolérante aux fautes, filtres
+Moteur de
+                  Meilisearch                              par facettes, c'est le cœur de l'expérience "trouver
+recherche
+                                                           vite"
+Cache et tâches                                            Cache des requêtes fréquentes, file pour les imports
+                Redis
+de fond                                                    et les notifications
+                  Connecteur vers l'API
+Alimentation de                                            Pour démarrer avec une base remplie, en respectant
+                  BoardGameGeek plus saisie
+la base                                                    les conditions d'utilisation
+                  manuelle et communautaire
+                  VPS chez OVHcloud ou Scaleway, Données en France (RGPD), prix bas, offres
+Hébergement
+                  conteneurs Docker              étudiantes
+Qualité et        GitHub, GitHub Actions, ESLint,
+                                                           Pour déployer souvent sans casser ce qui marche
+déploiement       tests unitaires et de bout en bout
+                                                           Pour faire la charte graphique et tester des
+Design            Figma
+                                                           maquettes cliquables avant de coder
+Statistiques      Matomo auto-hébergé ou Plausible Suivre les indicateurs AARRR sans cookies tiers
+
+
+5.2 Architecture
+Schéma 2 : Architecture cible
+
+Élément                 Rôle                                                            Échange avec
+Application PWA
+                        Interface utilisateur web et mobile                             API REST en HTTPS
+(React)
+                        Logique métier : comptes, jeux, tags, règles, avis,             PostgreSQL, Meilisearch,
+API REST (NestJS)
+                        listes, modération                                              Redis
+PostgreSQL              Stockage des données métier                                     API
+Meilisearch             Index de recherche des jeux, reconstruit depuis la base API
+Redis                   Cache et files de tâches                                        API
+Connecteurs             Imports planifiés depuis BoardGameGeek et saisie
+                                                                                        PostgreSQL
+catalogues              manuelle
+
+
+                                           Équipe Chisinau - page 11 / 21
+Nous partons sur un monolithe modulaire : une seule application back déployée, mais organisée en
+modules indépendants (jeux, règles, communauté, partenaires). C'est suffisant pour le MVP et cela
+n'empêche pas de sortir plus tard la recherche ou les notifications dans des services séparés si la charge le
+justifie.
+
+
+5.3 Sécurité, montée en charge, maintenance
+Pour la sécurité : HTTPS partout, mots de passe hachés avec Argon2, jetons de session de courte durée,
+validation de toutes les entrées, protections classiques contre XSS et CSRF, et journalisation des actions
+de modération.
+
+Pour la montée en charge : les conteneurs sont sans état, la base et l'index de recherche sont séparés,
+Redis absorbe les requêtes répétitives. Si besoin nous pourrons ajouter des réplicas de lecture
+PostgreSQL.
+
+Pour la maintenance : chaque sprint de deux semaines garde du temps pour corriger les bugs remontés.
+Les mises à jour régulières intégrant les demandes des utilisateurs font partie de notre stratégie de
+rétention. Le support passera par une adresse mail et un serveur Discord.
+
+
+5.4 Validation
+Les choix techniques et les maquettes seront présentés au comité de pilotage de lancement, puis les
+maquettes seront testées avec notre panel d'utilisateurs avant de commencer le développement lourd.
+                                                                              Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+6. Risques
+
+6.1 SWOT orienté risques
+Tableau 9 : SWOT des risques
+
+          Positif                                                Négatif
+          Ce qui nous protège : une seule stack                  Ce qui nous fragilise : disponibilité limitée
+          (TypeScript) donc moins de dispersion, une             pendant les périodes d'examens, compétences
+Interne
+          petite équipe qui décide vite, des sprints courts      sécurité et modération à renforcer, chaque
+          qui font remonter les problèmes tôt                    membre porte un domaine à lui seul
+        Ce qui peut nous aider : outils open source              Ce qui peut nous nuire : changement des CGU
+Externe matures, enseignant référent et réseau local             d'une API tierce, litige avec un éditeur, attaque ou
+        pour arbitrer, communauté prête à contribuer             fuite de données, réaction d'un concurrent
+
+
+6.2 Registre des risques
+Tableau 10 : Registre des risques (probabilité et impact notés de 1 à 4)
+
+Réf. Catégorie        Risque                          P I Criticité Mesures
+                      Retard lié aux cours et                            Sprints courts, périmètre MVP strict, point
+R01 Planning                                          3 3 9
+                      examens                                            hebdomadaire
+                      Périmètre qui gonfle en                            MoSCoW validé en COPIL, toute nouvelle
+R02 Gestion                                           3 3 9
+                      cours de route                                     idée passe par le backlog
+                      Réutilisation de contenus                          Charte de publication, résumés plutôt que
+R03 Juridique         éditeurs (règles officielles,   2 4 8              copies, retrait sur demande, prise de
+                      visuels)                                           contact avec les éditeurs
+                                                                         Registre des traitements, données
+R04 Juridique         Non-conformité RGPD             2 4 8              minimales, politique de confidentialité,
+                                                                         hébergement en UE
+                      Dépendance à l'API
+                                                                         Base locale à nous, imports incrémentaux,
+R05 Technique         BoardGameGeek (quotas, 3 2 6
+                                                                         saisie manuelle et communautaire
+                      CGU)
+                                                                         Argon2, jetons courts, double
+                      Compromission de
+R06 Sécurité                                    2 4 8                    authentification pour les administrateurs,
+                      comptes, fuite de données
+                                                                         sauvegardes chiffrées
+                      Contenus abusifs, spam,                            Validation des règles avant publication au
+R07 Communauté                                   3 3 9
+                      règles de mauvaise qualité                         début, signalement, système de réputation
+                                                                         Landing page et enquête avant de coder,
+                      Personne ne vient (base                            partenariats locaux, contenu d'amorçage
+R08 Marché                                            3 4 12
+                      vide, valeur pas perçue)                           produit par l'équipe, effet de découverte
+                                                                         dès l'inscription
+                                                                         Documentation, revues de code croisées,
+                      Départ ou indisponibilité
+R09 Humain                                            2 3 6              pas de domaine connu d'une seule
+                      d'un membre
+                                                                         personne
+                                                                         Coûts fixes sous 50 € par mois, offres
+                      Pas de revenus,
+R10 Financier                                         2 2 4              étudiantes, partenariats gratuits contre
+                      hébergement non couvert
+                                                                         visibilité
+Le risque le plus critique est clairement R08. C'est pour cela que la landing page et le questionnaire arrivent
+avant le développement dans notre planning.
+
+
+                                             Équipe Chisinau - page 13 / 21
+6.3 Sécurité et conformité
+Tableau 11 : Sécurité et conformité
+
+Référentiel       Ce que nous appliquons
+                  Registre des traitements, base légale claire (consentement ou contrat), données réduites
+RGPD              au minimum (email, pseudo), export et suppression du compte en autonomie, contrat de
+                  sous-traitance avec l'hébergeur, statistiques sans traceur tiers
+Guide             Mots de passe robustes et hachés, double authentification pour les administrateurs,
+d'hygiène         dépendances mises à jour (Dependabot), environnements de développement, test et
+ANSSI             production séparés, journaux
+RGS et       TLS 1.2 minimum, en-têtes de sécurité (CSP, HSTS), protections contre injections, XSS et
+OWASP Top 10 CSRF, limitation de débit sur l'API, revue de sécurité avant chaque version majeure
+
+
+6.4 Continuité et reprise d'activité
+Sauvegarde quotidienne chiffrée de PostgreSQL, conservée 30 jours sur un stockage séparé. L'index
+Meilisearch se reconstruit depuis la base, il n'a pas besoin d'être sauvegardé. Objectifs : perte de données
+maximale de 24 heures, remise en service en moins de 4 heures.
+
+Pour la reprise, l'infrastructure est décrite en code (Docker Compose et scripts), ce qui permet de
+redéployer sur un nouveau serveur. Nous testerons cette procédure au moins une fois par semestre.
+
+Pour la continuité, nous prévoyons un mode dégradé en lecture seule (consulter les fiches et les règles
+reste possible même si l'écriture est indisponible) et une page de statut.
+
+
+6.5 Supervision
+     • Disponibilité : Uptime Kuma avec alertes sur Discord.
+     • Erreurs applicatives : Sentry sur le front et le back.
+     • Métriques et journaux : Grafana avec Prometheus et Loki sur le serveur.
+     • Indicateurs AARRR : tableau de bord Matomo.
+                                                                               Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+7. Gouvernance et pilotage
+
+7.1 Méthode
+Nous suivons une logique Lean Startup, c'est-à-dire lancer vite une version minimale, mesurer, apprendre
+et corriger. Une phrase du cours résume bien l'état d'esprit : "si tu n'as pas honte au lancement de ton
+produit, c'est que tu le lances beaucoup trop tard".
+
+Concrètement nous travaillons en Scrum avec des sprints de deux semaines, un backlog priorisé selon le
+MoSCoW, une revue et une rétrospective à chaque fin de sprint. Côté technique, intégration et déploiement
+continus pour livrer souvent.
+
+Schéma 3 : Étapes du projet
+
+Étape                 Période                   Ce que nous cherchons à valider
+Problem-Solution      Septembre à octobre Que le problème est réel et que notre solution intéresse
+Fit                   2026                (enquête, profils, BMC, landing page)
+                      Novembre 2026 à           Que des gens utilisent vraiment le produit et reviennent (MVP,
+Product-Market Fit
+                      mars 2027                 bêta, indicateurs AARRR, verbatims)
+                                                Que le modèle peut grandir (partenariats, premium, extension
+Scaling Up            À partir d'avril 2027
+                                                hors Toulon)
+
+
+7.2 Comités
+Tableau 12 : Comités
+
+Comité             Qui                        Quand                            Pour quoi
+COPIL              Enseignant référent et     À chaque jalon, environ          Valider les livrables, arbitrer le
+(pilotage)         l'équipe                   tous les mois                    périmètre et les gros risques
+                                              Chaque semaine, 30               Avancement du sprint, blocages,
+COSUI (suivi)      L'équipe
+                                              minutes                          replanification
+COUTIL             5 à 8 testeurs et un       À la fin des sprints clés        Tests utilisateurs, retours,
+(utilisateurs)     membre de l'équipe         (maquettes, MVP, bêta)           priorisation
+CODIR                                                                          Décisions de fond : statut juridique,
+                   Les trois fondateurs       Chaque trimestre
+(direction)                                                                    partenariats, modèle de revenus
+
+
+7.3 Répartition des rôles
+Tableau 13 : Matrice RACI (R réalise, A approuve, C consulté, I informé)
+
+                                                                               Back et
+                         Enseignant       Coordination           Front
+Activité                                                                       données          Testeurs Partenaires
+                         (MOA)            projet (Arthur)        (Romain)
+                                                                               (Egor)
+Note de cadrage          A                R                      R             R                I
+Choix techniques         I                A                      R             R
+Charte graphique et
+                         I                A                      R             C                C
+maquettes
+Base de jeux et
+                         I                A                      C             R                C             I
+imports
+
+
+                                              Équipe Chisinau - page 15 / 21
+                                                                            Back et
+                         Enseignant       Coordination         Front
+Activité                                                                    données         Testeurs Partenaires
+                         (MOA)            projet (Arthur)      (Romain)
+                                                                            (Egor)
+Développement front I                     A                    R            C
+Développement back I                      A                    C            R
+Règles
+personnalisées et        I                A                    R            R               C
+modération
+Tests utilisateurs       I                R                    C            C               R
+Landing page et
+                         I                R                    C            I               I           C
+réseaux sociaux
+Partenariats
+boutiques, salons,       C                R                    I            I                           C
+éditeurs
+Sécurité, RGPD,
+                         I                A                    C            R
+sauvegardes
+Recette des jalons       A                R                    C            C               C
+Cette répartition répond à l'objectif PP2 "diviser le travail et répartir les tâches". Elle reste indicative : en
+pratique nous ferons tous un peu de tout, mais chacun est référent sur son domaine.
+                                                                             Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+8. Planning, budget et indicateurs
+
+8.1 Jalons
+Tableau 14 : Jalons (dates prévisionnelles, à ajuster avec le calendrier du module)
+
+Jalon           Date      Livrables                                                                 Étape
+                16/09/2                                                                             Problem-Solution
+J0 Cadrage              Cette note, BMC, AARRR, profils
+                026                                                                                 Fit
+                30/09/2 COPIL de validation, backlog, dépôt Git, environnement de                   Problem-Solution
+J1 Lancement
+                026     développement                                                               Fit
+                16/10/2 Charte graphique, maquettes Figma testées avec les                          Problem-Solution
+J2 Design
+                026     utilisateurs                                                                Fit
+                        Landing page avec formulaire (style de jeu, jeux de rôle et de
+                31/10/2                                                                             Problem-Solution
+J3 Prototype            figurines, budget annuel, revenus), premiers contacts
+                026                                                                                 Fit
+                        boutiques
+                18/12/2 Recherche par tags, au moins 1 000 fiches, comptes, avis,
+J4 MVP alpha                                                                                        Product-Market Fit
+                026     listes, règles perso, modération de base
+J5 Bêta         31/01/2 2 000 fiches, notifications, tags communautaires, tests et
+                                                                                                    Product-Market Fit
+fermée          027     corrections
+J6 Bêta         28/02/2 Ouverture, campagne réseaux sociaux, présence sur un salon
+                                                                                                    Product-Market Fit
+publique        027     local
+                31/03/2 Analyse des indicateurs et des verbatims, décision continuer
+J7 Bilan                                                                                            Product-Market Fit
+                027     ou pivoter, deux partenariats
+J8 Version      30/04/2 Section événements, premium si validé, affiliation, choix du
+                                                                                                    Scaling Up
+1.0             027     statut juridique
+J9              Juin
+                          Dossier final, démonstration, bilan
+Soutenance      2027
+
+
+8.2 Ressources et budget
+En temps : trois personnes à environ 6 heures par semaine sur 36 semaines, soit à peu près 650 heures. Si
+on les valorise à 25 € de l'heure cela représente 16 000 €, mais c'est un coût interne, pas une dépense.
+
+Tableau 15 : Budget prévisionnel année 1
+
+Poste                                           Estimation Remarque
+Nom de domaine                                  15 à 30 €       Par an
+VPS (4 vCPU, 8 Go) et stockage des
+                                                300 à 420 € 25 à 35 € par mois, offres étudiantes possibles
+sauvegardes
+Outils (Figma, Sentry, mail)                    0 à 100 €       Versions gratuites ou éducation
+Communication (impressions, visuels pour
+                                                50 à 100 €
+les salons)
+                                                                Modèles en ligne, création de société repoussée
+Juridique (CGU, statut)                         0 à 200 €
+                                                                après le bilan
+                                                                Objectif : rester sous 600 € hors création de
+Total                                           400 à 850 €
+                                                                société
+Concernant le statut, nous restons en mode projet sans structure jusqu'au bilan de mars. Si les résultats
+
+                                            Équipe Chisinau - page 17 / 21
+sont bons, une SAS à trois associés est la forme la plus adaptée (souplesse, répartition du capital, choix
+entre dividendes et salaire). La micro-entreprise vue en cours ne convient qu'à une personne seule.
+
+
+8.3 Suivi des indicateurs
+Le tableau de bord AARRR (tableau 4) est mis à jour à chaque fin de sprint. Des audits de performance
+sont prévus aux jalons J4, J6 et J8 : temps de réponse, score Lighthouse supérieur à 90, taux d'erreur
+inférieur à 1 %. Le budget est revu à chaque COPIL et le retour sur investissement est évalué au bilan de
+mars puis à la soutenance.
+                                                                            Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+9. Conduite du changement
+Ludik demande aux utilisateurs de changer une habitude : au lieu de garder leurs variantes de règles pour
+eux (ou dans un classeur, comme nous l'a dit une ludothécaire), ils les publient et en adoptent d'autres.
+Cela ne se fera pas tout seul.
+
+Tableau 16 : Actions de conduite du changement
+
+Cible              Résistances attendues                    Ce que nous prévoyons
+                                                            Inscription en moins de deux minutes, import de
+                   Habitude de BoardGameGeek ou
+                                                            collection, règle alternative mise en avant dès
+Joueurs            Myludo, effort de créer du contenu,
+                                                            l'arrivée, badges et nom de l'auteur visible, contenu
+                   impression de vide au début
+                                                            d'amorçage écrit par l'équipe
+                                                       Ateliers pour saisir leurs variantes avec eux,
+Ludothèques et     Manque de temps, outils papier déjà
+                                                       comptes "structure", mise en avant de leurs
+associations       en place
+                                                       événements
+                                                            Offre de lancement gratuite contre visibilité,
+Boutiques,
+                   Doute sur l'audience, coût               statistiques d'audience transparentes, présence
+éditeurs, salons
+                                                            physique sur les salons
+                   Montée en compétence sur NestJS, Travail en binôme, revues de code, documentation
+Nous-mêmes
+                   la modération et le RGPD         partagée, rétrospectives
+Pour la communication, nous nous appuyons sur les leviers d'acquisition du AARRR : comptes Instagram et
+TikTok, newsletter mensuelle aux inscrits de la landing page, un ou deux salons locaux, référencement des
+fiches de jeux.
+
+Pour la formation, nous prévoyons un guide utilisateur court, une vidéo "publier ma première règle", une
+FAQ, une charte communautaire et un guide pour les modérateurs.
+
+
+
+
+                                           Équipe Chisinau - page 19 / 21
+10. Conclusion
+Ludik part d'un problème que nous vivons et que notre enquête a confirmé : choisir un jeu, réunir des
+joueurs et transmettre les règles prend trop de temps. Nous y répondons par une base de jeux filtrable, une
+communauté qui note et organise, et une fonctionnalité que personne ne propose aujourd'hui, les règles
+personnalisées.
+
+Le modèle économique s'appuie sur plusieurs sources (publicité, mise en avant payante, événements,
+premium, affiliation), la stack proposée est cohérente et peu coûteuse, la gouvernance est légère et
+adaptée à une équipe de trois. Les principaux risques, en premier lieu celui de ne pas trouver son public,
+sont identifiés et nous avons organisé le planning pour les traiter tôt.
+
+Nous demandons donc la validation de ce cadrage et le lancement de la phase Problem-Solution Fit (jalons
+J1 à J3), avec un MVP limité aux exigences Must et une décision formelle de poursuite ou de pivot au bilan
+de mars 2027.
+
+Prochaines étapes :
+
+    1. COPIL de lancement le 30/09/2026 : validation de cette note, des choix techniques et des rôles.
+    2. Ouverture du dépôt Git, du backlog et de l'environnement de développement dans la semaine du
+        21/09.
+    3. Charte graphique et maquettes Figma présentées aux testeurs le 16/10.
+    4. Landing page et nouveau questionnaire en ligne pour le 31/10.
+    5. Premiers rendez-vous avec L'Atanière, La Boutique JCL et King Jouet Toulon.
+                                                                            Projet Ludik - Note de cadrage - LDK-NC-001 v1.0
+
+
+
+
+11. Glossaire
+Terme                     Définition
+                          Acquisition, Activation, Rétention, Referral, Revenue : les cinq étapes du
+AARRR
+                          parcours client vues en cours
+                          Business Model Canvas, description en neuf blocs de la façon dont l'entreprise
+BMC
+                          crée, fournit et capture la valeur
+COPIL, COSUI, COUTIL,
+                      Comités de pilotage, de suivi, utilisateurs et de direction
+CODIR
+JdS                       Jeu de société
+Lean Startup              Lancer rapidement une version minimale puis itérer à partir de ce qu'on mesure
+MOA / MOE                 Maîtrise d'ouvrage (celui qui commande) / maîtrise d'œuvre (celui qui réalise)
+MoSCoW                    Priorisation en Must, Should, Could, Won't
+MVP                       Minimum Viable Product, la version minimale utilisable du produit
+PMF                       Product-Market Fit, adéquation entre le produit, son marché et son prix
+                          Progressive Web App, application web installable qui se comporte comme une
+PWA
+                          application mobile
+RACI                      Qui réalise, approuve, est consulté, est informé
+RGPD                      Règlement général sur la protection des données
+SAS                       Société par actions simplifiée
+SMART                     Spécifique, Mesurable, Atteignable, Pertinent, Temporel
+SWOT                      Forces, faiblesses, opportunités, menaces
+
+
+
+
+                                           Équipe Chisinau - page 21 / 21
+

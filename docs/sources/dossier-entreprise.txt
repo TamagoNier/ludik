@@ -1,0 +1,189 @@
+Equipe : Ludik
+Egor GUTUTUI
+Romain CLEMENT
+Arthur DEMOISSON
+Synthèse des Documents
+9/9/26
+Nombre de mots ( Interviews Exclus ) : 1507
+Nombre de mots ( Interviews Inclus ) : 2895
+# Présentation : Ludik
+Ludik est un projet d'application web et mobile dédié à l'univers des jeux de société, pensé sur le modèle du réseau social culturel Letterboxd. L'ambition de l'équipe est de proposer un outil qui aide un groupe de joueurs à trouver le jeu de société parfait pour leur session en cours. L'objectif principal est de fluidifier l'expérience ludique en éliminant les frictions liées au choix du jeu avant même que la partie ne commence. 
+# Point de départ
+Notre hypothèse initiale portait sur la difficulté que des joueurs réguliers ou non pouvaient rencontrer lors de leurs différentes parties ou en préambule d’une partie. Ces problèmes peuvent avoir diverses origines, que ce soit les autres joueurs, l’ergonomie de certains jeux ou la difficulté de transmission des règles de ces jeux. Afin de trouver la problématique la plus cruciale autour des jeux de société, nous avons interrogé un panel de plus de 20 personnes sur leurs habitudes et leurs griefs autour des jeux de société. 
+# Nos Cibles
+Nos cibles sont des jeunes actifs de notre entourage, ayant entre 20 et 30 ans avec un caractère “geek”, travaillant et ayant une vie sociale et ayant un intérêt plus ou moins grand pour le jeu de société. 
+# Personnes Interrogées
+A travers un formulaire en ligne, nous avons pu recueillir les avis de plus de 20 personnes allant d’un entourage proche au lointain. L'objectif étant de comprendre leur fréquence d’achat, leurs rythmes de jeu, avec qui, pour finir avec les différents obstacles qu’ils peuvent rencontrer. Parmi ces personnes, on peut noter quelques profils intéressants : 
+Clémentine : 21 ans, travailleuse dans une ludothèque ainsi qu’étudiante en histoire de l’art
+Matthis : 22 ans, étudiant en informatique et alternant dans une entreprise de développement de logiciel de facturation pour motoriste. 
+Malorie : 24 ans, étudiante en langue en reprise d’études. 
+Alexis : 33 ans, ingénieur dans une entreprise de développement de logiciel de facturation. 
+Marc : 18 ans, étudiant en première année de BTS SIO. 
+# Ce que nous pensions VS Réalité
+Avant le début de l'enquête, nous pensions que le problème principal pour un joueur de jeu de société était de comprendre et de transmettre les règles des jeux. Le formulaire confirme que ce point est identifié par les joueurs : à l’heure de l'écriture de cette synthèse, 60% des joueurs interrogés expriment que les règles sont un frein à l’apprentissage d’un nouveau jeu, et 82% des interrogés expriment qu’ils comprennent mieux les règles avec l’explication d’une autre personne qu’avec le seul livret de jeu. Les entretiens qualitatifs nuancent toutefois ce constat : ce frein est décrit comme gérable dès qu’une bonne explication est présente, ce qui déplace le problème de la règle elle-même vers sa transmission plutôt que de confirmer une réelle difficulté intrinsèque.  
+En creusant les entretiens, un autre irritant ressort avec une meilleure confirmation croisée entre le formulaire et les entretiens : l’inadéquation entre le jeu choisi et le groupe qui y joue (nombre de joueurs, profil, envie du moment). Matthis raconte par exemple une soirée où « le jeu n’était pas prévu pour autant de personnes […] ça n’avait aucun sens ce qu’on faisait », au point d’arrêter la partie. D’autres problèmes soulevés sont : la difficulté de rassembler des joueurs, et la difficulté de choisir un jeu à emprunter ou acheter qui puisse convenir au groupe — deux facettes du même irritant. C’est ce problème qui ressort comme le plus solidement étayé par nos deux sources de données, et c’est celui que nous choisissons d’approfondir dans la suite de cette synthèse. 
+# Solutions et Alternatives Existantes  
+Cinq solutions ont été retenues pour cette analyse : trois sites de référence du jeu de société (BoardGameGeek,Myludo, Tric Trac), une plateforme de jeu en ligne (Board Game Arena) et une application de notation culturelle hors du domaine des jeux mais dont Ludik reprend explicitement les codes (Letterboxd).
+BoardGameGeek (BGG) — concurrent direct
+Fondé en 2000, BGG est la base de données de jeux de société la plus complète au monde et reste la référence du secteur, avec des fiches très détaillées (mécaniques, auteurs, éditeurs, variantes) alimentées collaborativement depuis plus de vingt ans.
+Fonctionnalités clés : fiches de jeux exhaustives, notes et avis, forums de discussion, marché d'occasion (GeekMarket), outils de collection, API publique de consultation, application mobile officielle.
+Public visé : joueurs expérimentés et « hobbyistes » internationaux, très impliqués dans la communauté ; interface jugée dense et intimidante pour un public débutant.
+Modèle économique : publicité, abonnement premium (Guild), commissions sur le marché d'occasion.
+Sources consultées : site officiel boardgamegeek.com, application mobile officielle, documentation de l'API publique.
+Myludo — concurrent direct francophone
+Plateforme française de référencement et de gestion de collection de jeux de société, pensée comme une alternative francophone et plus accessible à BoardGameGeek.
+Fonctionnalités clés : fiches de jeux en français, gestion de collection personnelle, notation, listes de souhaits, communauté active mais de taille plus modeste que BGG.
+Public visé : joueurs francophones réguliers souhaitant suivre et organiser leur collection.
+Modèle économique : modèle probablement publicitaire et/ou dons, sans offre premium affichée aussi structurée que les acteurs internationaux.
+Tric Trac — concurrent indirect
+Média français historique du jeu de société, davantage orienté actualité, critiques éditoriales et vidéos que gestion personnelle d'une collection.
+Fonctionnalités clés : articles et critiques rédigées par une rédaction, vidéos de présentation, forums, agenda d'événements ludiques.
+Public visé : amateurs de jeux de société en recherche d'actualité et d'avis éditoriaux, plutôt que d'un outil de gestion personnelle.
+Modèle économique : publicité, partenariats éditeurs, dons de la communauté.
+Sources consultées : site trictrac.net, chaîne vidéo associée.
+Board Game Arena (BGA) — concurrent indirect
+Plateforme de jeu de société en ligne permettant de jouer en temps réel ou en asynchrone à des centaines de jeux, avec une audience mondiale importante.
+Fonctionnalités clés : catalogue de jeux jouables en ligne, matchmaking, tournois et championnats, statistiques de partie, retours en temps réel des joueurs qui aident les auteurs à ajuster leurs mécaniques.
+Public visé : joueurs qui veulent pratiquer sans matériel physique ni groupe réuni en présentiel ; recoupe en partie le public de Ludik mais sans traiter le jeu physique.
+Modèle économique : freemium : accès gratuit limité, abonnement premium pour un accès complet au catalogue et aux fonctionnalités avancées.  
+Letterboxd — source d'inspiration hors domaine
+Référence de Ludik en matière d'expérience utilisateur : réseau social de notation et de partage autour du cinéma, cité par l'équipe comme modèle pour l'onboarding et les listes.
+Fonctionnalités clés : onboarding rapide (choix de films favoris dès l'inscription), notes et critiques courtes, listes personnalisées, statistiques de visionnage, fil social entre utilisateurs suivis.
+Public visé : cinéphiles, y compris un public jeune et occasionnel, habitué aux plateformes de notation culturelle.
+Modèle économique : freemium : usage gratuit complet des fonctions sociales de base, abonnement Pro/Patron pour des statistiques avancées et des fonctionnalités sans publicité.
+# Verbatims
+Malou, 24 ans : 
+Egor: Bon, est-ce que tu peux te présenter?
+Malou: Bonjour, je m'appelle Malou, j'ai 24 ans et je suis étudiante en LLCER, c'est une licence de langue, de lettres et de civilisation.
+Egor: Ok. Est-ce que tu joues aux jeux de société?
+Malou: Ouais.
+Egor: Est-ce que tu as un rythme de jeu en particulier?
+Malou: Non, pas spécialement. J'aimerais jouer à plus de jeux de société, mais j'en ai pas assez pour dire d'en jouer. Objectivement, j'ai un jeu de cartes.
+Egor: Est-ce que tu peux nous dire un peu un rythme de jeu? Genre une fois par semaine, une fois par mois, quelques fois par an?
+Malou: Ouais, ça va pas plus de quelques fois par mois quand j'en ai l'occasion. Mais c'est vrai que j'aimerais jouer à plus de jeux de société, parce que j'aime beaucoup ça.
+Egor: Qu'est-ce qui te plaît dans les jeux de société?
+Malou: C'est le fait de jouer avec des personnes, parfois j'aime bien la complexité de certains jeux, quand c'est des jeux de stratégie, et quand c'est des jeux à thème aussi, je trouve que c'est vachement intéressant.
+Egor: Est-ce qu'il y a des trucs qui te frustrent avec ça?
+Malou: Non, pas spécialement.
+Egor: Est-ce que tu as des difficultés, par exemple, avec certains jeux? Les règles, le temps de jeu, quoi que ce soit?
+Malou: Non, pas spécialement, parce qu'en plus, moi j'aime bien les jeux qui prennent du temps. Genre, par exemple, je pense au Monopoly, je pense aux jeux qui sont un peu dans un style de roleplay, où on incarne des personnages, où il y a des actions à faire, le Cluedo, même si le Cluedo c'est pas si rapide que ça. Moi j'aime bien les jeux qui prennent du temps.
+Egor: Donc pour toi une partie longue ça pose pas forcément soucis?
+Malou: Non pas du tout, au contraire.
+Egor: Quand on t'explique les règles d'un jeu est-ce que pour toi c'est plus simple de le faire avec un livret ou avec une personne qui t'explique les règles?
+Malou: C'est plus simple avec une personne qui m'explique les règles et avec un premier tour de jeu d'entraînement.
+Egor: Est-ce que ça t'arrive de modifier un peu les règles pour que ce soit plus simple à jouer, par exemple?
+Malou: Non, mais par contre modifier les règles au Uno c'est vachement rigolo.
+Egor: Ok. Et est-ce qu'il t'est déjà arrivé d'interrompre une partie au plein milieu parce qu'il y a un truc qui marche pas dans le jeu? Genre qui te plaît pas, qui te frustre?
+Malou: Non, pas spécialement. Quand c'est des nouveaux jeux que je découvre, même s'ils ne me plaisent pas forcément, à moins que tout le monde soit pour le fait d'arrêter de jouer, moi j'aime bien quand même découvrir le jeu jusqu'au bout de ses capacités.
+Matthis, 22 ans : 
+Matthis: Bonjour, je suis Matthis Donney. Je suis étudiant en cinquième année d'études en informatique et j'ai 22 ans. Et voilà.
+Egor: Ok. Est-ce que tu es un joueur de jeux de société?
+Matthis: Plus ou moins occasionnel, disons.
+Egor: C'est quoi ton rythme de jeu à peu près?
+Matthis: Les jeux de cartes ça compte? J'y joue plusieurs fois par mois, on va dire 2-3 fois par mois pour avancer.
+Egor: Dans quel contexte tu joues à peu près? En famille, en amie?
+Matthis: Bah alors, en famille ça arrive pendant les fêtes et sinon, oui, avec des amis pendant des soirées ou alors pendant les pauses. On joue aux cartes. D'ailleurs, on fait toujours le rami.
+Egor: Est-ce que t'as déjà rencontré des difficultés particulières lorsque tu commences un nouveau jeu de société?
+Matthis: Bah du coup... C'est l'explication des règles, à la limite. Et sinon, à peu près pas plus que ça, à part si t'es contre des gens qui expliquent très mal ou si juste ils veulent pas t'expliquer, qu'ils t'engueulent quand tu comprends pas, ça c'est déjà une même chose.
+Egor: Donc c'est vraiment... L'obstacle principal c'est les règles.
+Matthis: Oui c'est ça, mais après je ne vois pas spécialement ce qu'il peut y avoir d'autre, à part si t'es... Si t'as un handicap ou quoi, que tu peux pas... Enfin que t'es un truc que tu peux pas comprendre, mais sinon... Bah pour certains, ça peut être par exemple la... Ils ont du mal à se lancer dans de nouveaux jeux parce qu'ils sont ennuyeux, parce que les tours sont trop longs. Ça peut être des trucs comme ça.
+Egor: Est-ce que ça te pose problème par exemple?
+Matthis: Ouais mais dès le départ... Pour moi que les tours soient trop longues, non, justement, parce que j'aime bien voir les autres jouer, ça me fait rire. Et en fait, c'est limite l'inverse, parce que quand c'est mon tour, je jouerai un peu plus rapidement. Je ne suis pas spécialement là pour gagner, moi, quand je vois un joueur jouer.
+Egor: Est-ce que ça t'est déjà arrivé d'être frustré au point d'arrêter une partie? À cause d'un autre joueur ou parce que le jeu était nul?
+Matthis: Parce que je m'ennuyais dans le jeu, oui, si le jeu n'était pas bien. Ou alors, comme quand on a fait la soirée, le jeu n'était pas prévu pour autant de personnes et que du coup ça n'avait aucun sens ce qu'on faisait. Voilà, mais sinon... Non. À part si t'as quelqu'un qui rage qui t'es là, oui, mais sinon... Ok.
+Egor: Eh ben j'ai toutes les infos dont j'ai besoin, je te remercie. 
+Clem, 21 ans : 
+Egor: Est-ce que tu peux te présenter s'il te plaît?
+Clem: Moi c'est Clémentine, j'ai 21 ans, je suis en master 1 d'histoire de l'art et je suis actuellement vacataire dans une bibliothèque. Ok.
+Egor: Du coup tu joues beaucoup aux jeux de société?
+Clem: Oui, plus ou moins.
+Egor: C'est quoi ton rythme de jeu par mois, par semaine, par année?
+Clem: Par semaine on va dire que vu que je travaille les mercredis et les samedis on doit être sur 1 ou 2 jeux par mercredi et samedi donc je dirais 4 jeux par jour par semaine.
+Egor: Ok. Du coup tu joues souvent à la ludothèque? Est-ce que tu joues beaucoup en famille à côté ou pas du tout?
+Clem: Pas du tout.
+Egor: Ok. Et pendant tes parties tu joues beaucoup avec des enfants j'imagine?
+Clem: Pas tout le temps.
+Egor: Pas tout le temps?
+Clem: Ça dépend. Vu qu'on a des soirées de jeu les vendredis, le plus souvent, moi, j'explique aux adultes. Et de temps en temps, quand c'est sur mes journées, genre le samedi ou le mercredi, j'explique aux enfants, mais c'est beaucoup moins, parce qu'on n'a pas le temps.
+Egor: OK. C'est quoi la... Du coup, en jouant, c'est quoi la difficulté principale que t'as rencontrée en jouant?
+Clem: En vrai, ça dépend. Le plus embêtant, c'est souvent le temps d'attente entre chaque partie, mais c'est parce que j'ai pas de patience. C'est un problème qui me concerne. Sinon, la difficulté de certaines règles. Il y a beaucoup de jeux qui ont beaucoup de règles un peu inutiles.
+Egor: Est-ce que ça t'est déjà arrivé de changer les règles d'un jeu? l'histoire juste avec le groupe mais pour pouvoir jouer plus facilement.
+Clem: Quelques fois mais on fait pas ça à la ludothèque. Je me dédouane.
+Egor: Est-ce que ça t'est déjà arrivé carrément d'arrêter de jouer juste parce que le jeu ne fonctionnait pas avec les personnes avec qui t'étais, il y avait un trouble fait, quelque chose?
+Clem: Ouais. Quand les gens ils ne sont pas très réceptifs, souvent on change de jeu.
+Egor: Du coup... Est-ce que... Je regarde mes questions. Est-ce que ça t'est déjà arrivé par exemple de mal jouer à un jeu sans t'en rendre compte? Et t'en rendre compte qu'après? Ok. La question précédente où tu as dit que tu ne changeais pas les règles d'un jeu à la ludothèque, l'histoire d'une partie. Mais est-ce que tu le fais dans le cadre personnel, par exemple?
+Clem: Ça dépend. En fait, comme tout le monde a un peu ses propres règles sur certains jeux, c'est un peu obligé d'échanger par rapport à ce qui est écrit.
+# Ce que les interviews confirment et invalident
+Ce que les interviews confirment
+L'inadéquation entre un jeu et son groupe (nombre, profil, envie du moment) est l'irritant le plus solidement confirmé, à la fois par le formulaire et par les entretiens.
+Les règles restent un point de friction réel, mais surtout dans leur mode de transmission (une bonne explication orale + un tour d'essai) plutôt que dans leur complexité intrinsèque — un problème secondaire, davantage lié à la pédagogie qu'au choix du jeu.
+Les groupes modifient et s'approprient malgré tout les règles officielles en pratique, ce qui montre un usage flexible plutôt qu'une cause principale d'abandon d'une partie.
+Ce qu'elles invalident
+Le chiffre de 60 % du formulaire (règles = frein) doit être relativisé : en entretien, ce frein est décrit comme gérable dès qu'une bonne explication est présente. Notre hypothèse de départ (les règles comme problème central) n'est donc que partiellement validée : elle déplace le problème de la règle elle-même vers sa transmission, et n'est pas ce qui pousse le plus fréquemment à l'abandon d'une partie.
+# Notre Décision
+Les entretiens montrent que la transmission des règles n'est pas l'irritant principal poussant à l'abandon d'une partie. En revanche, l'inadéquation entre le jeu et le groupe qui y joue ressort comme le problème le plus fréquemment et le plus solidement confirmé par nos deux sources de données (formulaire et entretiens) — et c'est un moment de friction qui intervient avant même que la partie ne commence.
+Pour répondre à ce besoin, Ludik propose une application de recommandation contextuelle. L'utilisateur décrit la configuration de son groupe (nombre de joueurs, niveau d'expertise, temps disponible) pour obtenir des propositions de jeux adaptées à cet instant précis. La proposition de valeur réside également dans le fait d'offrir l'accès aux règles officielles, mais surtout à des variantes ou des versions simplifiées partagées directement par la communauté des joueurs. L'application permet aussi de gérer ses listes (jeux à essayer, collection) et de laisser des avis. 
+# Etudes de Marché
+Le marché du jeu de société est très dynamique. En 2024, il représentait 587 millions d'euros en France, avec 34 millions de boîtes vendues et l'édition de près de 1 000 nouveaux jeux par an. La clientèle ciblée pour le lancement se concentre sur les jeunes actifs de 20 à 30 ans au profil "geek", jouant semi-régulièrement entre amis, ainsi que les ludothèques et les associations. Le lancement est géographiquement ciblé sur Toulon. Sur ce marché, des solutions existent (BoardGameGeek, Myludo, Tric Trac, Board Game Arena), mais elles se concentrent sur la gestion de collection globale, l'actualité ou le jeu en ligne. 
+Sources : Circana via Made in FR (2024) ; regles-du-jeu.net (nouveautés)
+# Positionnement
+Contrairement aux sites concurrents qui filtrent les catalogues de manière classique (par type ou par durée), Ludik se différencie par son approche centrée sur le joueur et son entourage immédiat : le filtre s'applique selon le groupe présent. De plus, aucune plateforme actuelle ne permet de partager et de noter des règles modifiées par les joueurs, ni d'évaluer un jeu spécifiquement selon une configuration de groupe donnée. Ludik se positionne donc comme le facilitateur incontournable des soirées ludiques. 
+# Business Model Canva
+### Segment Clients
+Joueur semi réguliers de jeux de société, jeunes et connectés avec un caractère plutôt "Geek"
+Travailleurs de ludothèque, passionnés de jeu de société
+Personnes membres d'associations de jeux de société jouant entre eux et accueillant de nouveaux membres
+### Relation Client
+Présence sur les réseaux sociaux. (Compte Insta, Tiktok)
+Présence en salon de jeux dédiées.
+Boite mail client
+Mise à jours régulières de l'application pour intégrer des fonctionnalités demandés
+### Canaux
+Comptes sur les réseaux sociaux
+Démarchage dans les boutiques spécialisés
+Démarchage dans les salons
+Bouche à oreille entre utilisateurs
+### Partenaires Clés
+Boutiques de jeu de société sur Toulon : L'Atanière , La Boutique JCL, King Jouet.
+Les fabricants de JdS.
+Salons de JdS
+### Activités Clés
+Développement et maintenance de l'application (web/mobile)
+Alimentation et enrichissement de la base de données de JdS (fiches, tags, règles)
+Modération des avis, tags et règles personnalisées soumis par les utilisateurs - Animation de la communauté sur les réseaux sociaux et en salons
+Démarchage des boutiques, fabricants et organisateurs de salons pour les partenariats
+### Ressources Clé
+Base de données de JdS
+Base de données de tags
+### Structures des coûts
+Hébergement de la data
+Maintien en opération
+Collaborations
+Développement / Correction de bugs
+### Flux de revenus
+La publicité intégrée
+Abonnement
+Faire payer les fabriquant pour mettre en avant leurs JdS
+Mise en avant d'événement de JdS en partenariat avec les différents salons
+
+# Stratégie Commerciale et Marketing
+Pour acquérir ses premiers utilisateurs, on déploie une stratégie physique de terrain : le placement de QR codes directement sur les boîtes de jeux dans les rayons des boutiques partenaires toulonnaises. Ces codes renverront immédiatement le client vers la fiche du jeu sur l'application. Des soirées de test seront organisées dans les ludothèques et associations locales pour amorcer le bouche-à-oreille. La communication s'étendra ensuite en ligne via Instagram, TikTok, et physiquement lors des salons spécialisés. 
+# Fonctionnement du Projet
+D'un point de vue technique, l'application s'appuiera sur l'agrégation de bases de données de jeux existantes (type MyLudo). La vraie valeur ajoutée proviendra de l'enrichissement de ces données par un système de tags communautaires et de retours d'expérience contextuels (par exemple : "ce jeu fonctionne bien à 6 joueurs débutants"). La modération du contenu apporté par les utilisateurs (règles alternatives, avis) sera au cœur de l'activité quotidienne pour garantir la fiabilité des recommandations. 
+# Equipe
+Egor Gututui (CEO) : En charge de la recherche utilisateur (questionnaires et entretiens).
+Romain Clément (CTO) : Responsable de la conception et du développement de l'application.
+Arthur Demoisson (CFO) : En charge de la construction du modèle économique et des partenariats avec les boutiques.
+Compétences à acquérir : L'équipe a identifié le manque d'un profil spécialisé en Design pour parfaire l'interface de l'application.
+
+
+# Les prévisions financières
+Les coûts de structure au lancement sont très faibles, estimés à environ 100 € par mois pour l'hébergement et la maintenance. Grâce à ces coûts réduits, le seuil de rentabilité est facilement atteignable : l'acquisition de seulement 35 abonnés Premium (à 2,99 €/mois) suffira à couvrir ces frais. En estimant qu'environ 3 % des utilisateurs gratuits basculeront vers la version Premium, Ludik aura besoin d'attirer environ 1 200 utilisateurs actifs pour être rentable. 
+
+# La feuille de route
+Novembre 2026 : Finalisation d'une maquette cliquable et test auprès d'une quinzaine de joueurs.
+18 Décembre 2026 : Lancement de la première version de l'application (V1) intégrant les fonctionnalités de base : recherche, tags, avis et règles personnalisées.
+Début 2027 : Phase de tests opérationnels à Toulon, avec l'installation physique des QR codes dans les boutiques partenaires et en ludothèque.
+Mars 2027 : Bilan de lancement permettant de valider les hypothèses comportementales, de décider des ajustements à apporter ou d'envisager un pivot.
+
+
