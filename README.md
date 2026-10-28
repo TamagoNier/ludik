@@ -31,6 +31,7 @@ src/
   components/app/             coquille de l'app et puces de filtre
   pages/                      écrans du parcours (Écran 1 = Qui est là ?)
   data/games.ts               jeux d'amorçage (mock, avant import BGG)
+  data/rules.ts               résumés de règles d'amorçage (Écran 3)
   types/group.ts              configuration du groupe (Étape 1)
   types/game.ts               fiches jeu, pertinence, filtres (Écran 2)
   styles/tokens.css           design tokens (charte v1.0)

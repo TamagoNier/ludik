@@ -25,6 +25,31 @@ export interface BoardGame {
   socialProof: string;
 }
 
+export type RuleVariantKind = 'coop' | 'reequilibre' | 'maison';
+
+export interface RuleVariant {
+  kind: RuleVariantKind;
+  title: string;
+  summary: string;
+  /** Pseudo communautaire de l'auteur, affiché en Violet. */
+  credit: string;
+}
+
+export interface GameRules {
+  /** Résumé officiel rédigé par l'équipe — jamais la copie du livret (D009). */
+  officiel: string[];
+  /** Version courte pour débutants, créditée à son auteur. */
+  simplifie: { credit: string; steps: string[] };
+  /** Variantes de la communauté, créditées. */
+  variantes: RuleVariant[];
+}
+
+export const RULE_VARIANT_KIND_LABELS: Record<RuleVariantKind, string> = {
+  coop: 'Coop',
+  reequilibre: 'Rééquilibrée',
+  maison: 'Maison',
+};
+
 /** Score de pertinence d'un jeu pour la configuration du groupe (Étape 1). */
 export function relevanceScore(game: BoardGame, config: GroupConfig): number {
   let score = 0;
