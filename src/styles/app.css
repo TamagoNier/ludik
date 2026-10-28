@@ -192,3 +192,194 @@
     text-align: left;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Écran 2 — Pour vous                                                        */
+/* -------------------------------------------------------------------------- */
+
+.results--wide {
+  max-width: 960px;
+}
+
+.results__filters {
+  display: grid;
+  gap: var(--s-4);
+  width: 100%;
+}
+
+.results__grid {
+  display: grid;
+  gap: var(--s-3);
+  width: 100%;
+}
+
+.game-card {
+  display: flex;
+  gap: var(--s-3);
+  width: 100%;
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-surface);
+  text-align: left;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.game-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-selected);
+}
+
+.game-card__cover {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: var(--r-control);
+  color: var(--c-creme);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.game-card__cover--encre {
+  background: var(--c-encre);
+}
+
+.game-card__cover--braise {
+  background: var(--c-braise);
+}
+
+.game-card__cover--violet {
+  background: var(--c-violet);
+}
+
+.game-card__cover--prune {
+  background: var(--c-prune);
+}
+
+.game-card__body {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.game-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.game-card__title {
+  color: var(--text-primary);
+  font-size: var(--fs-card);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+}
+
+.game-card__score {
+  color: var(--text-accent);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.game-card__blurb {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: 1.45;
+}
+
+.badge {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: var(--r-chip);
+  background: var(--c-rose-pale);
+  color: var(--text-accent);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+}
+
+.game-card__meta {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+}
+
+.results__empty {
+  display: grid;
+  gap: var(--s-1);
+  width: 100%;
+  padding: var(--s-6);
+  border: 1px dashed var(--border-disabled);
+  border-radius: var(--r-card);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Écran 3 — amorce des règles                                                */
+/* -------------------------------------------------------------------------- */
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--s-8) var(--s-4) var(--s-16);
+}
+
+.rules .setup__title {
+  margin-top: var(--s-1);
+}
+
+.rules__config {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+}
+
+.rules__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.rules__stub {
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+.rules__note {
+  color: var(--text-accent);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+}
+
+.rules__credit {
+  color: var(--text-community);
+}
+
+@media (min-width: 720px) {
+  .results__filters {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  .results__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

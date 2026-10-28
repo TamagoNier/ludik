@@ -38,7 +38,7 @@ export const DURATION_CHIP_OPTIONS: Array<ChipOption<GroupConfig['duration']>> =
   { value: 120, label: '2 h et +' },
 ];
 
-export function formatDuration(value: GroupConfig['duration']): string {
+export function formatDuration(value: number): string {
   if (value === 60) return '1 h';
   if (value === 120) return '2 h et +';
   return `${value} min`;

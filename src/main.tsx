@@ -7,6 +7,7 @@ import Landing from './Landing';
 import AppLayout from './components/app/AppLayout';
 import SetupScreen from './pages/SetupScreen';
 import ResultsScreen from './pages/ResultsScreen';
+import RulesScreen from './pages/RulesScreen';
 
 const router = createBrowserRouter([
   { path: '/', element: <Landing /> },
@@ -16,6 +17,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <SetupScreen /> },
       { path: 'resultats', element: <ResultsScreen /> },
+      { path: 'regles/:gameId', element: <RulesScreen /> },
     ],
   },
   { path: '*', element: <Navigate to="/" replace /> },
