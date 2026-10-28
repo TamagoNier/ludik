@@ -1,8 +1,25 @@
 import { StrictMode } from 'react';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
 import { createRoot } from 'react-dom/client';
 import './styles/tokens.css';
 import './index.css';
 import Landing from './Landing';
+import AppLayout from './components/app/AppLayout';
+import SetupScreen from './pages/SetupScreen';
+import ResultsScreen from './pages/ResultsScreen';
+
+const router = createBrowserRouter([
+  { path: '/', element: <Landing /> },
+  {
+    path: '/app',
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <SetupScreen /> },
+      { path: 'resultats', element: <ResultsScreen /> },
+    ],
+  },
+  { path: '*', element: <Navigate to="/" replace /> },
+]);
 
 const root = document.getElementById('root');
 if (!root) {
@@ -11,6 +28,6 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <Landing />
+    <RouterProvider router={router} />
   </StrictMode>,
 );

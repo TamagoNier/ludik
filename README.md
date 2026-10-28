@@ -25,10 +25,15 @@ npm run dev
 
 ```
 src/
-  Landing.tsx                 page d'accueil
+  Landing.tsx                 page d'accueil (route /)
+  main.tsx                    routeur (createBrowserRouter)
   components/landing/         sections de la landing (TSX)
+  components/app/             coquille de l'app et puces de filtre
+  pages/                      écrans du parcours (Écran 1 = Qui est là ?)
+  types/group.ts              configuration du groupe (Étape 1)
   styles/tokens.css           design tokens (charte v1.0)
   styles/landing.css          styles de la landing
+  styles/app.css              styles de l'application
   index.css                   reset et base
 tsconfig.json                  TypeScript strict, noEmit (gate du build)
 docs/                          documentation distillée (voir docs/README.md)

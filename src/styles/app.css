@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Application — coquille et écrans du parcours
+   Réutilise les primitives globales (.btn, .choice, .field, .eyebrow…)
+   Toutes les valeurs viennent de src/styles/tokens.css
+   ========================================================================== */
+
+.app {
+  min-height: 100vh;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.app__header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  height: 60px;
+  padding: 0 var(--s-4);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.app__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--text-primary);
+  font-size: 1.125rem;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.app__brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--c-encre);
+  color: var(--c-creme);
+}
+
+.app__brand-dot {
+  color: var(--c-braise);
+}
+
+.app__exit {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+
+.app__exit:hover {
+  color: var(--text-primary);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Écran 1 — Qui est là ?                                                     */
+/* -------------------------------------------------------------------------- */
+
+.setup {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--s-8) var(--s-4) var(--s-16);
+}
+
+.setup__title {
+  font-size: var(--fs-screen);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-tight);
+}
+
+.setup__lead {
+  margin-top: var(--s-2);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+.setup__form {
+  display: grid;
+  gap: var(--s-6);
+  margin-top: var(--s-8);
+}
+
+/* Zones tactiles ≥ 44 px (règle mobile d'abord) */
+.setup .choice {
+  min-height: 44px;
+  padding: 10px 18px;
+}
+
+.setup__actions {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-8);
+}
+
+.setup__submit {
+  width: 100%;
+}
+
+.setup__recap {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  text-align: center;
+}
+
+.setup__back {
+  justify-self: center;
+  margin-top: var(--s-1);
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.setup__back:hover {
+  color: var(--text-primary);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Écran 2 — amorce des résultats                                             */
+/* -------------------------------------------------------------------------- */
+
+.results {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--s-8) var(--s-4) var(--s-16);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-6);
+}
+
+.results .setup__title {
+  margin-top: var(--s-1);
+}
+
+.results__recap {
+  display: grid;
+  gap: var(--s-1);
+  width: 100%;
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--bg-surface);
+}
+
+.results__recap-label {
+  color: var(--text-accent);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.results__recap-value {
+  color: var(--text-primary);
+  font-size: var(--fs-card);
+  font-weight: var(--fw-bold);
+}
+
+.results__stub {
+  display: grid;
+  gap: var(--s-2);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+.results__note {
+  color: var(--text-accent);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+}
+
+@media (min-width: 560px) {
+  .setup__submit {
+    width: auto;
+    justify-self: start;
+  }
+
+  .setup__recap {
+    text-align: left;
+  }
+}

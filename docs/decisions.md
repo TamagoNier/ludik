@@ -51,3 +51,10 @@ Les autres actions sont Encre ou contour.
 Les règles officielles et les visuels appartiennent aux éditeurs. On publie des
 résumés rédigés et des variantes originales créditées à leurs auteurs. Retrait sur
 demande. (Risque R03.)
+
+## D010 — Routeur : React Router 7
+
+Le routage passe par `react-router` 7 (`createBrowserRouter`). Landing `/`, app
+sous `/app` : Écran 1 en index, Écran 2 sur `/app/resultats`. La configuration du
+groupe voyage dans le state de navigation ; sans state, l'Écran 2 retombe sur les
+valeurs par défaut.
