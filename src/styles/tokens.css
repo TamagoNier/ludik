@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Ludik — design tokens
+   Source : charte graphique v1.0 (octobre 2026) — docs/design/tokens.md
+   Ne jamais écrire une couleur en dur dans un composant.
+   ========================================================================== */
+
+:root {
+  /* Couleurs principales */
+  --c-braise: #e0552d;
+  --c-encre: #1e2733;
+  --c-sable: #e9e1d2;
+  --c-creme: #fffbf4;
+
+  /* Couleurs d'accompagnement */
+  --c-rouille: #b9402c;
+  --c-corail: #f7755b;
+  --c-violet: #7b54b9;
+  --c-prune: #4b4453;
+  --c-brume: #b0a8b9;
+
+  /* États */
+  --c-rose-pale: #fcebe2;
+  --c-carte: #f3ede0;
+
+  /* Alias sémantiques */
+  --bg-page: var(--c-sable);
+  --bg-surface: var(--c-creme);
+  --bg-card: var(--c-carte);
+  --bg-selected: var(--c-rose-pale);
+  --bg-inverse: var(--c-encre);
+  --bg-page-translucent: rgba(233, 225, 210, 0.92);
+
+  --text-primary: var(--c-encre);
+  --text-secondary: var(--c-prune);
+  --text-accent: var(--c-rouille);
+  --text-community: var(--c-violet);
+  --text-on-dark: var(--c-creme);
+  --text-on-action: #ffffff;
+
+  --action: var(--c-braise);
+  --action-hover: #c94824;
+  --action-strong: var(--c-encre);
+  --action-strong-hover: #2c3948;
+
+  --border: rgba(30, 39, 51, 0.14);
+  --border-soft: rgba(30, 39, 51, 0.08);
+  --border-strong: var(--c-encre);
+  --border-disabled: var(--c-brume);
+  --border-on-dark: rgba(255, 251, 244, 0.16);
+  --focus-ring: rgba(224, 85, 45, 0.32);
+
+  /* Typographie */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  --fs-display: clamp(2.5rem, 5.4vw, 3.75rem);
+  --fs-screen: clamp(2rem, 4.2vw, 3rem);
+  --fs-section: clamp(1.6rem, 2.6vw, 1.875rem);
+  --fs-card: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.875rem;
+
+  --lh-display: 1.05;
+  --lh-tight: 1.1;
+  --lh-body: 1.4;
+  --lh-relaxed: 1.6;
+
+  --ls-display: -0.03em;
+  --ls-heading: -0.02em;
+
+  /* Espacements */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+
+  /* Rayons */
+  --r-chip: 999px;
+  --r-control: 12px;
+  --r-card: 18px;
+  --r-panel: 32px;
+  --r-screen: 48px;
+
+  /* Mise en page */
+  --container: 1120px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --nav-height: 72px;
+
+  /* Profondeur : aplats et cadres, pas d'ombres marquées */
+  --shadow-soft: 0 1px 0 rgba(30, 39, 51, 0.04);
+}
