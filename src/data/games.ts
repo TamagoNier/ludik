@@ -1,98 +1,18 @@
 import type { BoardGame } from '../types/game';
+import { GAMES_AMBIANCE } from './catalog/ambiance';
+import { GAMES_STRATEGIE } from './catalog/strategie';
+import { GAMES_COOPERATIF } from './catalog/cooperatif';
+import { GAMES_FAMILIAL } from './catalog/familial';
 
 /**
- * Jeux d'amorçage rédigés par l'équipe (règle produit : la base ne peut pas
- * être vide). Remplacés progressivement par l'import BGG + données FR.
+ * Base d'amorçage de la maquette cliquable (jalon de novembre) : ~45 fiches
+ * rédigées par l'équipe, réparties par style. Les ids BGG ont été vérifiés
+ * via Wikidata (P2339) ; l'import BGG complètera les manquants et apportera
+ * les données chiffrées exactes (joueurs, durée, note).
  */
 export const GAMES: BoardGame[] = [
-  {
-    id: 'just-one',
-    title: 'Just One',
-    initials: 'JO',
-    tone: 'braise',
-    style: 'ambiance',
-    level: 'debutants',
-    minPlayers: 3,
-    maxPlayers: 7,
-    duration: 20,
-    minAge: 8,
-    rating: 8.2,
-    blurb: 'Un mot, un indice, zéro pression : l’idéal pour lancer la soirée.',
-    socialProof: 'Top à 6 débutants',
-  },
-  {
-    id: 'codenames',
-    title: 'Codenames',
-    initials: 'CN',
-    tone: 'encre',
-    style: 'ambiance',
-    level: 'mixtes',
-    minPlayers: 4,
-    maxPlayers: 8,
-    duration: 15,
-    minAge: 10,
-    rating: 8.0,
-    blurb: 'Deux équipes, un maître espion, des mots qui piègent.',
-    socialProof: 'Bien en équipes',
-  },
-  {
-    id: 'azul',
-    title: 'Azul',
-    initials: 'AZ',
-    tone: 'prune',
-    style: 'strategie',
-    level: 'mixtes',
-    minPlayers: 2,
-    maxPlayers: 4,
-    duration: 45,
-    minAge: 8,
-    rating: 7.9,
-    blurb: 'Placement d’azulejos qui récompense la malice autant que la tête.',
-    socialProof: 'Sûr à 4 joueurs',
-  },
-  {
-    id: 'sushi-go',
-    title: 'Sushi Go!',
-    initials: 'SG',
-    tone: 'violet',
-    style: 'familial',
-    level: 'debutants',
-    minPlayers: 2,
-    maxPlayers: 5,
-    duration: 15,
-    minAge: 8,
-    rating: 7.6,
-    blurb: 'Draft de cartes apprise en une main, rejouée toute la soirée.',
-    socialProof: 'Rapide, du bluff léger',
-  },
-  {
-    id: 'the-crew',
-    title: 'The Crew: Mission Deep Sea',
-    initials: 'TC',
-    tone: 'encre',
-    style: 'cooperatif',
-    level: 'mixtes',
-    minPlayers: 2,
-    maxPlayers: 5,
-    duration: 45,
-    minAge: 10,
-    rating: 7.8,
-    blurb: 'Coopération silencieuse : personne ne parle, tout le monde gagne.',
-    socialProof: 'Coop qui embarque',
-  },
-  {
-    id: 'seven-wonders',
-    title: '7 Wonders',
-    initials: '7W',
-    tone: 'braise',
-    style: 'strategie',
-    level: 'mixtes',
-    minPlayers: 3,
-    maxPlayers: 7,
-    duration: 30,
-    minAge: 10,
-    rating: 7.7,
-    blurb: 'Civilisation express en simultané, même avec des nouveaux.',
-    socialProof: 'Top à 7 mixtes',
-  },
+  ...GAMES_AMBIANCE,
+  ...GAMES_STRATEGIE,
+  ...GAMES_COOPERATIF,
+  ...GAMES_FAMILIAL,
 ];

@@ -4,10 +4,15 @@ import ChipGroup from '../components/app/ChipGroup';
 import { formatDuration, DEFAULT_GROUP_CONFIG, groupConfigLabel, type GroupConfig } from '../types/group';
 import {
   AGE_FILTER_OPTIONS,
+  MECHANIC_FILTER_OPTIONS,
+  MOOD_FILTER_OPTIONS,
   STYLE_FILTER_OPTIONS,
   formatRating,
   playersLabel,
   relevanceScore,
+  type GameMechanic,
+  type GameMood,
+  type GameStyle,
 } from '../types/game';
 import { GAMES } from '../data/games';
 
@@ -20,13 +25,21 @@ export default function ResultsScreen() {
   const location = useLocation();
   const navigate = useNavigate();
   const config = (location.state as LocationState | null)?.config ?? DEFAULT_GROUP_CONFIG;
-  const [styleFilter, setStyleFilter] = useState('tous');
-  const [ageFilter, setAgeFilter] = useState('tous');
+  const [styleFilter, setStyleFilter] = useState<GameStyle | 'tous'>('tous');
+  const [ageFilter, setAgeFilter] = useState(0);
+  const [mechanicFilter, setMechanicFilter] = useState<GameMechanic | 'tous'>('tous');
+  const [moodFilter, setMoodFilter] = useState<GameMood | 'tous'>('tous');
 
   const visibleGames = GAMES.filter(
     (game) => styleFilter === 'tous' || game.style === styleFilter,
   )
-    .filter((game) => ageFilter === 'tous' || game.minAge <= Number(ageFilter))
+    // 0 signifie « tout âge » : un jeu 8 ans + convient à un enfant de 8 ans.
+    .filter((game) => ageFilter === 0 || game.minAge <= ageFilter)
+    .filter(
+      (game) =>
+        mechanicFilter === 'tous' || game.mechanics.includes(mechanicFilter),
+    )
+    .filter((game) => moodFilter === 'tous' || game.moods.includes(moodFilter))
     .sort(
       (a, b) =>
         relevanceScore(b, config) - relevanceScore(a, config) || b.rating - a.rating,
@@ -53,6 +66,20 @@ export default function ResultsScreen() {
           options={STYLE_FILTER_OPTIONS}
           value={styleFilter}
           onChange={setStyleFilter}
+        />
+        <ChipGroup
+          id="mood"
+          label="Ambiance"
+          options={[{ value: 'tous' as const, label: 'Toutes' }, ...MOOD_FILTER_OPTIONS]}
+          value={moodFilter}
+          onChange={setMoodFilter}
+        />
+        <ChipGroup
+          id="mechanic"
+          label="Mécanique"
+          options={[{ value: 'tous' as const, label: 'Toutes' }, ...MECHANIC_FILTER_OPTIONS]}
+          value={mechanicFilter}
+          onChange={setMechanicFilter}
         />
         <ChipGroup
           id="age"

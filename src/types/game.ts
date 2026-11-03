@@ -1,8 +1,23 @@
 import type { GroupConfig, Level } from './group';
+import type { ChipOption } from '../components/app/ChipGroup';
 
 export type GameStyle = 'ambiance' | 'strategie' | 'cooperatif' | 'familial';
 
-/** Fiche jeu de la base d'amorçage (les champs BGG arriveront avec l'import). */
+/** Mécaniques de jeu (vocabulaire de filtre tenu court, volontairement). */
+export type GameMechanic =
+  | 'draft'
+  | 'bluff'
+  | 'cooperation'
+  | 'placement'
+  | 'gestion'
+  | 'des'
+  | 'memoire'
+  | 'expression';
+
+/** Ambiances de soirée pour les filtres de l'écran 2. */
+export type GameMood = 'soiree' | 'famille' | 'duo' | 'cosy' | 'reflexion' | 'tension';
+
+/** Fiche jeu de la base d'amorçage (l'import BGG vérifiera et complètera les ids). */
 export interface BoardGame {
   id: string;
   title: string;
@@ -23,9 +38,41 @@ export interface BoardGame {
   blurb: string;
   /** Preuve sociale contextuelle, rédigée par l'équipe. */
   socialProof: string;
+  mechanics: GameMechanic[];
+  moods: GameMood[];
+  /**
+   * Identifiant BoardGameGeek, vérifié via Wikidata (P2339) au 03/11/2026.
+   * L'import BGG complètera les fiches sans id (ex. Blanc Manger Coco).
+   */
+  bggId?: number;
+  /** Nom anglais utilisé par BGG, pour la vérification croisée de l'import. */
+  bggName?: string;
 }
 
 export type RuleVariantKind = 'coop' | 'reequilibre' | 'maison';
+
+/** Une règle personnalisée peut être une version courte ou une variante. */
+export type PublishedRuleKind = 'simplifie' | RuleVariantKind;
+
+/**
+ * Règle soumise par la communauté (maquette : pas encore de back).
+ * Affichée sous forme de récapitulatif local avant modération (F07).
+ */
+export interface PublishedRule {
+  kind: PublishedRuleKind;
+  title: string;
+  /** Étapes numérotées (règle simplifiée) ou paragraphe (variante). */
+  text: string[];
+  /** Pseudonyme communautaire, affiché en Violet. */
+  credit: string;
+}
+
+export const PUBLISHED_RULE_KIND_LABELS: Record<PublishedRuleKind, string> = {
+  simplifie: 'Simplifiée',
+  coop: 'Coop',
+  reequilibre: 'Rééquilibrée',
+  maison: 'Maison',
+};
 
 export interface RuleVariant {
   kind: RuleVariantKind;
@@ -73,7 +120,27 @@ export function playersLabel(game: BoardGame): string {
   return `${game.minPlayers} à ${max} joueurs`;
 }
 
-export const STYLE_FILTER_OPTIONS: Array<{ value: string; label: string }> = [
+export const MECHANIC_FILTER_OPTIONS: Array<ChipOption<GameMechanic>> = [
+  { value: 'draft', label: 'Draft' },
+  { value: 'bluff', label: 'Bluff' },
+  { value: 'cooperation', label: 'Coopération' },
+  { value: 'placement', label: 'Placement' },
+  { value: 'gestion', label: 'Gestion' },
+  { value: 'des', label: 'Dés' },
+  { value: 'memoire', label: 'Mémoire' },
+  { value: 'expression', label: 'Expression' },
+];
+
+export const MOOD_FILTER_OPTIONS: Array<ChipOption<GameMood>> = [
+  { value: 'soiree', label: 'Soirée' },
+  { value: 'famille', label: 'Famille' },
+  { value: 'duo', label: 'Duo' },
+  { value: 'cosy', label: 'Cosy' },
+  { value: 'reflexion', label: 'Réflexion' },
+  { value: 'tension', label: 'Tension' },
+];
+
+export const STYLE_FILTER_OPTIONS: Array<ChipOption<GameStyle | 'tous'>> = [
   { value: 'tous', label: 'Tous les styles' },
   { value: 'ambiance', label: 'Ambiance' },
   { value: 'strategie', label: 'Stratégie' },
@@ -81,8 +148,11 @@ export const STYLE_FILTER_OPTIONS: Array<{ value: string; label: string }> = [
   { value: 'familial', label: 'Familial' },
 ];
 
-export const AGE_FILTER_OPTIONS: Array<{ value: string; label: string }> = [
-  { value: 'tous', label: 'Tout âge' },
-  { value: '8', label: '8 +' },
-  { value: '10', label: '10 +' },
+/** 0 signifie « tout âge » : un jeu 8 ans + convient à un enfant de 8 ans (minAge <= filtre). */
+export const AGE_FILTER_OPTIONS: Array<ChipOption<number>> = [
+  { value: 0, label: 'Tout âge' },
+  { value: 6, label: '6 +' },
+  { value: 8, label: '8 +' },
+  { value: 10, label: '10 +' },
+  { value: 12, label: '12 +' },
 ];

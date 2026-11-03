@@ -163,7 +163,7 @@ export default function RulesScreen() {
         >
           {rules.variantes.length === 0 ? (
             <p className="rules__disclaimer">
-              Pas encore de variante : publiez la vôtre à la bêta.
+              Pas encore de variante : sois le premier à la publier.
             </p>
           ) : (
             <div className="rules__variants">
@@ -172,6 +172,9 @@ export default function RulesScreen() {
               ))}
             </div>
           )}
+          <Link className="rules__publish" to={`/app/publier/${game.id}`}>
+            Publier une variante
+          </Link>
         </div>
       )}
 
