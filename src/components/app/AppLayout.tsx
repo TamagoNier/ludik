@@ -19,6 +19,9 @@ export default function AppLayout() {
           <Link className="app__exit" to="/app/listes">
             Mes listes
           </Link>
+          <Link className="app__exit" to="/app/moderation">
+            Modération
+          </Link>
           <Link className="app__exit" to="/">
             Présentation
           </Link>

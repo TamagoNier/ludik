@@ -50,6 +50,8 @@ interface StoredState {
   config: GroupConfig;
   /** Avis soumis depuis la fiche, en attente de modération (F04/F07). */
   pendingReviews: Record<string, GameReview[]>;
+  /** Avis validés en modération, affichés comme publics (F07). */
+  approvedReviews: Record<string, GameReview[]>;
   /** Listes personnelles, par identifiant de jeu (F06). */
   lists: GameLists;
   /** Préférences choisies à l'onboarding (F03). */
@@ -63,9 +65,12 @@ interface AppState extends StoredState {
   toggleList: (list: ListKey, gameId: string) => void;
   /** Encapsule l'onboarding : preferences sont validées puis marquées done. */
   savePreferences: (preferences: Preferences) => void;
+  /** Sort un avis de la file : validé (diffusé) ou rejeté (retiré). */
+  moderatePendingReview: (gameId: string, index: number, publish: boolean) => void;
 }
 
 const EMPTY_PENDING: Record<string, GameReview[]> = {};
+const EMPTY_APPROVED: Record<string, GameReview[]> = {};
 
 const EMPTY_LISTS: GameLists = { envie: [], joue: [], collection: [] };
 
@@ -99,6 +104,7 @@ function loadStored(): StoredState {
     return {
       config: DEFAULT_GROUP_CONFIG,
       pendingReviews: EMPTY_PENDING,
+      approvedReviews: EMPTY_APPROVED,
       lists: EMPTY_LISTS,
       preferences: DEFAULT_PREFERENCES,
     };
@@ -109,6 +115,7 @@ function loadStored(): StoredState {
       return {
         config: DEFAULT_GROUP_CONFIG,
         pendingReviews: EMPTY_PENDING,
+        approvedReviews: EMPTY_APPROVED,
         lists: EMPTY_LISTS,
         preferences: DEFAULT_PREFERENCES,
       };
@@ -118,9 +125,14 @@ function loadStored(): StoredState {
       parsed.pendingReviews && typeof parsed.pendingReviews === 'object'
         ? (parsed.pendingReviews as Record<string, GameReview[]>)
         : EMPTY_PENDING;
+    const approvedReviews =
+      parsed.approvedReviews && typeof parsed.approvedReviews === 'object'
+        ? (parsed.approvedReviews as Record<string, GameReview[]>)
+        : EMPTY_APPROVED;
     return {
       config: isGroupConfig(parsed.config) ? parsed.config : DEFAULT_GROUP_CONFIG,
       pendingReviews,
+      approvedReviews,
       lists: sanitizeLists(parsed.lists),
       preferences: sanitizePreferences(parsed.preferences),
     };
@@ -129,6 +141,7 @@ function loadStored(): StoredState {
     return {
       config: DEFAULT_GROUP_CONFIG,
       pendingReviews: EMPTY_PENDING,
+      approvedReviews: EMPTY_APPROVED,
       lists: EMPTY_LISTS,
       preferences: DEFAULT_PREFERENCES,
     };
@@ -197,17 +210,47 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     });
   };
 
+  const moderatePendingReview: AppState['moderatePendingReview'] = (
+    gameId,
+    index,
+    publish,
+  ) => {
+    setState((prev) => {
+      const queue = prev.pendingReviews[gameId] ?? [];
+      const review = queue[index];
+      if (!review) return prev;
+      const nextQueue = queue.filter((_, position) => position !== index);
+      const next = publish
+        ? {
+            ...prev,
+            pendingReviews: { ...prev.pendingReviews, [gameId]: nextQueue },
+            approvedReviews: {
+              ...prev.approvedReviews,
+              [gameId]: [review, ...(prev.approvedReviews[gameId] ?? [])],
+            },
+          }
+        : {
+            ...prev,
+            pendingReviews: { ...prev.pendingReviews, [gameId]: nextQueue },
+          };
+      persist(next);
+      return next;
+    });
+  };
+
   return (
     <AppStateContext.Provider
       value={{
         config: state.config,
         pendingReviews: state.pendingReviews,
+        approvedReviews: state.approvedReviews,
         lists: state.lists,
         preferences: state.preferences,
         setConfig,
         addPendingReview,
         toggleList,
         savePreferences,
+        moderatePendingReview,
       }}
     >
       {children}

@@ -49,7 +49,9 @@ export default function GameScreen() {
   const store = useAppState();
   const config = (location.state as LocationState | null)?.config ?? store.config;
   const game = GAMES.find((candidate) => candidate.id === gameId);
-  const reviews = game ? (REVIEWS[game.id] ?? []) : [];
+  // Publics : base d'amorçage + avis validés en modération (F07).
+  const approved = game ? (store.approvedReviews[game.id] ?? []) : [];
+  const reviews = game ? [...(REVIEWS[game.id] ?? []), ...approved] : [];
   // Les avis qui correspondent au groupe passent devant, puis par note.
   const orderedReviews = config
     ? [
