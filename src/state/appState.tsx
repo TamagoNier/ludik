@@ -8,7 +8,40 @@ import {
 } from 'react';
 import { DEFAULT_GROUP_CONFIG, type GroupConfig } from '../types/group';
 import type { GameReview } from '../types/game';
+import { PREFERENCE_TAG_OPTIONS, type PreferenceTag } from '../types/game';
+import { GAMES } from '../data/games';
 import { LIST_KEYS, type GameLists, type ListKey } from '../types/lists';
+
+/** Tags d'intérêt choisis à l'onboarding (F03) : le vocabulaire des filtres. */
+export type { PreferenceTag } from '../types/game';
+
+export interface Preferences {
+  tags: PreferenceTag[];
+  favorites: string[];
+  done: boolean;
+}
+
+/** Vocabulaire fermé : un tag stocké ne peut venir que des filtres. */
+const KNOWN_TAGS = new Set<PreferenceTag>(
+  PREFERENCE_TAG_OPTIONS.map((option) => option.value),
+);const KNOWN_GAME_IDS = new Set(GAMES.map((game) => game.id));
+
+const DEFAULT_PREFERENCES: Preferences = { tags: [], favorites: [], done: false };
+
+function sanitizePreferences(value: Partial<Preferences> | undefined): Preferences {
+  if (typeof value !== 'object' || value === null) return DEFAULT_PREFERENCES;
+  return {
+    tags: Array.isArray(value.tags)
+      ? value.tags.filter((tag): tag is PreferenceTag =>
+          KNOWN_TAGS.has(tag as PreferenceTag),
+        )
+      : [],
+    favorites: Array.isArray(value.favorites)
+      ? value.favorites.filter((id) => KNOWN_GAME_IDS.has(id))
+      : [],
+    done: value.done === true,
+  };
+}
 
 /** Clé versionnée : changer la forme de l'état invalide l'ancien stockage. */
 const STORAGE_KEY = 'ludik:app-state:v1';
@@ -19,6 +52,8 @@ interface StoredState {
   pendingReviews: Record<string, GameReview[]>;
   /** Listes personnelles, par identifiant de jeu (F06). */
   lists: GameLists;
+  /** Préférences choisies à l'onboarding (F03). */
+  preferences: Preferences;
 }
 
 interface AppState extends StoredState {
@@ -26,6 +61,8 @@ interface AppState extends StoredState {
   addPendingReview: (gameId: string, review: GameReview) => void;
   /** Ajoute ou retire un jeu d'une liste ; un jeu peut être dans plusieurs. */
   toggleList: (list: ListKey, gameId: string) => void;
+  /** Encapsule l'onboarding : preferences sont validées puis marquées done. */
+  savePreferences: (preferences: Preferences) => void;
 }
 
 const EMPTY_PENDING: Record<string, GameReview[]> = {};
@@ -59,12 +96,22 @@ function isGroupConfig(value: unknown): value is GroupConfig {
 
 function loadStored(): StoredState {
   if (typeof localStorage === 'undefined') {
-    return { config: DEFAULT_GROUP_CONFIG, pendingReviews: EMPTY_PENDING, lists: EMPTY_LISTS };
+    return {
+      config: DEFAULT_GROUP_CONFIG,
+      pendingReviews: EMPTY_PENDING,
+      lists: EMPTY_LISTS,
+      preferences: DEFAULT_PREFERENCES,
+    };
   }
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      return { config: DEFAULT_GROUP_CONFIG, pendingReviews: EMPTY_PENDING, lists: EMPTY_LISTS };
+      return {
+        config: DEFAULT_GROUP_CONFIG,
+        pendingReviews: EMPTY_PENDING,
+        lists: EMPTY_LISTS,
+        preferences: DEFAULT_PREFERENCES,
+      };
     }
     const parsed = JSON.parse(raw) as Partial<StoredState>;
     const pendingReviews =
@@ -75,10 +122,16 @@ function loadStored(): StoredState {
       config: isGroupConfig(parsed.config) ? parsed.config : DEFAULT_GROUP_CONFIG,
       pendingReviews,
       lists: sanitizeLists(parsed.lists),
+      preferences: sanitizePreferences(parsed.preferences),
     };
   } catch {
     // Stockage corrompu (champ tronqué, navigateur privé) : on repart à neuf.
-    return { config: DEFAULT_GROUP_CONFIG, pendingReviews: EMPTY_PENDING, lists: EMPTY_LISTS };
+    return {
+      config: DEFAULT_GROUP_CONFIG,
+      pendingReviews: EMPTY_PENDING,
+      lists: EMPTY_LISTS,
+      preferences: DEFAULT_PREFERENCES,
+    };
   }
 }
 
@@ -136,15 +189,25 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     });
   };
 
+  const savePreferences: AppState['savePreferences'] = (preferences) => {
+    setState((prev) => {
+      const next = { ...prev, preferences: sanitizePreferences(preferences) };
+      persist(next);
+      return next;
+    });
+  };
+
   return (
     <AppStateContext.Provider
       value={{
         config: state.config,
         pendingReviews: state.pendingReviews,
         lists: state.lists,
+        preferences: state.preferences,
         setConfig,
         addPendingReview,
         toggleList,
+        savePreferences,
       }}
     >
       {children}

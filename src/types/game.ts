@@ -178,3 +178,11 @@ export const AGE_FILTER_OPTIONS: Array<ChipOption<number>> = [
   { value: 10, label: '10 +' },
   { value: 12, label: '12 +' },
 ];
+
+/** Vocabulaire de l'onboarding (F03) : styles et ambiances, « tous » ôté. */
+export const PREFERENCE_TAG_OPTIONS: Array<ChipOption<GameMood | GameStyle>> = [
+  ...MOOD_FILTER_OPTIONS,
+  ...STYLE_FILTER_OPTIONS.filter((option) => option.value !== 'tous'),
+] as Array<ChipOption<GameMood | GameStyle>>;
+
+export type PreferenceTag = GameStyle | GameMood;

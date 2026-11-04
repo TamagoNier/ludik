@@ -14,7 +14,7 @@ import {
 /** Écran 1 — « Qui est là ? » : trois réglages, une seule action Braise. */
 export default function SetupScreen() {
   const navigate = useNavigate();
-  const { config: storedConfig, setConfig } = useAppState();
+  const { config: storedConfig, setConfig, preferences } = useAppState();
   // L'écran édite en local ; le store n'est mis à jour qu'à l'action principale.
   const [config, setLocalConfig] = useState<GroupConfig>(storedConfig);
 
@@ -65,6 +65,18 @@ export default function SetupScreen() {
           <ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
         </button>
         <p className="setup__recap">Configuration : {groupConfigLabel(config)}</p>
+        {!preferences.done ? (
+          <Link className="setup__back" to="/app/onboarding">
+            Personnaliser tes goûts (2 min)
+          </Link>
+        ) : (
+          <p className="setup__recap">
+            Goûts enregistrés : {preferences.tags.length} tag
+            {preferences.tags.length > 1 ? 's' : ''} · {preferences.favorites.length}{' '}
+            favori{preferences.favorites.length > 1 ? 's' : ''} (
+            <Link to="/app/onboarding">modifier</Link>)
+          </p>
+        )}
         <Link className="setup__back" to="/">
           Retour à la présentation
         </Link>
