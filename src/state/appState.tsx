@@ -1,6 +1,7 @@
 import {
   createContext,
   useContext,
+  useMemo,
   useState,
   type Dispatch,
   type ReactNode,
@@ -165,10 +166,23 @@ const AppStateContext = createContext<AppState | undefined>(undefined);
  * stockage, pas les écrans.
  */
 export function AppStateProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<StoredState>(loadStored);
+  const [rawState, setRawState] = useState<StoredState>(loadStored);
+
+  // Garde-fou : un état hérité d'un HMR ou d'une ancienne clé peut manquer une
+  // tranche — on comble par les vides au rendu, jamais hors du provider.
+  const state = useMemo(
+    () => ({
+      config: rawState.config ?? DEFAULT_GROUP_CONFIG,
+      pendingReviews: rawState.pendingReviews ?? EMPTY_PENDING,
+      approvedReviews: rawState.approvedReviews ?? EMPTY_APPROVED,
+      lists: rawState.lists ?? EMPTY_LISTS,
+      preferences: rawState.preferences ?? DEFAULT_PREFERENCES,
+    }),
+    [rawState],
+  );
 
   const setConfig: AppState['setConfig'] = (action) => {
-    setState((prev) => {
+    setRawState((prev) => {
       const nextConfig = typeof action === 'function' ? action(prev.config) : action;
       const next = { ...prev, config: nextConfig };
       persist(next);
@@ -177,7 +191,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   };
 
   const addPendingReview: AppState['addPendingReview'] = (gameId, review) => {
-    setState((prev) => {
+    setRawState((prev) => {
       const next = {
         ...prev,
         pendingReviews: {
@@ -191,7 +205,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   };
 
   const toggleList: AppState['toggleList'] = (list, gameId) => {
-    setState((prev) => {
+    setRawState((prev) => {
       const current = prev.lists[list];
       const nextList = current.includes(gameId)
         ? current.filter((id) => id !== gameId)
@@ -203,7 +217,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   };
 
   const savePreferences: AppState['savePreferences'] = (preferences) => {
-    setState((prev) => {
+    setRawState((prev) => {
       const next = { ...prev, preferences: sanitizePreferences(preferences) };
       persist(next);
       return next;
@@ -215,7 +229,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     index,
     publish,
   ) => {
-    setState((prev) => {
+    setRawState((prev) => {
       const queue = prev.pendingReviews[gameId] ?? [];
       const review = queue[index];
       if (!review) return prev;
