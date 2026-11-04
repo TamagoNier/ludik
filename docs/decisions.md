@@ -58,3 +58,13 @@ Le routage passe par `react-router` 7 (`createBrowserRouter`). Landing `/`, app
 sous `/app` : Écran 1 en index, Écran 2 sur `/app/resultats`. La configuration du
 groupe voyage dans le state de navigation ; sans state, l'Écran 2 retombe sur les
 valeurs par défaut.
+
+## D011 — Import BGG : application enregistrée + Bearer token
+
+Depuis la policy BGG du 02/07/2025, la XML API exige une application approuvée et
+un `Authorization: Bearer <token>` (ex. curl 401 vérifié le 04/11/2026). Ludik
+est enregistrée en licence commerciale (gratuite tant que < 100 comptes payants,
+prévu au modèle F13). Le script `tools/bgg-import.mjs` (`npm run bgg:import`) lit
+les `bggId` des fiches d'amorçage, appelle `thing?stats=1` par lots de 40 avec
+retry sur 503/202, et écrit `data/bgg-catalog.json` + un rapport d'écarts. Le
+token vit dans l'environnement (`BGG_TOKEN`), jamais dans le dépôt.
