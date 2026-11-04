@@ -59,6 +59,15 @@ sous `/app` : Écran 1 en index, Écran 2 sur `/app/resultats`. La configuration
 groupe voyage dans le state de navigation ; sans state, l'Écran 2 retombe sur les
 valeurs par défaut.
 
+## D012 — État persistant côté client (POC, attend l'API)
+
+Le store React `src/state/appState.tsx` (Context sans dépendance) persiste la
+configuration du groupe et les avis en attente (`localStorage`, clé versionnée
+`ludik:app-state:v1`). Le store est la source de vérité de la navigation ;
+le `state` React Router (D010) reste toléré pour les deep-links, avec repli sur
+le store. Quand l'API NestJS arrive, on remplace le stockage du provider — les
+écrans n'ont pas à changer.
+
 ## D011 — Import BGG : application enregistrée + Bearer token
 
 Depuis la policy BGG du 02/07/2025, la XML API exige une application approuvée et

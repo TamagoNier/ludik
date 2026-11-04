@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 import ChipGroup from '../components/app/ChipGroup';
+import { useAppState } from '../state/appState';
 import {
-  DEFAULT_GROUP_CONFIG,
   DURATION_CHIP_OPTIONS,
   LEVEL_CHIP_OPTIONS,
   PLAYER_CHIP_OPTIONS,
@@ -14,9 +14,12 @@ import {
 /** Écran 1 — « Qui est là ? » : trois réglages, une seule action Braise. */
 export default function SetupScreen() {
   const navigate = useNavigate();
-  const [config, setConfig] = useState<GroupConfig>(DEFAULT_GROUP_CONFIG);
+  const { config: storedConfig, setConfig } = useAppState();
+  // L'écran édite en local ; le store n'est mis à jour qu'à l'action principale.
+  const [config, setLocalConfig] = useState<GroupConfig>(storedConfig);
 
   const handleFindGame = (): void => {
+    setConfig(config); // persisté au store : les écrans suivants survivent au refresh
     navigate('/app/resultats', { state: { config } });
   };
 
@@ -34,21 +37,21 @@ export default function SetupScreen() {
           label="Joueurs"
           options={PLAYER_CHIP_OPTIONS}
           value={config.players}
-          onChange={(players) => setConfig((prev) => ({ ...prev, players }))}
+          onChange={(players) => setLocalConfig((prev) => ({ ...prev, players }))}
         />
         <ChipGroup
           id="level"
           label="Niveau"
           options={LEVEL_CHIP_OPTIONS}
           value={config.level}
-          onChange={(level) => setConfig((prev) => ({ ...prev, level }))}
+          onChange={(level) => setLocalConfig((prev) => ({ ...prev, level }))}
         />
         <ChipGroup
           id="duration"
           label="Temps"
           options={DURATION_CHIP_OPTIONS}
           value={config.duration}
-          onChange={(duration) => setConfig((prev) => ({ ...prev, duration }))}
+          onChange={(duration) => setLocalConfig((prev) => ({ ...prev, duration }))}
         />
       </div>
 

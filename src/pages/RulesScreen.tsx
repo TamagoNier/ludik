@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
-import { DEFAULT_GROUP_CONFIG, groupConfigLabel, type GroupConfig } from '../types/group';
+import { groupConfigLabel, type GroupConfig } from '../types/group';
 import { RULE_VARIANT_KIND_LABELS, type RuleVariant } from '../types/game';
 import { GAMES } from '../data/games';
 import { RULES } from '../data/rules';
+import { useAppState } from '../state/appState';
 
 interface LocationState {
   config: GroupConfig;
@@ -22,7 +23,10 @@ const TABS: Array<{ id: RuleTab; label: string }> = [
 export default function RulesScreen() {
   const { gameId } = useParams<{ gameId: string }>();
   const location = useLocation();
-  const config = (location.state as LocationState | null)?.config ?? DEFAULT_GROUP_CONFIG;
+  // Le store est la source ; le state de navigation garde les deep-links (D010).
+  const store = useAppState();
+  const config =
+    (location.state as LocationState | null)?.config ?? store.config;
   const game = GAMES.find((candidate) => candidate.id === gameId);
   const rules = game ? RULES[game.id] : undefined;
   // Onglet contextuel : les groupes débutants arrivent directement sur la version courte.

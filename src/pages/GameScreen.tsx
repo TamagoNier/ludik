@@ -8,12 +8,9 @@ import {
   reviewMatches,
   MECHANIC_FILTER_OPTIONS,
   MOOD_FILTER_OPTIONS,
-  type GameReview,
 } from '../types/game';
 import {
-  DEFAULT_GROUP_CONFIG,
-  DURATION_CHIP_OPTIONS,
-  LEVEL_CHIP_OPTIONS,
+  DURATION_CHIP_OPTIONS,  LEVEL_CHIP_OPTIONS,
   PLAYER_CHIP_OPTIONS,
   formatDuration,
   groupConfigLabel,
@@ -21,6 +18,7 @@ import {
 } from '../types/group';
 import { GAMES } from '../data/games';
 import { REVIEWS } from '../data/reviews';
+import { useAppState } from '../state/appState';
 
 /** Notes de 1 à 10, sans demi-point : court et sans erreur de saisie. */
 const RATING_OPTIONS = Array.from({ length: 10 }, (_, index) => 10 - index);
@@ -45,7 +43,9 @@ export default function GameScreen() {
   const { gameId } = useParams<{ gameId: string }>();
   const location = useLocation();
   const navigate = useNavigate();
-  const config = (location.state as LocationState | null)?.config;
+  // Le store est la source ; le state de navigation garde les deep-links (D010).
+  const store = useAppState();
+  const config = (location.state as LocationState | null)?.config ?? store.config;
   const game = GAMES.find((candidate) => candidate.id === gameId);
   const reviews = game ? (REVIEWS[game.id] ?? []) : [];
   // Les avis qui correspondent au groupe passent devant, puis par note.
@@ -58,33 +58,25 @@ export default function GameScreen() {
 
   const [showForm, setShowForm] = useState(false);
   // Pré-rempli avec la configuration du groupe : l'avis est ancré sur la partie (F04).
-  const [formPlayers, setFormPlayers] = useState(
-    (config ?? DEFAULT_GROUP_CONFIG).players,
-  );
-  const [formLevel, setFormLevel] = useState(
-    (config ?? DEFAULT_GROUP_CONFIG).level,
-  );
-  const [formDuration, setFormDuration] = useState(
-    (config ?? DEFAULT_GROUP_CONFIG).duration,
-  );
+  const [formPlayers, setFormPlayers] = useState(config.players);
+  const [formLevel, setFormLevel] = useState(config.level);
+  const [formDuration, setFormDuration] = useState(config.duration);
   const [formRating, setFormRating] = useState('8');
   const [formComment, setFormComment] = useState('');
   const [formAuthor, setFormAuthor] = useState('');
-  const [pendingReviews, setPendingReviews] = useState<GameReview[]>([]);
+  const gamePendingReviews = game ? (store.pendingReviews[game.id] ?? []) : [];
+  const { addPendingReview } = store;
 
   const handleSubmitReview = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    setPendingReviews((prev) => [
-      ...prev,
-      {
-        config: { players: formPlayers, level: formLevel, duration: formDuration },
-        rating: Number(formRating),
-        comment: formComment.trim(),
-        author: formAuthor.startsWith('@')
-          ? `@${formAuthor.slice(1).trim()}`
-          : `@${formAuthor.trim()}`,
-      },
-    ]);
+    addPendingReview(game?.id ?? '', {
+      config: { players: formPlayers, level: formLevel, duration: formDuration },
+      rating: Number(formRating),
+      comment: formComment.trim(),
+      author: formAuthor.startsWith('@')
+        ? `@${formAuthor.slice(1).trim()}`
+        : `@${formAuthor.trim()}`,
+    });
     setShowForm(false);
     setFormComment('');
     setFormAuthor('');
@@ -178,9 +170,9 @@ export default function GameScreen() {
             ))}
           </ul>
         )}
-        {pendingReviews.length > 0 && (
+        {gamePendingReviews.length > 0 && (
           <ul className="game__reviews">
-            {pendingReviews.map((review, index) => (
+            {gamePendingReviews.map((review, index) => (
               <li className="game__review game__review--pending" key={index}>
                 <div className="game__review-top">
                   <span className="game__review-config">

@@ -1,11 +1,13 @@
 import { Dices } from 'lucide-react';
 import { Link, Outlet } from 'react-router';
+import { AppStateProvider } from '../../state/appState';
 import '../../styles/app.css';
 
-/** Coquille de l'application : header compact + écran courant. */
+/** Coquille de l'application : header compact + écran courant, sous le store persistant. */
 export default function AppLayout() {
   return (
-    <div className="app">
+    <AppStateProvider>
+      <div className="app">
       <header className="app__header">
         <Link className="app__brand" to="/app" aria-label="Ludik — accueil de l’application">
           <span className="app__brand-mark" aria-hidden="true">
@@ -17,7 +19,8 @@ export default function AppLayout() {
           Présentation
         </Link>
       </header>
-      <Outlet />
-    </div>
+        <Outlet />
+      </div>
+    </AppStateProvider>
   );
 }

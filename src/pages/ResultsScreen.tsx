@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import ChipGroup from '../components/app/ChipGroup';
-import { formatDuration, DEFAULT_GROUP_CONFIG, groupConfigLabel, type GroupConfig } from '../types/group';
+import { formatDuration, groupConfigLabel, type GroupConfig } from '../types/group';
+import { useAppState } from '../state/appState';
 import {
   AGE_FILTER_OPTIONS,
   MECHANIC_FILTER_OPTIONS,
@@ -24,7 +25,10 @@ interface LocationState {
 export default function ResultsScreen() {
   const location = useLocation();
   const navigate = useNavigate();
-  const config = (location.state as LocationState | null)?.config ?? DEFAULT_GROUP_CONFIG;
+  // Le store est la source ; le state de navigation garde les deep-links (D010).
+  const store = useAppState();
+  const config =
+    (location.state as LocationState | null)?.config ?? store.config;
   const [styleFilter, setStyleFilter] = useState<GameStyle | 'tous'>('tous');
   const [ageFilter, setAgeFilter] = useState(0);
   const [mechanicFilter, setMechanicFilter] = useState<GameMechanic | 'tous'>('tous');
