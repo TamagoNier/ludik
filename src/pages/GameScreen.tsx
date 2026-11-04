@@ -1,14 +1,29 @@
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
+import ChipGroup from '../components/app/ChipGroup';
 import {
   formatRating,
   playersLabel,
   reviewMatches,
   MECHANIC_FILTER_OPTIONS,
   MOOD_FILTER_OPTIONS,
+  type GameReview,
 } from '../types/game';
-import { formatDuration, groupConfigLabel, type GroupConfig } from '../types/group';
+import {
+  DEFAULT_GROUP_CONFIG,
+  DURATION_CHIP_OPTIONS,
+  LEVEL_CHIP_OPTIONS,
+  PLAYER_CHIP_OPTIONS,
+  formatDuration,
+  groupConfigLabel,
+  type GroupConfig,
+} from '../types/group';
 import { GAMES } from '../data/games';
 import { REVIEWS } from '../data/reviews';
+
+/** Notes de 1 à 10, sans demi-point : court et sans erreur de saisie. */
+const RATING_OPTIONS = Array.from({ length: 10 }, (_, index) => 10 - index);
 
 interface LocationState {
   config: GroupConfig;
@@ -40,6 +55,40 @@ export default function GameScreen() {
         ...reviews.filter((review) => !reviewMatches(review, config)),
       ]
     : reviews;
+
+  const [showForm, setShowForm] = useState(false);
+  // Pré-rempli avec la configuration du groupe : l'avis est ancré sur la partie (F04).
+  const [formPlayers, setFormPlayers] = useState(
+    (config ?? DEFAULT_GROUP_CONFIG).players,
+  );
+  const [formLevel, setFormLevel] = useState(
+    (config ?? DEFAULT_GROUP_CONFIG).level,
+  );
+  const [formDuration, setFormDuration] = useState(
+    (config ?? DEFAULT_GROUP_CONFIG).duration,
+  );
+  const [formRating, setFormRating] = useState('8');
+  const [formComment, setFormComment] = useState('');
+  const [formAuthor, setFormAuthor] = useState('');
+  const [pendingReviews, setPendingReviews] = useState<GameReview[]>([]);
+
+  const handleSubmitReview = (event: FormEvent<HTMLFormElement>): void => {
+    event.preventDefault();
+    setPendingReviews((prev) => [
+      ...prev,
+      {
+        config: { players: formPlayers, level: formLevel, duration: formDuration },
+        rating: Number(formRating),
+        comment: formComment.trim(),
+        author: formAuthor.startsWith('@')
+          ? `@${formAuthor.slice(1).trim()}`
+          : `@${formAuthor.trim()}`,
+      },
+    ]);
+    setShowForm(false);
+    setFormComment('');
+    setFormAuthor('');
+  };
 
   if (!game) {
     return (
@@ -128,6 +177,109 @@ export default function GameScreen() {
               </li>
             ))}
           </ul>
+        )}
+        {pendingReviews.length > 0 && (
+          <ul className="game__reviews">
+            {pendingReviews.map((review, index) => (
+              <li className="game__review game__review--pending" key={index}>
+                <div className="game__review-top">
+                  <span className="game__review-config">
+                    {groupConfigLabel(review.config)}
+                  </span>
+                  <span className="game__review-pending">Soumis à la modération</span>
+                  <span className="game-card__score">
+                    {formatRating(review.rating)} / 10
+                  </span>
+                </div>
+                <p className="game__review-comment">{review.comment}</p>
+                <p className="game__review-author">par {review.author}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {showForm ? (
+          <form className="game__form" onSubmit={handleSubmitReview}>
+            <ChipGroup
+              id="review-players"
+              label="Joueurs"
+              options={PLAYER_CHIP_OPTIONS}
+              value={formPlayers}
+              onChange={setFormPlayers}
+            />
+            <ChipGroup
+              id="review-level"
+              label="Niveau"
+              options={LEVEL_CHIP_OPTIONS}
+              value={formLevel}
+              onChange={setFormLevel}
+            />
+            <ChipGroup
+              id="review-duration"
+              label="Temps"
+              options={DURATION_CHIP_OPTIONS}
+              value={formDuration}
+              onChange={setFormDuration}
+            />
+            <div className="field">
+              <label className="field__label" htmlFor="review-rating">
+                Ta note sur 10
+              </label>
+              <select
+                id="review-rating"
+                className="publish__input"
+                value={formRating}
+                onChange={(event) => setFormRating(event.target.value)}
+                required
+              >
+                {RATING_OPTIONS.map((rating) => (
+                  <option key={rating} value={rating}>
+                    {rating} / 10
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label className="field__label" htmlFor="review-comment">
+                Ton avis — une phrase utile
+              </label>
+              <textarea
+                id="review-comment"
+                className="publish__input publish__input--area"
+                value={formComment}
+                onChange={(event) => setFormComment(event.target.value)}
+                rows={3}
+                maxLength={280}
+                placeholder="Ce qui a fonctionné (ou non) pour cette configuration précise."
+                required
+              />
+            </div>
+            <div className="field">
+              <label className="field__label" htmlFor="review-author">
+                Pseudo communautaire
+              </label>
+              <input
+                id="review-author"
+                className="publish__input"
+                type="text"
+                value={formAuthor}
+                onChange={(event) => setFormAuthor(event.target.value)}
+                placeholder="clem_ludo"
+                maxLength={24}
+                required
+              />
+            </div>
+            <button className="btn btn--ghost" type="submit">
+              Envoyer l’avis
+            </button>
+          </form>
+        ) : (
+          <button
+            className="btn btn--ghost"
+            type="button"
+            onClick={() => setShowForm(true)}
+          >
+            Donner ton avis
+          </button>
         )}
       </div>
 
