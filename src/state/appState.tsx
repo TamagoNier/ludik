@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { DEFAULT_GROUP_CONFIG, type GroupConfig } from '../types/group';
 import type { GameReview } from '../types/game';
+import { LIST_KEYS, type GameLists, type ListKey } from '../types/lists';
 
 /** Clé versionnée : changer la forme de l'état invalide l'ancien stockage. */
 const STORAGE_KEY = 'ludik:app-state:v1';
@@ -16,14 +17,35 @@ interface StoredState {
   config: GroupConfig;
   /** Avis soumis depuis la fiche, en attente de modération (F04/F07). */
   pendingReviews: Record<string, GameReview[]>;
+  /** Listes personnelles, par identifiant de jeu (F06). */
+  lists: GameLists;
 }
 
 interface AppState extends StoredState {
   setConfig: Dispatch<SetStateAction<GroupConfig>>;
   addPendingReview: (gameId: string, review: GameReview) => void;
+  /** Ajoute ou retire un jeu d'une liste ; un jeu peut être dans plusieurs. */
+  toggleList: (list: ListKey, gameId: string) => void;
 }
 
 const EMPTY_PENDING: Record<string, GameReview[]> = {};
+
+const EMPTY_LISTS: GameLists = { envie: [], joue: [], collection: [] };
+
+/** Les listes sont des tableaux d'identifiants : on ferme l'interface à du vrai contenu. */
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
+function sanitizeLists(value: Partial<GameLists> | undefined): GameLists {
+  if (typeof value !== 'object' || value === null) return EMPTY_LISTS;
+  const lists = { ...EMPTY_LISTS };
+  for (const key of LIST_KEYS) {
+    const list = value[key];
+    if (isStringArray(list)) lists[key] = list;
+  }
+  return lists;
+}
 
 function isGroupConfig(value: unknown): value is GroupConfig {
   if (typeof value !== 'object' || value === null) return false;
@@ -37,11 +59,13 @@ function isGroupConfig(value: unknown): value is GroupConfig {
 
 function loadStored(): StoredState {
   if (typeof localStorage === 'undefined') {
-    return { config: DEFAULT_GROUP_CONFIG, pendingReviews: EMPTY_PENDING };
+    return { config: DEFAULT_GROUP_CONFIG, pendingReviews: EMPTY_PENDING, lists: EMPTY_LISTS };
   }
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { config: DEFAULT_GROUP_CONFIG, pendingReviews: EMPTY_PENDING };
+    if (!raw) {
+      return { config: DEFAULT_GROUP_CONFIG, pendingReviews: EMPTY_PENDING, lists: EMPTY_LISTS };
+    }
     const parsed = JSON.parse(raw) as Partial<StoredState>;
     const pendingReviews =
       parsed.pendingReviews && typeof parsed.pendingReviews === 'object'
@@ -50,10 +74,11 @@ function loadStored(): StoredState {
     return {
       config: isGroupConfig(parsed.config) ? parsed.config : DEFAULT_GROUP_CONFIG,
       pendingReviews,
+      lists: sanitizeLists(parsed.lists),
     };
   } catch {
     // Stockage corrompu (champ tronqué, navigateur privé) : on repart à neuf.
-    return { config: DEFAULT_GROUP_CONFIG, pendingReviews: EMPTY_PENDING };
+    return { config: DEFAULT_GROUP_CONFIG, pendingReviews: EMPTY_PENDING, lists: EMPTY_LISTS };
   }
 }
 
@@ -99,9 +124,28 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     });
   };
 
+  const toggleList: AppState['toggleList'] = (list, gameId) => {
+    setState((prev) => {
+      const current = prev.lists[list];
+      const nextList = current.includes(gameId)
+        ? current.filter((id) => id !== gameId)
+        : [...current, gameId];
+      const next = { ...prev, lists: { ...prev.lists, [list]: nextList } };
+      persist(next);
+      return next;
+    });
+  };
+
   return (
     <AppStateContext.Provider
-      value={{ config: state.config, pendingReviews: state.pendingReviews, setConfig, addPendingReview }}
+      value={{
+        config: state.config,
+        pendingReviews: state.pendingReviews,
+        lists: state.lists,
+        setConfig,
+        addPendingReview,
+        toggleList,
+      }}
     >
       {children}
     </AppStateContext.Provider>

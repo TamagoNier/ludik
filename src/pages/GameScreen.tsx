@@ -10,12 +10,14 @@ import {
   MOOD_FILTER_OPTIONS,
 } from '../types/game';
 import {
-  DURATION_CHIP_OPTIONS,  LEVEL_CHIP_OPTIONS,
+  DURATION_CHIP_OPTIONS,
+  LEVEL_CHIP_OPTIONS,
   PLAYER_CHIP_OPTIONS,
   formatDuration,
   groupConfigLabel,
   type GroupConfig,
 } from '../types/group';
+import { containsGame, LIST_KEYS, LIST_SHORT_LABELS } from '../types/lists';
 import { GAMES } from '../data/games';
 import { REVIEWS } from '../data/reviews';
 import { useAppState } from '../state/appState';
@@ -65,7 +67,7 @@ export default function GameScreen() {
   const [formComment, setFormComment] = useState('');
   const [formAuthor, setFormAuthor] = useState('');
   const gamePendingReviews = game ? (store.pendingReviews[game.id] ?? []) : [];
-  const { addPendingReview } = store;
+  const { addPendingReview, toggleList } = store;
 
   const handleSubmitReview = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
@@ -120,6 +122,26 @@ export default function GameScreen() {
       )}
       <p className="game__blurb">{game.blurb}</p>
       <span className="badge">{game.socialProof}</span>
+
+      <div className="game__section">
+        <h2 className="game__section-title">Tes listes</h2>
+        <div className="chips game__chips" role="group" aria-label="Listes personnelles">
+          {LIST_KEYS.map((list) => {
+            const active = containsGame(store.lists[list], game.id);
+            return (
+              <button
+                className={`choice${active ? ' choice--on' : ''}`}
+                type="button"
+                key={list}
+                aria-pressed={active}
+                onClick={() => toggleList(list, game.id)}
+              >
+                {LIST_SHORT_LABELS[list]}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       <div className="game__section">
         <h2 className="game__section-title">Tags</h2>

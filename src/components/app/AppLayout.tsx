@@ -15,9 +15,14 @@ export default function AppLayout() {
           </span>
           Ludik<span className="app__brand-dot">.</span>
         </Link>
-        <Link className="app__exit" to="/">
-          Présentation
-        </Link>
+        <nav className="app__nav" aria-label="Navigation de l’application">
+          <Link className="app__exit" to="/app/listes">
+            Mes listes
+          </Link>
+          <Link className="app__exit" to="/">
+            Présentation
+          </Link>
+        </nav>
       </header>
         <Outlet />
       </div>

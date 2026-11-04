@@ -10,6 +10,7 @@ import ResultsScreen from './pages/ResultsScreen';
 import RulesScreen from './pages/RulesScreen';
 import PublishScreen from './pages/PublishScreen';
 import GameScreen from './pages/GameScreen';
+import ListsScreen from './pages/ListsScreen';
 
 const router = createBrowserRouter([
   { path: '/', element: <Landing /> },
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
       { index: true, element: <SetupScreen /> },
       { path: 'resultats', element: <ResultsScreen /> },
       { path: 'jeu/:gameId', element: <GameScreen /> },
+      { path: 'listes', element: <ListsScreen /> },
       { path: 'regles/:gameId', element: <RulesScreen /> },
       { path: 'publier/:gameId?', element: <PublishScreen /> },
     ],
