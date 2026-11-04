@@ -49,6 +49,28 @@ export interface BoardGame {
   bggName?: string;
 }
 
+/** Avis d'un joueur, ancré sur la configuration du groupe de la partie (F04). */
+export interface GameReview {
+  /** Configuration du groupe au moment de la partie. */
+  config: GroupConfig;
+  /** Note sur 10. */
+  rating: number;
+  /** Une phrase : un avis utile, pas un roman. */
+  comment: string;
+  /** Pseudonyme communautaire, affiché en Violet. */
+  author: string;
+}
+
+/**
+ * Un avis « correspond » au groupe quand joueurs et niveau coïncident :
+ * c'est la preuve sociale contextuelle de la fiche (F04).
+ */
+export function reviewMatches(review: GameReview, config: GroupConfig): boolean {
+  return (
+    review.config.players === config.players && review.config.level === config.level
+  );
+}
+
 export type RuleVariantKind = 'coop' | 'reequilibre' | 'maison';
 
 /** Une règle personnalisée peut être une version courte ou une variante. */

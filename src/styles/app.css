@@ -609,6 +609,153 @@
   font-weight: var(--fw-bold);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Écran Fiche jeu                                                            */
+/* -------------------------------------------------------------------------- */
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--s-8) var(--s-4) var(--s-16);
+}
+
+.game .setup__title {
+  margin-top: var(--s-1);
+  font-size: 1.75rem;
+}
+
+.game__header {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.game__header .game-card__cover {
+  width: 64px;
+  height: 64px;
+  font-size: var(--fs-card);
+}
+
+.game__headline {
+  min-width: 0;
+}
+
+.game__meta {
+  margin-top: var(--s-2);
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+}
+
+.game__config {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+}
+
+.game__blurb {
+  color: var(--text-primary);
+  line-height: var(--lh-relaxed);
+}
+
+.game__section {
+  display: grid;
+  gap: var(--s-3);
+  width: 100%;
+  margin-top: var(--s-2);
+}
+
+.game__section-title {
+  color: var(--text-accent);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.game__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.game__tag {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-chip);
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+}
+
+.game__reviews {
+  display: grid;
+  gap: var(--s-3);
+  width: 100%;
+}
+
+.game__review {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-card);
+}
+
+.game__review-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.game__review-config {
+  color: var(--text-primary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+}
+
+.game__review-match {
+  padding: 3px 10px;
+  border-radius: var(--r-chip);
+  background: var(--c-rose-pale);
+  color: var(--text-accent);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.game__review-comment {
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.game__review-author {
+  color: var(--text-community);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+}
+
+.game__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+}
+
+@media (min-width: 560px) {
+  .game .setup__title {
+    font-size: var(--fs-screen);
+  }
+}
+
 @media (min-width: 720px) {
   .results__filters {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);

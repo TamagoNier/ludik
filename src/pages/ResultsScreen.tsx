@@ -46,7 +46,7 @@ export default function ResultsScreen() {
     );
 
   const handleOpenGame = (gameId: string): void => {
-    navigate(`/app/regles/${gameId}`, { state: { config } });
+    navigate(`/app/jeu/${gameId}`, { state: { config } });
   };
 
   return (
