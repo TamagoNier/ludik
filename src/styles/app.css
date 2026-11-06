@@ -51,6 +51,10 @@
 }
 
 .app__exit {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--text-secondary);
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
@@ -59,6 +63,12 @@
 
 .app__exit:hover {
   color: var(--text-primary);
+}
+
+/* Pseudonyme du compte connecté (charte : Violet = communauté). */
+.auth__pseudo {
+  color: var(--text-community);
+  font-weight: var(--fw-bold);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -988,3 +998,72 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* --------------------------------------------------------------------------
+   Auth — connexion et création de compte
+   -------------------------------------------------------------------------- */
+.auth {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--s-6) var(--gutter);
+}
+
+.auth__panel {
+  width: min(440px, 100%);
+  padding: var(--s-8) var(--s-6);
+  border: 1px solid var(--border);
+  border-radius: var(--r-panel);
+  background: var(--bg-surface);
+}
+
+.auth__title {
+  font-size: var(--fs-section);
+  margin-bottom: var(--s-3);
+}
+
+.auth__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: var(--s-6) 0;
+}
+
+.auth__tabs .choice {
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: var(--fs-small);
+}
+
+.auth__form > .field {
+  margin-bottom: var(--s-4);
+}
+
+.auth__error {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-rouille);
+  border-radius: var(--r-control);
+  background: var(--bg-selected);
+  color: var(--text-accent);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+}
+
+.auth__submit {
+  width: 100%;
+  margin-top: var(--s-2);
+}
+
+.auth__submit:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.auth__footnote {
+  margin-top: var(--s-6);
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+  text-wrap: balance;
+}
+

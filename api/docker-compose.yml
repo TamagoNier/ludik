@@ -1,0 +1,21 @@
+# PostgreSQL de développement — Ludik API
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ludik-db
+    environment:
+      POSTGRES_USER: ludik
+      POSTGRES_PASSWORD: ludik
+      POSTGRES_DB: ludik
+    ports:
+      - '5432:5432'
+    volumes:
+      - ludik-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ludik']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ludik-db-data:

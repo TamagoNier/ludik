@@ -13,19 +13,35 @@ import GameScreen from './pages/GameScreen';
 import ListsScreen from './pages/ListsScreen';
 import OnboardingScreen from './pages/OnboardingScreen';
 import ModerationScreen from './pages/ModerationScreen';
+import AuthScreen from './pages/AuthScreen';
+import RequireAuth from './components/app/RequireAuth';
+import RequireAdmin from './components/app/RequireAdmin';
+import { AuthProvider } from './state/auth';
 
 const router = createBrowserRouter([
   { path: '/', element: <Landing /> },
+  { path: '/app/connexion', element: <AuthScreen /> },
   {
     path: '/app',
-    element: <AppLayout />,
+    element: (
+      <RequireAuth>
+        <AppLayout />
+      </RequireAuth>
+    ),
     children: [
       { index: true, element: <SetupScreen /> },
       { path: 'resultats', element: <ResultsScreen /> },
       { path: 'jeu/:gameId', element: <GameScreen /> },
       { path: 'listes', element: <ListsScreen /> },
       { path: 'onboarding', element: <OnboardingScreen /> },
-      { path: 'moderation', element: <ModerationScreen /> },
+      {
+        path: 'moderation',
+        element: (
+          <RequireAdmin>
+            <ModerationScreen />
+          </RequireAdmin>
+        ),
+      },
       { path: 'regles/:gameId', element: <RulesScreen /> },
       { path: 'publier/:gameId?', element: <PublishScreen /> },
     ],
@@ -40,6 +56,9 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 );
+

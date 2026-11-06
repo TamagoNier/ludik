@@ -1,10 +1,12 @@
 import { Dices } from 'lucide-react';
 import { Link, Outlet } from 'react-router';
+import { useAuth } from '../../state/authContext';
 import { AppStateProvider } from '../../state/appState';
 import '../../styles/app.css';
 
 /** Coquille de l'application : header compact + écran courant, sous le store persistant. */
 export default function AppLayout() {
+  const { user, logout } = useAuth();
   return (
     <AppStateProvider>
       <div className="app">
@@ -19,12 +21,19 @@ export default function AppLayout() {
           <Link className="app__exit" to="/app/listes">
             Mes listes
           </Link>
-          <Link className="app__exit" to="/app/moderation">
-            Modération
-          </Link>
+          {user?.role === 'admin' && (
+            <Link className="app__exit" to="/app/moderation">
+              Modération
+            </Link>
+          )}
           <Link className="app__exit" to="/">
             Présentation
           </Link>
+          {user && (
+            <button type="button" className="app__exit" onClick={logout}>
+              <span className="auth__pseudo">{user.pseudo}</span> · Quitter
+            </button>
+          )}
         </nav>
       </header>
         <Outlet />
