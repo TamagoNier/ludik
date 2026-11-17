@@ -13,6 +13,7 @@ import GameScreen from './pages/GameScreen';
 import ListsScreen from './pages/ListsScreen';
 import OnboardingScreen from './pages/OnboardingScreen';
 import ModerationScreen from './pages/ModerationScreen';
+import EventsAdminScreen from './pages/EventsAdminScreen';
 import AuthScreen from './pages/AuthScreen';
 import RequireAuth from './components/app/RequireAuth';
 import RequireAdmin from './components/app/RequireAdmin';
@@ -39,6 +40,14 @@ const router = createBrowserRouter([
         element: (
           <RequireAdmin>
             <ModerationScreen />
+          </RequireAdmin>
+        ),
+      },
+      {
+        path: 'evenements',
+        element: (
+          <RequireAdmin>
+            <EventsAdminScreen />
           </RequireAdmin>
         ),
       },

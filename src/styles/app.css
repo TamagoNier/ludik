@@ -25,6 +25,7 @@
 }
 
 .app__brand {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
@@ -243,8 +244,8 @@
 .game-card__cover {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 60px;
+  height: 80px;
   flex: none;
   border-radius: var(--r-control);
   color: var(--c-creme);
@@ -343,7 +344,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--s-5);
+  gap: var(--s-4);
 }
 
 .onboarding .setup__title {
@@ -422,6 +423,55 @@
   color: var(--text-primary);
 }
 
+.listes__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.listes__count {
+  color: var(--text-secondary);
+}
+
+.listes__tools {
+  display: flex;
+  gap: var(--s-1);
+}
+
+.listes__tool {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.listes__tool:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.listes__rename,
+.listes__create-row {
+  display: flex;
+  gap: var(--s-2);
+  width: 100%;
+}
+
+.listes__create {
+  width: 100%;
+  max-width: 480px;
+}
+
+.game__lists-manage {
+  align-self: center;
+  padding: 0 var(--s-2);
+}
+
 /* Fiche de liste : le lien porte la zone lisible, le retrait est un geste séparé. */
 .game-card__main {
   display: flex;
@@ -456,6 +506,15 @@
   display: flex;
   align-items: center;
   gap: var(--s-4);
+  min-width: 0;
+  /* Admins get two extra links: scroll sideways instead of overflowing on phones. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.app__nav .app__exit {
+  flex: none;
+  white-space: nowrap;
 }
 
 .game__chips {
@@ -475,7 +534,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--s-5);
+  gap: var(--s-4);
   max-width: 720px;
   margin: 0 auto;
   padding: var(--s-8) var(--s-4) var(--s-16);
@@ -519,7 +578,89 @@
 
 .moderation__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--s-2);
+}
+
+.moderation__ban {
+  border-color: var(--text-accent);
+  color: var(--text-accent);
+}
+
+.moderation__notice {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+}
+
+.moderation__reports {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--bg-surface);
+  font-size: var(--fs-small);
+}
+
+.moderation__reports-title {
+  color: var(--text-accent);
+  font-weight: var(--fw-bold);
+}
+
+.moderation__reports ul {
+  display: grid;
+  gap: var(--s-1);
+  list-style: none;
+}
+
+/* Report a published post ---------------------------------------------------- */
+
+.game__review-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.report {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.report__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-chip);
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.report__button:hover {
+  border-color: var(--border-disabled);
+  color: var(--text-primary);
+}
+
+.report__done {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+}
+
+.report__error {
+  color: var(--text-accent);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -834,9 +975,14 @@
   gap: var(--s-3);
 }
 
-.game__header .game-card__cover {
-  width: 64px;
-  height: 64px;
+.game-card__cover--img {
+  object-fit: cover;
+  background: var(--bg-card);
+}
+
+.game-card__cover--large {
+  width: 108px;
+  height: 144px;
   font-size: var(--fs-card);
 }
 
@@ -952,9 +1098,9 @@
 
 .game__form {
   display: grid;
-  gap: var(--s-5);
+  gap: var(--s-4);
   width: 100%;
-  padding: var(--s-5);
+  padding: var(--s-4);
   border: 1px dashed var(--border-disabled);
   border-radius: var(--r-card);
   background: var(--bg-surface);
@@ -1067,3 +1213,65 @@
   text-wrap: balance;
 }
 
+
+.report__dialog {
+  width: min(480px, calc(100vw - 2 * var(--s-4)));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.report__dialog::backdrop {
+  background: var(--bg-page-translucent);
+}
+
+.report__form {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--s-4);
+}
+
+.report__title {
+  font-size: var(--fs-card);
+  font-weight: var(--fw-extrabold);
+}
+
+.report__lead {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+}
+
+.report__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-2);
+}
+
+.report__send {
+  border-color: var(--text-accent);
+  color: var(--text-accent);
+}
+
+/* Admin: events ------------------------------------------------------------- */
+
+.events-admin__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.events-admin__row .field,
+.events-admin__row .publish__input {
+  min-width: 0;
+}
+
+.events-admin__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}

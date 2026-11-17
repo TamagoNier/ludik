@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="Codenames">
+  <rect width="300" height="400" rx="18" fill="#1E2733"/>
+  <g opacity="0.55">
+    <path d="M20 25 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M115 25 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M210 25 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M50 90 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M145 90 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M240 90 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M20 155 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M115 155 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M210 155 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M50 220 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M145 220 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M240 220 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M20 285 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M115 285 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M210 285 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M50 350 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M145 350 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+    <path d="M240 350 h60 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-34 l-14 12 v-12 h-12 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#2C3948"/>
+  </g>
+  <rect x="18" y="18" width="264" height="364" rx="12" fill="none" stroke="#FFFBF4" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="34" y="110" width="232" height="190" rx="14" fill="#1E2733" fill-opacity="0.92"/>
+  <g font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="150" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#E9E1D2" letter-spacing="2">AMBIANCE</text>
+    <text x="150" y="215.0" text-anchor="middle" font-size="40" font-weight="800" fill="#FFFBF4" letter-spacing="-0.5">Codenames</text>
+    <text x="150" y="352" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFBF4">4–7+ joueurs · 15 min · 10+</text>
+  </g>
+  <circle cx="150" cy="326" r="3" fill="#F7755B"/>
+</svg>

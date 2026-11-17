@@ -1,4 +1,5 @@
 import { Dices } from 'lucide-react';
+import { Link } from 'react-router';
 
 export default function Footer() {
   return (
@@ -18,8 +19,9 @@ export default function Footer() {
 
         <nav className="footer__links" aria-label="Liens de pied de page">
           <a href="#parcours">Comment ça marche</a>
-          <a href="#pourquoi">Pourquoi Ludik</a>
-          <a href="#waitlist">Rejoindre la bêta</a>
+          <a href="#actu">Actu de la bêta</a>
+          <a href="#evenements">Événements</a>
+          <Link to="/app">Ouvrir l’application</Link>
         </nav>
 
         <address className="footer__contact">

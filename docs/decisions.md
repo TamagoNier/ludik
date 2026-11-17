@@ -31,10 +31,11 @@ Toutes les couleurs, tailles et espacements passent par `src/styles/tokens.css`.
 Aucun hex en dur dans un composant. Pas de Tailwind (le fichier de config existant
 est un reliquat sans dépendance installée et a été supprimé).
 
-## D006 — Données : BGG + base locale
+## D006 — Données : base locale uniquement (révisée le 17/11/2026)
 
-Import via l'API BoardGameGeek, stockage local PostgreSQL, enrichissement manuel et
-communautaire. Aucune dépendance à une API non documentée (MyLudo).
+~~Import via l'API BoardGameGeek~~ : abandonné, voir D013. Le catalogue est rédigé
+par l'équipe et versionné dans le dépôt ; le contenu communautaire vit dans
+PostgreSQL. Aucune dépendance à une API de jeux externe.
 
 ## D007 — Périmètre MVP limité aux Must
 
@@ -68,7 +69,7 @@ le `state` React Router (D010) reste toléré pour les deep-links, avec repli su
 le store. Quand l'API NestJS arrive, on remplace le stockage du provider — les
 écrans n'ont pas à changer.
 
-## D011 — Import BGG : application enregistrée + Bearer token
+## D011 — Import BGG : application enregistrée + Bearer token (abandonnée, voir D013)
 
 Depuis la policy BGG du 02/07/2025, la XML API exige une application approuvée et
 un `Authorization: Bearer <token>` (ex. curl 401 vérifié le 04/11/2026). Ludik
@@ -77,3 +78,12 @@ prévu au modèle F13). Le script `tools/bgg-import.mjs` (`npm run bgg:import`) 
 les `bggId` des fiches d'amorçage, appelle `thing?stats=1` par lots de 40 avec
 retry sur 503/202, et écrit `data/bgg-catalog.json` + un rapport d'écarts. Le
 token vit dans l'environnement (`BGG_TOKEN`), jamais dans le dépôt.
+
+## D013 — Catalogue local, plus d'API BoardGameGeek (17/11/2026)
+
+Ludik se désolidarise de BGG : le script `tools/bgg-import.mjs` et les champs
+`bggId` / `bggName` sont supprimés. Le catalogue (~105 jeux) vit dans
+`src/data/catalog/`, les résumés de règles officielles et simplifiées dans
+`src/data/rules/` (toujours des résumés, D009). Les avis, variantes et versions
+courtes de la communauté sont des posts de l'API ; des comptes, avis et variantes
+de démonstration se chargent avec `npm run seed` (dossier `api/`).

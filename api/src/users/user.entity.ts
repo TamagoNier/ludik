@@ -27,6 +27,10 @@ export class User {
   @Column({ type: 'text', default: 'member' })
   role!: UserRole;
 
+  /** Set by moderation: a banned account can neither sign in nor post. */
+  @Column({ type: 'boolean', default: false })
+  banned!: boolean;
+
   @CreateDateColumn({ type: 'timestamptz', name: 'created_at' })
   createdAt!: Date;
 }

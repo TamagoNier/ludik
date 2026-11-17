@@ -5,10 +5,8 @@ import { GAMES_COOPERATIF } from './catalog/cooperatif';
 import { GAMES_FAMILIAL } from './catalog/familial';
 
 /**
- * Base d'amorçage de la maquette cliquable (jalon de novembre) : ~45 fiches
- * rédigées par l'équipe, réparties par style. Les ids BGG ont été vérifiés
- * via Wikidata (P2339) ; l'import BGG complètera les manquants et apportera
- * les données chiffrées exactes (joueurs, durée, note).
+ * Local game catalog: ~100 games written by the team, split by style.
+ * Ludik no longer depends on an external games API; this file is the source.
  */
 export const GAMES: BoardGame[] = [
   ...GAMES_AMBIANCE,

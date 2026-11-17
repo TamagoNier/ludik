@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { groupConfigLabel, type GroupConfig } from '../types/group';
-import { RULE_VARIANT_KIND_LABELS, type RuleVariant } from '../types/game';
+import { RULE_VARIANT_KIND_LABELS, type RuleVariantKind } from '../types/game';
 import { GAMES } from '../data/games';
 import { RULES } from '../data/rules';
 import { useAppState } from '../state/appState';
+import { useAuth } from '../state/authContext';
+import ReportButton from '../components/app/ReportButton';
+import { fetchRulePosts, type ApiRulePost } from '../lib/api';
 
 interface LocationState {
   config: GroupConfig;
@@ -34,6 +37,25 @@ export default function RulesScreen() {
     config.level === 'debutants' ? 'simplifie' : 'officiel',
   );
   const [reading, setReading] = useState(false);
+  const { user } = useAuth();
+  const [posts, setPosts] = useState<ApiRulePost[]>([]);
+  const gameKey = game?.id;
+  useEffect(() => {
+    if (!gameKey) return;
+    let cancelled = false;
+    fetchRulePosts(gameKey)
+      .then((rows) => {
+        if (!cancelled) setPosts(rows);
+      })
+      .catch(() => {
+        // Community rules are a bonus: the team summary stays readable offline.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [gameKey]);
+  const communityShort = posts.filter((post) => post.kind === 'simplifie');
+  const communityVariants = posts.filter((post) => post.kind !== 'simplifie');
 
   if (!game) {
     return (
@@ -148,12 +170,24 @@ export default function RulesScreen() {
           aria-labelledby="rules-tab-simplifie"
           tabIndex={0}
         >
-          <p className="rules__credit">par {rules.simplifie.credit}</p>
+          <p className="rules__credit">par l’équipe Ludik</p>
           <ol className="rules__steps">
-            {rules.simplifie.steps.map((step, index) => (
+            {rules.simplifie.map((step, index) => (
               <li key={index}>{step}</li>
             ))}
           </ol>
+          {communityShort.map((post) => (
+            <article className="rules__variant" key={post.id}>
+              <span className="rules__variant-kind">Version de la communauté</span>
+              <h3>{post.title}</h3>
+              <ol className="rules__steps">
+                {post.body.map((step, index) => (
+                  <li key={index}>{step}</li>
+                ))}
+              </ol>
+              <CommunityCredit post={post} viewerId={user?.id} />
+            </article>
+          ))}
         </div>
       )}
 
@@ -165,14 +199,23 @@ export default function RulesScreen() {
           aria-labelledby="rules-tab-variantes"
           tabIndex={0}
         >
-          {rules.variantes.length === 0 ? (
+          {communityVariants.length === 0 ? (
             <p className="rules__disclaimer">
               Pas encore de variante : sois le premier à la publier.
             </p>
           ) : (
             <div className="rules__variants">
-              {rules.variantes.map((variant) => (
-                <VariantCard variant={variant} key={variant.title} />
+              {communityVariants.map((post) => (
+                <article className="rules__variant" key={post.id}>
+                  <span className="rules__variant-kind">
+                    {RULE_VARIANT_KIND_LABELS[post.kind as RuleVariantKind]}
+                  </span>
+                  <h3>{post.title}</h3>
+                  {post.body.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                  <CommunityCredit post={post} viewerId={user?.id} />
+                </article>
               ))}
             </div>
           )}
@@ -200,13 +243,12 @@ export default function RulesScreen() {
   );
 }
 
-function VariantCard({ variant }: { variant: RuleVariant }) {
+
+function CommunityCredit({ post, viewerId }: { post: ApiRulePost; viewerId?: string }) {
   return (
-    <article className="rules__variant">
-      <span className="rules__variant-kind">{RULE_VARIANT_KIND_LABELS[variant.kind]}</span>
-      <h3>{variant.title}</h3>
-      <p>{variant.summary}</p>
-      <p className="rules__credit">par {variant.credit}</p>
-    </article>
+    <div className="game__review-bottom">
+      <p className="rules__credit">par @{post.author.pseudo}</p>
+      {post.author.id !== viewerId && <ReportButton targetType="rule" targetId={post.id} />}
+    </div>
   );
 }

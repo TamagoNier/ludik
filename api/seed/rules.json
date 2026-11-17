@@ -1,0 +1,1025 @@
+[
+ {
+  "game": "just-one",
+  "author": "clem_ludo",
+  "kind": "coop",
+  "title": "Duo silencieux",
+  "body": [
+   "À deux joueurs : chaque joueur écrit deux indices au lieu d’un, mais ils doivent être de sens opposé, par exemple chaud et froid."
+  ]
+ },
+ {
+  "game": "just-one",
+  "author": "malou_games",
+  "kind": "maison",
+  "title": "Le passe des timides",
+  "body": [
+   "Une fois par manche, un joueur peut effacer son indice avant la comparaison sans en écrire un autre."
+  ]
+ },
+ {
+  "game": "codenames",
+  "author": "perrine.b",
+  "kind": "reequilibre",
+  "title": "Handicap pour les experts",
+  "body": [
+   "Quand une équipe d’habitués joue contre des débutants, son maître-espion ne peut pas donner d’indice supérieur à 2."
+  ]
+ },
+ {
+  "game": "codenames",
+  "author": "loup_du_83",
+  "kind": "maison",
+  "title": "Mots imposés",
+  "body": [
+   "Avant la partie, chaque joueur ajoute une carte avec un mot de son choix dans la grille. Fous rires garantis."
+  ]
+ },
+ {
+  "game": "dixit",
+  "author": "ines_dixit",
+  "kind": "maison",
+  "title": "Le conteur chanteur",
+  "body": [
+   "Le conteur doit fredonner un air ou chanter une phrase au lieu de parler. Les cartes prennent un autre sens."
+  ]
+ },
+ {
+  "game": "dixit",
+  "author": "famille_randault",
+  "kind": "reequilibre",
+  "title": "Version enfants",
+  "body": [
+   "Avec des enfants de moins de 8 ans, on retire la règle « tout le monde trouve = 0 point » : le conteur marque à chaque bonne réponse."
+  ]
+ },
+ {
+  "game": "times-up",
+  "author": "thom_toulon",
+  "kind": "maison",
+  "title": "La manche du son",
+  "body": [
+   "On ajoute une quatrième manche : uniquement des bruitages, pas de gestes."
+  ]
+ },
+ {
+  "game": "dobble",
+  "author": "sophie_en_famille",
+  "kind": "reequilibre",
+  "title": "Avance aux petits",
+  "body": [
+   "Les enfants de moins de 6 ans jouent avec deux cartes face visible au lieu d’une : ils ont deux chances de trouver."
+  ]
+ },
+ {
+  "game": "wavelength",
+  "author": "perrine.b",
+  "kind": "coop",
+  "title": "Tous ensemble",
+  "body": [
+   "Pas d’équipes : tout le groupe joue contre le jeu et doit marquer 25 points en 8 tours."
+  ]
+ },
+ {
+  "game": "concept",
+  "author": "hugo_trains",
+  "kind": "maison",
+  "title": "Concept muet total",
+  "body": [
+   "Les devineurs n’ont pas le droit de parler : ils écrivent leurs propositions sur une ardoise."
+  ]
+ },
+ {
+  "game": "secret-hitler",
+  "author": "max_bluff",
+  "kind": "reequilibre",
+  "title": "Libéraux renforcés",
+  "body": [
+   "À 7-8 joueurs, on retire une loi fasciste de la pioche pour équilibrer les chances."
+  ]
+ },
+ {
+  "game": "loup-garou",
+  "author": "camille_ludik",
+  "kind": "maison",
+  "title": "Les morts parlent",
+  "body": [
+   "Les joueurs éliminés deviennent des fantômes : une fois par partie, chacun peut dire un mot au village."
+  ]
+ },
+ {
+  "game": "decrypto",
+  "author": "antoine_expert",
+  "kind": "reequilibre",
+  "title": "Interception difficile",
+  "body": [
+   "Il faut trois interceptions pour gagner, mais deux erreurs de communication font toujours perdre."
+  ]
+ },
+ {
+  "game": "exploding-kittens",
+  "author": "margaux_petitsjeux",
+  "kind": "maison",
+  "title": "Chaton en dernier",
+  "body": [
+   "On place tous les chatons explosifs dans la moitié inférieure de la pioche : début plus calme, fin explosive."
+  ]
+ },
+ {
+  "game": "skull",
+  "author": "max_bluff",
+  "kind": "maison",
+  "title": "Double crâne",
+  "body": [
+   "Avec 5 joueurs ou plus, chacun reçoit deux crânes et deux roses. Le bluff devient bien plus risqué."
+  ]
+ },
+ {
+  "game": "blanc-manger-coco",
+  "author": "thom_toulon",
+  "kind": "maison",
+  "title": "Le juge tournant",
+  "body": [
+   "Le juge ne choisit pas : tout le monde vote à main levée pour la meilleure réponse, sauf pour la sienne."
+  ]
+ },
+ {
+  "game": "taboo",
+  "author": "camille_ludik",
+  "kind": "maison",
+  "title": "Taboo à une main",
+  "body": [
+   "Le joueur qui fait deviner doit aussi garder une main derrière le dos : pas de gestes pour aider."
+  ]
+ },
+ {
+  "game": "pictionary",
+  "author": "yanis83",
+  "kind": "maison",
+  "title": "Sans plateau",
+  "body": [
+   "On joue en équipes avec un minuteur, sans plateau : la première équipe à 10 mots trouvés gagne."
+  ]
+ },
+ {
+  "game": "perudo",
+  "author": "karim_strat",
+  "kind": "reequilibre",
+  "title": "Dernier dé",
+  "body": [
+   "Le joueur qui n’a plus qu’un dé fait une manche « palifico » : les 1 ne sont plus des jokers et la valeur ne peut pas changer."
+  ]
+ },
+ {
+  "game": "jungle-speed",
+  "author": "nina_joue",
+  "kind": "maison",
+  "title": "Totem invisible",
+  "body": [
+   "On remplace le totem par une cuillère posée au centre : plus petite, plus dure à attraper."
+  ]
+ },
+ {
+  "game": "bang",
+  "author": "hugo_trains",
+  "kind": "reequilibre",
+  "title": "Shérif plus solide",
+  "body": [
+   "À 4 joueurs, le shérif commence avec un point de vie supplémentaire."
+  ]
+ },
+ {
+  "game": "avalon",
+  "author": "max_bluff",
+  "kind": "maison",
+  "title": "Dame du Lac",
+  "body": [
+   "Après la deuxième quête, le chef peut regarder la loyauté d’un joueur, qui récupère ensuite le jeton."
+  ]
+ },
+ {
+  "game": "telestrations",
+  "author": "camille_ludik",
+  "kind": "maison",
+  "title": "Dessin à la main gauche",
+  "body": [
+   "Tout le monde dessine avec sa main non dominante. Les résultats sont encore plus absurdes."
+  ]
+ },
+ {
+  "game": "saboteur",
+  "author": "clem_ludo",
+  "kind": "reequilibre",
+  "title": "Saboteur unique",
+  "body": [
+   "À 4 joueurs, il n’y a qu’un seul saboteur, mais il connaît la position du trésor dès le départ."
+  ]
+ },
+ {
+  "game": "insider",
+  "author": "lea_boardgames",
+  "kind": "maison",
+  "title": "Deux initiés",
+  "body": [
+   "À 7 ou 8 joueurs, on ajoute un deuxième initié. Le vote final devient très tendu."
+  ]
+ },
+ {
+  "game": "taco-chat",
+  "author": "sophie_en_famille",
+  "kind": "reequilibre",
+  "title": "Avance aux petits",
+  "body": [
+   "Les enfants de moins de 6 ans n’ont pas à faire les gestes des cartes spéciales."
+  ]
+ },
+ {
+  "game": "top-ten",
+  "author": "ines_dixit",
+  "kind": "maison",
+  "title": "Le Top Ten inversé",
+  "body": [
+   "Le chef de manche donne le classement, et les joueurs doivent retrouver le thème."
+  ]
+ },
+ {
+  "game": "hues-and-cues",
+  "author": "bastien_meeple",
+  "kind": "coop",
+  "title": "Tous contre la couleur",
+  "body": [
+   "Le groupe a 10 manches pour viser juste ; chaque pion à une case de la cible vaut un point d’équipe."
+  ]
+ },
+ {
+  "game": "cortex-challenge",
+  "author": "margaux_petitsjeux",
+  "kind": "reequilibre",
+  "title": "Bonus aux petits",
+  "body": [
+   "Les enfants n’ont besoin que de trois pièces de cerveau pour gagner."
+  ]
+ },
+ {
+  "game": "azul",
+  "author": "nour_ludo",
+  "kind": "reequilibre",
+  "title": "Mur libre",
+  "body": [
+   "On joue sur la face grise du plateau : on choisit soi-même où placer chaque couleur sur le mur."
+  ]
+ },
+ {
+  "game": "seven-wonders",
+  "author": "karim_strat",
+  "kind": "maison",
+  "title": "Draft inversé",
+  "body": [
+   "À l’âge II, on fait passer les cartes dans le même sens qu’à l’âge I : on change de voisins à surveiller."
+  ]
+ },
+ {
+  "game": "carcassonne",
+  "author": "hugo_trains",
+  "kind": "maison",
+  "title": "Tuiles en main",
+  "body": [
+   "Chaque joueur garde trois tuiles en main et choisit celle qu’il pose. Plus tactique, plus long."
+  ]
+ },
+ {
+  "game": "splendor",
+  "author": "jeanne_coop",
+  "kind": "maison",
+  "title": "Nobles visibles dès le départ",
+  "body": [
+   "On ajoute un noble de plus que le nombre de joueurs pour plus de choix."
+  ]
+ },
+ {
+  "game": "catan",
+  "author": "toulon_meeple",
+  "kind": "reequilibre",
+  "title": "Pas de 7 aux deux premiers tours",
+  "body": [
+   "Le voleur ne bouge pas pendant les deux premiers tours : moins de frustration au départ."
+  ]
+ },
+ {
+  "game": "ticket-to-ride",
+  "author": "hugo_trains",
+  "kind": "maison",
+  "title": "Destinations cachées",
+  "body": [
+   "Les destinations de départ sont tirées au hasard et ne peuvent pas être défaussées."
+  ]
+ },
+ {
+  "game": "kingdomino",
+  "author": "chloe_cosy",
+  "kind": "maison",
+  "title": "Grand royaume",
+  "body": [
+   "À deux, on construit un royaume de 7 × 7 avec tous les dominos."
+  ]
+ },
+ {
+  "game": "wingspan",
+  "author": "karim_strat",
+  "kind": "reequilibre",
+  "title": "Main de départ draftée",
+  "body": [
+   "Les cartes oiseau de départ sont draftées : on en garde une et on passe le reste."
+  ]
+ },
+ {
+  "game": "terraforming-mars",
+  "author": "antoine_expert",
+  "kind": "maison",
+  "title": "Corporations draftées",
+  "body": [
+   "Chacun reçoit trois corporations et en garde une."
+  ]
+ },
+ {
+  "game": "seven-wonders-duel",
+  "author": "thom_toulon",
+  "kind": "reequilibre",
+  "title": "Choix des merveilles",
+  "body": [
+   "Les merveilles sont choisies en alternance, mais celui qui commence la partie prend la dernière."
+  ]
+ },
+ {
+  "game": "coup",
+  "author": "max_bluff",
+  "kind": "maison",
+  "title": "L’Inquisiteur",
+  "body": [
+   "On remplace l’Ambassadeur par un Inquisiteur qui peut regarder une carte d’un autre joueur."
+  ]
+ },
+ {
+  "game": "love-letter",
+  "author": "nina_joue",
+  "kind": "maison",
+  "title": "Princesse invisible",
+  "body": [
+   "La Princesse est remise dans la pioche face cachée après chaque manche."
+  ]
+ },
+ {
+  "game": "ark-nova",
+  "author": "antoine_expert",
+  "kind": "reequilibre",
+  "title": "Départ plus rapide",
+  "body": [
+   "Chaque joueur commence avec 5 pièces de plus pour accélérer la première manche."
+  ]
+ },
+ {
+  "game": "agricola",
+  "author": "karim_strat",
+  "kind": "reequilibre",
+  "title": "Version familiale",
+  "body": [
+   "Pour une première partie : pas de cartes Aménagement mineur ni Savoir-faire."
+  ]
+ },
+ {
+  "game": "puerto-rico",
+  "author": "karim_strat",
+  "kind": "maison",
+  "title": "Bâtiments aléatoires",
+  "body": [
+   "On retire au hasard trois bâtiments violets pour changer les stratégies."
+  ]
+ },
+ {
+  "game": "dominion",
+  "author": "hugo_trains",
+  "kind": "maison",
+  "title": "Royaume aléatoire",
+  "body": [
+   "Les dix cartes Royaume sont tirées au hasard, sans recommandation."
+  ]
+ },
+ {
+  "game": "everdell",
+  "author": "chloe_cosy",
+  "kind": "reequilibre",
+  "title": "Cité de 18 cartes",
+  "body": [
+   "À deux joueurs, la cité peut contenir 18 cartes au lieu de 15."
+  ]
+ },
+ {
+  "game": "scythe",
+  "author": "toulon_meeple",
+  "kind": "maison",
+  "title": "Plateaux aléatoires",
+  "body": [
+   "On tire au hasard faction et plateau joueur pour plus de variété."
+  ]
+ },
+ {
+  "game": "brass-birmingham",
+  "author": "antoine_expert",
+  "kind": "reequilibre",
+  "title": "Prêt limité",
+  "body": [
+   "Un joueur ne peut emprunter que deux fois par ère."
+  ]
+ },
+ {
+  "game": "dune-imperium",
+  "author": "toulon_meeple",
+  "kind": "maison",
+  "title": "Alliés rapides",
+  "body": [
+   "Les alliances des factions se gagnent dès 3 points d’influence au lieu de 4."
+  ]
+ },
+ {
+  "game": "root",
+  "author": "lea_boardgames",
+  "kind": "reequilibre",
+  "title": "Premier jeu",
+  "body": [
+   "Pour une première partie, on joue avec la Marquise et la Canopée uniquement."
+  ]
+ },
+ {
+  "game": "viticulture",
+  "author": "chloe_cosy",
+  "kind": "maison",
+  "title": "Vendange abondante",
+  "body": [
+   "Chaque joueur commence avec une vigne déjà plantée."
+  ]
+ },
+ {
+  "game": "power-grid",
+  "author": "karim_strat",
+  "kind": "maison",
+  "title": "Enchères secrètes",
+  "body": [
+   "Les enchères se font en secret, en écrivant son montant. Plus rapide."
+  ]
+ },
+ {
+  "game": "castles-of-burgundy",
+  "author": "jeanne_coop",
+  "kind": "maison",
+  "title": "Dés partagés",
+  "body": [
+   "On lance un seul dé commun en plus des siens : tout le monde peut l’utiliser."
+  ]
+ },
+ {
+  "game": "lost-ruins-of-arnak",
+  "author": "bastien_meeple",
+  "kind": "reequilibre",
+  "title": "Recherche facile",
+  "body": [
+   "Le premier joueur à atteindre le temple ne gagne pas de bonus supplémentaire."
+  ]
+ },
+ {
+  "game": "concordia",
+  "author": "karim_strat",
+  "kind": "maison",
+  "title": "Commerce libre",
+  "body": [
+   "Le Marchand permet de vendre deux types de marchandises en plus."
+  ]
+ },
+ {
+  "game": "small-world",
+  "author": "yanis83",
+  "kind": "maison",
+  "title": "Peuples tirés au sort",
+  "body": [
+   "Chaque joueur reçoit deux combinaisons et en choisit une, au lieu de piocher dans la ligne."
+  ]
+ },
+ {
+  "game": "jaipur",
+  "author": "thom_toulon",
+  "kind": "maison",
+  "title": "Chameaux limités",
+  "body": [
+   "On ne peut pas garder plus de cinq chameaux dans son enclos."
+  ]
+ },
+ {
+  "game": "santorini",
+  "author": "hugo_trains",
+  "kind": "maison",
+  "title": "Bâtisseur unique",
+  "body": [
+   "Chaque joueur n’a qu’un bâtisseur. Parties plus courtes et plus tactiques."
+  ]
+ },
+ {
+  "game": "hive",
+  "author": "thom_toulon",
+  "kind": "reequilibre",
+  "title": "Reine en premier",
+  "body": [
+   "La reine doit être posée au premier tour."
+  ]
+ },
+ {
+  "game": "patchwork",
+  "author": "chloe_cosy",
+  "kind": "maison",
+  "title": "Couverture libre",
+  "body": [
+   "On peut retourner une pièce de tissu une fois posée, en payant un bouton."
+  ]
+ },
+ {
+  "game": "mr-jack",
+  "author": "max_bluff",
+  "kind": "reequilibre",
+  "title": "Jack prudent",
+  "body": [
+   "Jack doit annoncer sa visibilité à chaque tour, même s’il ne s’est pas déplacé."
+  ]
+ },
+ {
+  "game": "the-crew",
+  "author": "jeanne_coop",
+  "kind": "reequilibre",
+  "title": "Communication libre",
+  "body": [
+   "Pour apprendre, chaque joueur peut communiquer deux fois par mission."
+  ]
+ },
+ {
+  "game": "pandemic",
+  "author": "bastien_meeple",
+  "kind": "reequilibre",
+  "title": "Épidémies réduites",
+  "body": [
+   "Pour une première partie, on joue avec 3 cartes Épidémie au lieu de 4."
+  ]
+ },
+ {
+  "game": "forbidden-island",
+  "author": "sophie_en_famille",
+  "kind": "reequilibre",
+  "title": "Île plus lente",
+  "body": [
+   "La montée des eaux commence au niveau le plus bas, même en mode normal."
+  ]
+ },
+ {
+  "game": "hanabi",
+  "author": "jeanne_coop",
+  "kind": "coop",
+  "title": "Indice double",
+  "body": [
+   "Une fois par partie, un joueur peut donner un indice de couleur et de valeur en même temps."
+  ]
+ },
+ {
+  "game": "the-mind",
+  "author": "ines_dixit",
+  "kind": "maison",
+  "title": "Une seule main",
+  "body": [
+   "Chaque joueur ne joue qu’avec une main posée sur la table : interdiction de tapoter."
+  ]
+ },
+ {
+  "game": "sky-team",
+  "author": "chloe_cosy",
+  "kind": "reequilibre",
+  "title": "Café gratuit",
+  "body": [
+   "Chaque joueur commence avec un jeton café supplémentaire."
+  ]
+ },
+ {
+  "game": "unlock",
+  "author": "camille_ludik",
+  "kind": "maison",
+  "title": "Sans application",
+  "body": [
+   "On remplace l’application par un minuteur de 60 minutes et un maître du jeu qui vérifie les codes."
+  ]
+ },
+ {
+  "game": "exit",
+  "author": "bastien_meeple",
+  "kind": "maison",
+  "title": "Sans découper",
+  "body": [
+   "On photographie et on imprime le matériel pour pouvoir prêter la boîte ensuite."
+  ]
+ },
+ {
+  "game": "spirit-island",
+  "author": "antoine_expert",
+  "kind": "reequilibre",
+  "title": "Île plus douce",
+  "body": [
+   "Pour débuter, on retire les cartes Événement et les cartes Peur de niveau 3."
+  ]
+ },
+ {
+  "game": "sherlock",
+  "author": "ines_dixit",
+  "kind": "maison",
+  "title": "Limite de pistes",
+  "body": [
+   "L’équipe s’impose une limite de 10 pistes : au-delà, elle doit accuser."
+  ]
+ },
+ {
+  "game": "mysterium",
+  "author": "ines_dixit",
+  "kind": "reequilibre",
+  "title": "Fantôme bavard",
+  "body": [
+   "Le fantôme peut taper une fois sur la table pour confirmer un bon choix pendant la partie."
+  ]
+ },
+ {
+  "game": "so-clover",
+  "author": "camille_ludik",
+  "kind": "maison",
+  "title": "Trèfle doublé",
+  "body": [
+   "À 3 joueurs, chacun remplit deux trèfles."
+  ]
+ },
+ {
+  "game": "gloomhaven-jaws",
+  "author": "antoine_expert",
+  "kind": "reequilibre",
+  "title": "Mode facile",
+  "body": [
+   "On réduit le niveau des monstres de 1 pour une première campagne."
+  ]
+ },
+ {
+  "game": "flash-point",
+  "author": "sophie_en_famille",
+  "kind": "reequilibre",
+  "title": "Mode famille",
+  "body": [
+   "On retire les points chauds et les matières dangereuses pour une première partie."
+  ]
+ },
+ {
+  "game": "forbidden-desert",
+  "author": "margaux_petitsjeux",
+  "kind": "reequilibre",
+  "title": "Gourde partagée",
+  "body": [
+   "Une fois par partie, on peut redistribuer toute l’eau du groupe."
+  ]
+ },
+ {
+  "game": "magic-maze",
+  "author": "nina_joue",
+  "kind": "maison",
+  "title": "Un mot autorisé",
+  "body": [
+   "Chaque joueur peut dire un seul mot pendant toute la partie."
+  ]
+ },
+ {
+  "game": "micromacro",
+  "author": "ines_dixit",
+  "kind": "maison",
+  "title": "Course au détective",
+  "body": [
+   "Chacun cherche seul : le premier à résoudre une affaire marque un point."
+  ]
+ },
+ {
+  "game": "paleo",
+  "author": "jeanne_coop",
+  "kind": "maison",
+  "title": "Tribu nombreuse",
+  "body": [
+   "On commence avec un membre de tribu supplémentaire."
+  ]
+ },
+ {
+  "game": "the-game",
+  "author": "lea_boardgames",
+  "kind": "maison",
+  "title": "Main de 7",
+  "body": [
+   "On joue avec 7 cartes en main, quel que soit le nombre de joueurs."
+  ]
+ },
+ {
+  "game": "zombicide",
+  "author": "toulon_meeple",
+  "kind": "reequilibre",
+  "title": "Moins d’apparitions",
+  "body": [
+   "Les cartes zombies de niveau rouge sont retirées pour les premières parties."
+  ]
+ },
+ {
+  "game": "andor",
+  "author": "sophie_en_famille",
+  "kind": "reequilibre",
+  "title": "Héros reposés",
+  "body": [
+   "Chaque héros récupère 2 points de volonté au début de chaque jour."
+  ]
+ },
+ {
+  "game": "sushi-go",
+  "author": "margaux_petitsjeux",
+  "kind": "maison",
+  "title": "Menu enfant",
+  "body": [
+   "On retire les cartes wasabi et baguettes pour les plus jeunes."
+  ]
+ },
+ {
+  "game": "camel-up",
+  "author": "yanis83",
+  "kind": "maison",
+  "title": "Paris secrets",
+  "body": [
+   "Les paris sur le gagnant final sont faits face cachée et ne peuvent être vus qu’à la fin."
+  ]
+ },
+ {
+  "game": "draftosaurus",
+  "author": "sophie_en_famille",
+  "kind": "reequilibre",
+  "title": "Dé facultatif",
+  "body": [
+   "Avec de jeunes enfants, on joue sans le dé de placement."
+  ]
+ },
+ {
+  "game": "point-salad",
+  "author": "nour_ludo",
+  "kind": "maison",
+  "title": "Marché agrandi",
+  "body": [
+   "On ajoute une quatrième colonne au marché pour plus de choix."
+  ]
+ },
+ {
+  "game": "zooloretto",
+  "author": "margaux_petitsjeux",
+  "kind": "maison",
+  "title": "Grange gratuite",
+  "body": [
+   "La grange ne coûte pas de points pour les joueurs de moins de 8 ans."
+  ]
+ },
+ {
+  "game": "colt-express",
+  "author": "bastien_meeple",
+  "kind": "maison",
+  "title": "Marshal agressif",
+  "body": [
+   "Le marshal se déplace d’un wagon supplémentaire à chaque fin de manche."
+  ]
+ },
+ {
+  "game": "takenoko",
+  "author": "chloe_cosy",
+  "kind": "maison",
+  "title": "Panda gourmand",
+  "body": [
+   "Le panda peut manger deux sections de bambou à la fois."
+  ]
+ },
+ {
+  "game": "isle-of-cats",
+  "author": "jeanne_coop",
+  "kind": "reequilibre",
+  "title": "Version familiale",
+  "body": [
+   "On joue sans cartes de leçons publiques pour une première partie."
+  ]
+ },
+ {
+  "game": "cascadia",
+  "author": "karim_strat",
+  "kind": "maison",
+  "title": "Objectifs mixtes",
+  "body": [
+   "On tire les cartes objectif de chaque animal au hasard parmi A, B, C et D."
+  ]
+ },
+ {
+  "game": "alhambra",
+  "author": "hugo_trains",
+  "kind": "maison",
+  "title": "Change de monnaie",
+  "body": [
+   "On peut échanger deux billets d’une monnaie contre un billet d’une autre à son tour."
+  ]
+ },
+ {
+  "game": "six-qui-prend",
+  "author": "thom_toulon",
+  "kind": "maison",
+  "title": "Tactique",
+  "body": [
+   "Chaque joueur choisit ses 10 cartes parmi une sélection, au lieu d’un tirage au hasard."
+  ]
+ },
+ {
+  "game": "skyjo",
+  "author": "sophie_en_famille",
+  "kind": "maison",
+  "title": "Colonnes et lignes",
+  "body": [
+   "Trois cartes identiques en ligne sont aussi défaussées."
+  ]
+ },
+ {
+  "game": "qwirkle",
+  "author": "famille_randault",
+  "kind": "reequilibre",
+  "title": "Main de 8",
+  "body": [
+   "Les jeunes joueurs ont 8 tuiles en main au lieu de 6."
+  ]
+ },
+ {
+  "game": "labyrinth",
+  "author": "margaux_petitsjeux",
+  "kind": "maison",
+  "title": "Trésors visibles",
+  "body": [
+   "Tout le monde joue avec ses cartes trésor face visible : on peut gêner les autres."
+  ]
+ },
+ {
+  "game": "cluedo",
+  "author": "nour_ludo",
+  "kind": "maison",
+  "title": "Sans dés",
+  "body": [
+   "On se déplace de 6 cases par tour, sans lancer de dés."
+  ]
+ },
+ {
+  "game": "king-of-tokyo",
+  "author": "yanis83",
+  "kind": "reequilibre",
+  "title": "Tokyo prudent",
+  "body": [
+   "Le monstre qui entre dans Tokyo gagne 2 points de victoire au lieu d’un."
+  ]
+ },
+ {
+  "game": "bohnanza",
+  "author": "clem_ludo",
+  "kind": "maison",
+  "title": "Champ bonus",
+  "body": [
+   "Chaque joueur commence avec un troisième champ."
+  ]
+ },
+ {
+  "game": "heat",
+  "author": "toulon_meeple",
+  "kind": "reequilibre",
+  "title": "Débutants en bonus",
+  "body": [
+   "Les débutants commencent avec une carte Chaleur de moins dans leur paquet."
+  ]
+ },
+ {
+  "game": "quacks",
+  "author": "nina_joue",
+  "kind": "reequilibre",
+  "title": "Rattrapage",
+  "body": [
+   "Les joueurs en retard au score gagnent des rats supplémentaires."
+  ]
+ },
+ {
+  "game": "harmonies",
+  "author": "chloe_cosy",
+  "kind": "maison",
+  "title": "Animaux partagés",
+  "body": [
+   "On ajoute une carte animal commune que tout le monde peut réaliser."
+  ]
+ },
+ {
+  "game": "sea-salt-paper",
+  "author": "thom_toulon",
+  "kind": "maison",
+  "title": "Sirènes cachées",
+  "body": [
+   "Les cartes sirène marquent même sans couleur dominante."
+  ]
+ },
+ {
+  "game": "pickomino",
+  "author": "clem_ludo",
+  "kind": "maison",
+  "title": "Vers volés",
+  "body": [
+   "On peut voler une brochette à n’importe quel joueur, pas seulement celle du dessus."
+  ]
+ },
+ {
+  "game": "rummikub",
+  "author": "famille_randault",
+  "kind": "reequilibre",
+  "title": "Première pose réduite",
+  "body": [
+   "La première pose ne demande que 20 points."
+  ]
+ },
+ {
+  "game": "machi-koro",
+  "author": "yanis83",
+  "kind": "maison",
+  "title": "Marché limité",
+  "body": [
+   "On utilise le marché aléatoire : seuls 10 bâtiments différents sont disponibles."
+  ]
+ },
+ {
+  "game": "lucky-numbers",
+  "author": "jeanne_coop",
+  "kind": "maison",
+  "title": "Grille libre",
+  "body": [
+   "On ne place pas de trèfles sur la diagonale au départ."
+  ]
+ },
+ {
+  "game": "flip-7",
+  "author": "clem_ludo",
+  "kind": "maison",
+  "title": "Seconde chance pour tous",
+  "body": [
+   "Chaque joueur commence avec une carte Seconde chance."
+  ]
+ },
+ {
+  "game": "catan",
+  "author": "toulon_meeple",
+  "kind": "simplifie",
+  "title": "Catan en 5 phrases",
+  "body": [
+   "Lance les dés, les terrains produisent.",
+   "Échange ce qui te manque.",
+   "Construis routes et colonies.",
+   "Le 7 vole une carte.",
+   "Premier à 10 points."
+  ]
+ },
+ {
+  "game": "seven-wonders",
+  "author": "clem_ludo",
+  "kind": "simplifie",
+  "title": "7 Wonders pour les pressés",
+  "body": [
+   "Prends une carte, passe le reste.",
+   "Paie avec tes ressources ou celles des voisins.",
+   "Avance ta merveille.",
+   "Bats tes voisins à chaque âge.",
+   "Compte tout à la fin."
+  ]
+ },
+ {
+  "game": "pandemic",
+  "author": "jeanne_coop",
+  "kind": "simplifie",
+  "title": "Pandemic version express",
+  "body": [
+   "4 actions par tour.",
+   "Soigne les villes en danger.",
+   "5 cartes d’une couleur = un remède.",
+   "Évitez les éclosions.",
+   "4 remèdes et c’est gagné."
+  ]
+ },
+ {
+  "game": "azul",
+  "author": "chloe_cosy",
+  "kind": "simplifie",
+  "title": "Azul pour mamie",
+  "body": [
+   "Prends une couleur sur une assiette.",
+   "Range-la sur une ligne.",
+   "Les carreaux en trop font perdre des points.",
+   "Une ligne pleine monte sur le mur."
+  ]
+ }
+]

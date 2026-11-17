@@ -20,8 +20,8 @@ Cible de lancement : 20-30 ans, Toulon, + ludothèques et associations.
 
 - Front : React 19 + Vite + **TypeScript** (strict). Migration faite le 28/10/2026.
 - Cible : PWA installable, mobile d'abord, responsive jusqu'à 1280 px.
-- Back prévu : NestJS (API REST), PostgreSQL, Meilisearch, Redis, Docker.
-- Données : API BoardGameGeek + saisie manuelle/communautaire.
+- Back : NestJS (API REST) + PostgreSQL dans `api/` (Docker). Prévus : Meilisearch, Redis.
+- Données : catalogue local (`src/data/`), contenu communautaire via l'API. Plus de BGG (D013).
 - Dépendances UI autorisées : `lucide-react` uniquement.
 
 ## Design — source unique de vérité
@@ -41,6 +41,7 @@ Cible de lancement : 20-30 ans, Toulon, + ludothèques et associations.
 npm run dev      # serveur local
 npm run build    # tsc --noEmit + vite build (gate de types)
 npm run lint     # oxlint
+# API et base : voir README.md (« Run the whole project »)
 ```
 
 ## Références

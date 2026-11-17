@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { GAMES } from '../data/games';
 import { useAppState, type PreferenceTag } from '../state/appState';
+import { useLists } from '../state/lists';
 import { PREFERENCE_TAG_OPTIONS, formatRating } from '../types/game';
+import GameCover from '../components/app/GameCover';
 
 const MAX_TAGS = 3;
 const MAX_FAVORITES = 3;
@@ -18,6 +20,7 @@ interface PreferenceChip {
 export default function OnboardingScreen() {
   const navigate = useNavigate();
   const { savePreferences } = useAppState();
+  const { lists, addGame } = useLists();
   const [step, setStep] = useState<'tags' | 'favoris'>('tags');
   const [tags, setTags] = useState<PreferenceChip[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -42,12 +45,17 @@ export default function OnboardingScreen() {
     );
   };
 
-  const handleFinish = (): void => {
+  const handleFinish = async (): Promise<void> => {
     savePreferences({
       tags: tags.map((tag) => tag.value),
       favorites: [...favorites],
       done: true,
     });
+    // The picked games also land in the account's "Favoris" list.
+    const favoris = lists?.find((list) => list.isDefault);
+    if (favoris) {
+      for (const gameId of favorites) await addGame(favoris.id, gameId);
+    }
     navigate('/app');
   };
 
@@ -88,7 +96,7 @@ export default function OnboardingScreen() {
           <button
             className="setup__back"
             type="button"
-            onClick={handleFinish}
+            onClick={() => void handleFinish()}
           >
             Passer l’onboarding
           </button>
@@ -119,12 +127,7 @@ export default function OnboardingScreen() {
                 aria-pressed={selected}
                 onClick={() => toggleFavorite(game.id)}
               >
-                <span
-                  className={`game-card__cover game-card__cover--${game.tone}`}
-                  aria-hidden="true"
-                >
-                  {game.initials}
-                </span>
+                <GameCover game={game} />
                 <span className="game-card__body">
                   <span className="game-card__top">
                     <span className="game-card__title">{game.title}</span>
@@ -141,7 +144,7 @@ export default function OnboardingScreen() {
           className="btn btn--braise setup__submit"
           type="button"
           disabled={favorites.length === 0}
-          onClick={handleFinish}
+          onClick={() => void handleFinish()}
         >
           {favorites.length === 0 ? 'Choisis au moins un jeu' : 'Terminer'}
         </button>

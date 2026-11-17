@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router';
 
 export default function HeroSection() {
   return (
@@ -16,14 +17,15 @@ export default function HeroSection() {
           <p className="hero__lead">
             Décrivez qui est là — nombre de joueurs, niveau, temps disponible — et Ludik
             vous propose les jeux qui marchent vraiment pour ce groupe, avec les avis de
-            joueurs dans la même configuration.
+            joueurs dans la même configuration, les règles résumées et les variantes de
+            la communauté.
           </p>
 
           <div className="hero__actions">
-            <a className="btn btn--braise" href="#waitlist">
-              Rejoindre la bêta
+            <Link className="btn btn--braise" to="/app">
+              Trouver un jeu
               <ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
-            </a>
+            </Link>
             <a className="btn btn--ghost" href="#parcours">
               Voir comment ça marche
             </a>

@@ -22,12 +22,17 @@ export default function AppLayout() {
             Mes listes
           </Link>
           {user?.role === 'admin' && (
-            <Link className="app__exit" to="/app/moderation">
-              Modération
-            </Link>
+            <>
+              <Link className="app__exit" to="/app/moderation">
+                Modération
+              </Link>
+              <Link className="app__exit" to="/app/evenements">
+                Événements
+              </Link>
+            </>
           )}
           <Link className="app__exit" to="/">
-            Présentation
+            Accueil
           </Link>
           {user && (
             <button type="button" className="app__exit" onClick={logout}>

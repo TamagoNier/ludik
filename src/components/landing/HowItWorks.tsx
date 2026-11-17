@@ -11,7 +11,7 @@ const steps: Step[] = [
   {
     number: 'Étape 1',
     title: 'Qui est là ?',
-    text: 'Nombre de joueurs, niveau, temps disponible. Trois réglages, dix secondes, pas de compte à créer.',
+    text: 'Nombre de joueurs, niveau, temps disponible. Trois réglages, dix secondes.',
     demo: (
       <div className="step__demo">
         <div className="step__chips">

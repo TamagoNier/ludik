@@ -4,8 +4,16 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { User } from './users/user.entity';
+import { CommunityModule } from './community/community.module';
+import { Review } from './community/review.entity';
+import { RulePost } from './community/rule-post.entity';
+import { Report } from './community/report.entity';
+import { ListsModule } from './lists/lists.module';
+import { GameList } from './lists/game-list.entity';
+import { EventsModule } from './events/events.module';
+import { LudikEvent } from './events/event.entity';
 
-/** Racine de l'API — jalon 1 : comptes et auth. */
+/** API root: accounts, community posts and moderation, lists, events. */
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -17,12 +25,15 @@ import { User } from './users/user.entity';
           'postgres://ludik:ludik@localhost:5432/ludik',
         // Dev : le schéma suit les entités. Passer à false en production.
         synchronize: true,
-        entities: [User],
+        entities: [User, Review, RulePost, Report, GameList, LudikEvent],
         logging: false,
       }),
     }),
     UsersModule,
     AuthModule,
+    CommunityModule,
+    ListsModule,
+    EventsModule,
   ],
 })
 export class AppModule {}

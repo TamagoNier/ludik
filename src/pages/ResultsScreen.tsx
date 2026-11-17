@@ -16,6 +16,7 @@ import {
   type GameStyle,
 } from '../types/game';
 import { GAMES } from '../data/games';
+import GameCover from '../components/app/GameCover';
 
 interface LocationState {
   config: GroupConfig;
@@ -111,12 +112,7 @@ export default function ResultsScreen() {
                 type="button"
                 onClick={() => handleOpenGame(game.id)}
               >
-                <span
-                  className={`game-card__cover game-card__cover--${game.tone}`}
-                  aria-hidden="true"
-                >
-                  {game.initials}
-                </span>
+                <GameCover game={game} />
                 <span className="game-card__body">
                   <span className="game-card__top">
                     <span className="game-card__title">{game.title}</span>

@@ -28,13 +28,13 @@ const valueItems: ValueItem[] = [
     tone: 'violet',
     title: 'Vos listes, vos avis',
     description:
-      'À essayer, déjà joué, ma collection. Des avis contextualisés par configuration, comme Letterboxd pour le cinéma.',
+      'Tes favoris et autant de listes que tu veux. Des avis contextualisés par configuration, comme Letterboxd pour le cinéma.',
   },
 ];
 
 export default function ValueGrid() {
   return (
-    <section className="section values">
+    <section className="section values" id="pourquoi">
       <div className="section__head section__head--left">
         <p className="eyebrow">La différence</p>
         <h2 className="section__title">Pensé pour la soirée, pas pour la collection.</h2>

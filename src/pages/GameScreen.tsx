@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import ChipGroup from '../components/app/ChipGroup';
@@ -17,10 +17,30 @@ import {
   groupConfigLabel,
   type GroupConfig,
 } from '../types/group';
-import { containsGame, LIST_KEYS, LIST_SHORT_LABELS } from '../types/lists';
+import { containsGame, useLists } from '../state/lists';
 import { GAMES } from '../data/games';
-import { REVIEWS } from '../data/reviews';
 import { useAppState } from '../state/appState';
+import { useAuth } from '../state/authContext';
+import ReportButton from '../components/app/ReportButton';
+import { ApiError, fetchReviews, postReview, type ApiReview } from '../lib/api';
+import type { GameReview } from '../types/game';
+import type { GroupConfig as Config } from '../types/group';
+import GameCover from '../components/app/GameCover';
+
+function fromApi(review: ApiReview): GameReview {
+  return {
+    id: review.id,
+    authorId: review.author.id,
+    author: `@${review.author.pseudo}`,
+    rating: review.rating,
+    comment: review.comment,
+    config: {
+      players: review.config.players,
+      level: review.config.level as Config['level'],
+      duration: review.config.duration as Config['duration'],
+    },
+  };
+}
 
 /** Notes de 1 à 10, sans demi-point : court et sans erreur de saisie. */
 const RATING_OPTIONS = Array.from({ length: 10 }, (_, index) => 10 - index);
@@ -47,11 +67,35 @@ export default function GameScreen() {
   const navigate = useNavigate();
   // Le store est la source ; le state de navigation garde les deep-links (D010).
   const store = useAppState();
+  const { user } = useAuth();
   const config = (location.state as LocationState | null)?.config ?? store.config;
   const game = GAMES.find((candidate) => candidate.id === gameId);
-  // Publics : base d'amorçage + avis validés en modération (F07).
-  const approved = game ? (store.approvedReviews[game.id] ?? []) : [];
-  const reviews = game ? [...(REVIEWS[game.id] ?? []), ...approved] : [];
+  // Posts are published at once; moderation only sees reported ones.
+  const [apiReviews, setApiReviews] = useState<GameReview[]>([]);
+  const [loadError, setLoadError] = useState('');
+  const [submitError, setSubmitError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  // Bumped after a post so the list reloads from the API.
+  const [version, setVersion] = useState(0);
+  const gameKey = game?.id;
+  useEffect(() => {
+    if (!gameKey) return;
+    let cancelled = false;
+    fetchReviews(gameKey)
+      .then((rows) => {
+        if (cancelled) return;
+        setApiReviews(rows.map(fromApi));
+        setLoadError('');
+      })
+      .catch((caught: unknown) => {
+        if (cancelled) return;
+        setLoadError(caught instanceof ApiError ? caught.message : 'Erreur inattendue.');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [gameKey, version]);
+  const reviews = apiReviews;
   // Les avis qui correspondent au groupe passent devant, puis par note.
   const orderedReviews = config
     ? [
@@ -67,23 +111,29 @@ export default function GameScreen() {
   const [formDuration, setFormDuration] = useState(config.duration);
   const [formRating, setFormRating] = useState('8');
   const [formComment, setFormComment] = useState('');
-  const [formAuthor, setFormAuthor] = useState('');
-  const gamePendingReviews = game ? (store.pendingReviews[game.id] ?? []) : [];
-  const { addPendingReview, toggleList } = store;
+  const lists = useLists();
 
-  const handleSubmitReview = (event: FormEvent<HTMLFormElement>): void => {
+  const handleSubmitReview = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
-    addPendingReview(game?.id ?? '', {
-      config: { players: formPlayers, level: formLevel, duration: formDuration },
-      rating: Number(formRating),
-      comment: formComment.trim(),
-      author: formAuthor.startsWith('@')
-        ? `@${formAuthor.slice(1).trim()}`
-        : `@${formAuthor.trim()}`,
-    });
-    setShowForm(false);
-    setFormComment('');
-    setFormAuthor('');
+    if (!game) return;
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      await postReview(game.id, {
+        players: formPlayers,
+        level: formLevel,
+        duration: formDuration,
+        rating: Number(formRating),
+        comment: formComment.trim(),
+      });
+      setShowForm(false);
+      setFormComment('');
+      setVersion((value) => value + 1);
+    } catch (caught) {
+      setSubmitError(caught instanceof ApiError ? caught.message : 'Erreur inattendue.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (!game) {
@@ -104,12 +154,7 @@ export default function GameScreen() {
       <p className="eyebrow">Fiche jeu</p>
 
       <header className="game__header">
-        <span
-          className={`game-card__cover game-card__cover--${game.tone}`}
-          aria-hidden="true"
-        >
-          {game.initials}
-        </span>
+        <GameCover game={game} size="large" />
         <div className="game__headline">
           <h1 className="setup__title">{game.title}</h1>
           <p className="game__meta">
@@ -128,21 +173,29 @@ export default function GameScreen() {
       <div className="game__section">
         <h2 className="game__section-title">Tes listes</h2>
         <div className="chips game__chips" role="group" aria-label="Listes personnelles">
-          {LIST_KEYS.map((list) => {
-            const active = containsGame(store.lists[list], game.id);
+          {lists.lists?.map((list) => {
+            const active = containsGame(list, game.id);
             return (
               <button
                 className={`choice${active ? ' choice--on' : ''}`}
                 type="button"
-                key={list}
+                key={list.id}
                 aria-pressed={active}
-                onClick={() => toggleList(list, game.id)}
+                onClick={() => void lists.toggleGame(list.id, game.id)}
               >
-                {LIST_SHORT_LABELS[list]}
+                {list.name}
               </button>
             );
           })}
+          <Link className="listes__cta game__lists-manage" to="/app/listes">
+            Créer une liste
+          </Link>
         </div>
+        {lists.error && (
+          <p className="report__error" role="alert">
+            {lists.error}
+          </p>
+        )}
       </div>
 
       <div className="game__section">
@@ -175,7 +228,7 @@ export default function GameScreen() {
             {orderedReviews.map((review) => (
               <li
                 className="game__review"
-                key={`${review.author}-${review.config.players}-${review.config.level}`}
+                key={review.id ?? `${review.author}-${review.config.players}-${review.config.level}`}
               >
                 <div className="game__review-top">
                   <span className="game__review-config">
@@ -189,32 +242,26 @@ export default function GameScreen() {
                   </span>
                 </div>
                 <p className="game__review-comment">{review.comment}</p>
-                <p className="game__review-author">par {review.author}</p>
+                <div className="game__review-bottom">
+                  <p className="game__review-author">par {review.author}</p>
+                  {review.id && review.authorId !== user?.id && (
+                    <ReportButton targetType="review" targetId={review.id} />
+                  )}
+                </div>
               </li>
             ))}
           </ul>
         )}
-        {gamePendingReviews.length > 0 && (
-          <ul className="game__reviews">
-            {gamePendingReviews.map((review, index) => (
-              <li className="game__review game__review--pending" key={index}>
-                <div className="game__review-top">
-                  <span className="game__review-config">
-                    {groupConfigLabel(review.config)}
-                  </span>
-                  <span className="game__review-pending">Soumis à la modération</span>
-                  <span className="game-card__score">
-                    {formatRating(review.rating)} / 10
-                  </span>
-                </div>
-                <p className="game__review-comment">{review.comment}</p>
-                <p className="game__review-author">par {review.author}</p>
-              </li>
-            ))}
-          </ul>
+        {loadError && (
+          <p className="report__error" role="alert">
+            Avis indisponibles : {loadError}
+          </p>
         )}
         {showForm ? (
-          <form className="game__form" onSubmit={handleSubmitReview}>
+          <form
+            className="game__form"
+            onSubmit={(event) => void handleSubmitReview(event)}
+          >
             <ChipGroup
               id="review-players"
               label="Joueurs"
@@ -269,23 +316,17 @@ export default function GameScreen() {
                 required
               />
             </div>
-            <div className="field">
-              <label className="field__label" htmlFor="review-author">
-                Pseudo communautaire
-              </label>
-              <input
-                id="review-author"
-                className="publish__input"
-                type="text"
-                value={formAuthor}
-                onChange={(event) => setFormAuthor(event.target.value)}
-                placeholder="clem_ludo"
-                maxLength={24}
-                required
-              />
-            </div>
-            <button className="btn btn--ghost" type="submit">
-              Envoyer l’avis
+            <p className="publish__hint">
+              Publié en tant que{' '}
+              <span className="game__review-author">@{user?.pseudo}</span>
+            </p>
+            {submitError && (
+              <p className="report__error" role="alert">
+                {submitError}
+              </p>
+            )}
+            <button className="btn btn--ghost" type="submit" disabled={submitting}>
+              Publier l’avis
             </button>
           </form>
         ) : (

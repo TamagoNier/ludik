@@ -6,43 +6,20 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  ACCESS_TOKEN_KEY as AT_KEY,
   ApiError,
+  clearTokens,
   getMe,
   login as apiLogin,
-  refresh as apiRefresh,
   register as apiRegister,
-  type AuthPayload,
+  storeTokens,
+  tryRefresh,
   type AuthStatus,
   type Credentials,
   type PublicUser,
   type RegisterInput,
 } from '../lib/api';
 import { AuthContext } from './authContext';
-
-/** Access token court : sessionStorage (disparaît à la fermeture de l'onglet). */
-const AT_KEY = 'ludik:access';
-/** Refresh token long : localStorage (reconnexion automatique entre visites). */
-const RT_KEY = 'ludik:refresh';
-
-function storeTokens(payload: AuthPayload): void {
-  sessionStorage.setItem(AT_KEY, payload.accessToken);
-  localStorage.setItem(RT_KEY, payload.refreshToken);
-}
-
-/** Tente un refresh silencieux ; false si le refresh token n'est plus valide. */
-async function tryRefresh(): Promise<boolean> {
-  const refreshToken = localStorage.getItem(RT_KEY);
-  if (!refreshToken) return false;
-  try {
-    const payload = await apiRefresh(refreshToken);
-    storeTokens(payload);
-    return true;
-  } catch {
-    localStorage.removeItem(RT_KEY);
-    sessionStorage.removeItem(AT_KEY);
-    return false;
-  }
-}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<PublicUser | null>(null);
@@ -98,8 +75,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
-    sessionStorage.removeItem(AT_KEY);
-    localStorage.removeItem(RT_KEY);
+    clearTokens();
     setUser(null);
     setStatus('anon');
   }, []);

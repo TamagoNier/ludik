@@ -8,6 +8,8 @@ import {
   type PublishedRuleKind,
 } from '../types/game';
 import { GAMES } from '../data/games';
+import { useAuth } from '../state/authContext';
+import { ApiError, postRule } from '../lib/api';
 
 const KIND_CHIP_OPTIONS: Array<{ value: PublishedRuleKind; label: string }> = [
   { value: 'simplifie', label: 'Simplifiée' },
@@ -24,31 +26,42 @@ const ALPHABETICAL_GAMES = [...GAMES].sort((a, b) => a.title.localeCompare(b.tit
  */
 export default function PublishScreen() {
   const { gameId } = useParams<{ gameId?: string }>();
+  const { user } = useAuth();
   const defaultGame = ALPHABETICAL_GAMES.find((game) => game.id === gameId);
 
   const [selectedGameId, setSelectedGameId] = useState(defaultGame?.id ?? '');
   const [kind, setKind] = useState<PublishedRuleKind>('simplifie');
   const [title, setTitle] = useState('');
   const [text, setText] = useState('');
-  const [credit, setCredit] = useState('');
   const [published, setPublished] = useState<PublishedRule | null>(null);
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
 
   const selectedGame = ALPHABETICAL_GAMES.find((game) => game.id === selectedGameId);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
     if (!selectedGame) return;
     const lines = text
       .split('\n')
       .map((line) => line.trim())
       .filter(Boolean);
-    setPublished({
-      kind,
-      title: title.trim(),
-      text: kind === 'simplifie' ? lines : [text.trim()],
-      credit:
-        credit.startsWith('@') ? `@${credit.slice(1).trim()}` : `@${credit.trim()}`,
-    });
+    const body = kind === 'simplifie' ? lines : [text.trim()];
+    setSending(true);
+    setError('');
+    try {
+      await postRule(selectedGame.id, { kind, title: title.trim(), body });
+      setPublished({
+        kind,
+        title: title.trim(),
+        text: body,
+        credit: `@${user?.pseudo ?? ''}`,
+      });
+    } catch (caught) {
+      setError(caught instanceof ApiError ? caught.message : 'Erreur inattendue.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -71,7 +84,7 @@ export default function PublishScreen() {
           }}
         />
       ) : (
-        <form className="publish__form" onSubmit={handleSubmit}>
+        <form className="publish__form" onSubmit={(event) => void handleSubmit(event)}>
           <div className="field">
             <label className="field__label" htmlFor="publish-game">
               Jeu
@@ -143,28 +156,23 @@ export default function PublishScreen() {
             />
           </div>
 
-          <div className="field">
-            <label className="field__label" htmlFor="publish-credit">
-              Pseudo communautaire
-            </label>
-            <input
-              id="publish-credit"
-              className="publish__input"
-              type="text"
-              value={credit}
-              onChange={(event) => setCredit(event.target.value)}
-              placeholder="clem_ludo"
-              maxLength={24}
-              required
-            />
-          </div>
+          <p className="publish__hint">
+            Publiée en tant que{' '}
+            <span className="game__review-author">@{user?.pseudo}</span>
+          </p>
 
           <div className="setup__actions">
-            <button className="btn btn--braise setup__submit" type="submit">
+            {error && (
+              <p className="report__error" role="alert">
+                {error}
+              </p>
+            )}
+            <button className="btn btn--braise setup__submit" type="submit" disabled={sending}>
               Publier la règle
             </button>
             <p className="setup__recap">
-              Soumise à la modération, puis affichée dans l’onglet du jeu.
+              Publiée tout de suite dans l’onglet du jeu. Chacun peut la signaler à
+              la modération.
             </p>
             {selectedGame && (
               <Link className="setup__back" to={`/app/regles/${selectedGame.id}`}>
@@ -204,8 +212,8 @@ function PublishedPreview({
         <p className="publish__summary">{rule.text[0]}</p>
       )}
       <p className="rules__disclaimer">
-        Reçue par la modération : contrôle des tags et du ton, puis entrée dans
-        l’onglet du jeu. Tu pourras soumettre une autre règle ensuite.
+        Publiée dans l’onglet du jeu. Si quelqu’un la signale, la modération la
+        relira.
       </p>
       <div className="rules__action">
         <button className="btn btn--ghost" type="button" onClick={onReset}>

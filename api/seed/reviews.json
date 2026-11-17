@@ -1,0 +1,1973 @@
+[
+ {
+  "game": "just-one",
+  "author": "clem_ludo",
+  "players": 6,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Mixte avec deux grands-parents : tout le monde a compris en 30 secondes, et les indices en double ont fait hurler de rire."
+ },
+ {
+  "game": "just-one",
+  "author": "malou_games",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Parfait pour attendre les retardataires, mais on en refait toujours trois manches."
+ },
+ {
+  "game": "just-one",
+  "author": "nina_joue",
+  "players": 7,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 9,
+  "comment": "À 7, c’est encore meilleur : plus d’indices annulés, plus de débats."
+ },
+ {
+  "game": "codenames",
+  "author": "loup_du_83",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "À deux contre deux, les indices font rire autant qu’ils font réfléchir. Redemandé trois soirs de suite."
+ },
+ {
+  "game": "codenames",
+  "author": "perrine.b",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Équipes tournantes, personne ne sort de la partie. Préparez-vous à débattre de chaque mot."
+ },
+ {
+  "game": "codenames",
+  "author": "max_bluff",
+  "players": 8,
+  "level": "experts",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Entre habitués, on tente des indices à 4 mots : c’est là que le jeu devient génial."
+ },
+ {
+  "game": "dixit",
+  "author": "famille_randault",
+  "players": 5,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Avec des enfants de 9 ans : ils gagnent presque à chaque fois, et c’est très bien comme ça."
+ },
+ {
+  "game": "dixit",
+  "author": "sacha13",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 6,
+  "comment": "Calme et joli, mais il faut des joueurs qui aiment raconter. Avec des timides, il reste sur la table."
+ },
+ {
+  "game": "dixit",
+  "author": "ines_dixit",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Mon jeu fétiche : chaque partie raconte quelque chose sur les gens autour de la table."
+ },
+ {
+  "game": "times-up",
+  "author": "thom_toulon",
+  "players": 8,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 9,
+  "comment": "La manche des mimes à 8 joueurs, c’est la meilleure partie de la soirée, à chaque fois."
+ },
+ {
+  "game": "times-up",
+  "author": "camille_ludik",
+  "players": 6,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Même ceux qui disent ne pas aimer les jeux se prennent au jeu dès la manche 2."
+ },
+ {
+  "game": "dobble",
+  "author": "sophie_en_famille",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Les enfants nous écrasent. Parfait pour 10 minutes avant le dîner."
+ },
+ {
+  "game": "dobble",
+  "author": "yanis83",
+  "players": 3,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 6,
+  "comment": "Sympa en apéritif, mais on en fait vite le tour entre adultes."
+ },
+ {
+  "game": "wavelength",
+  "author": "perrine.b",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Discussions spontanées garanties : on en est sortis en se disputant pour savoir si un burrito est chaud ou froid."
+ },
+ {
+  "game": "wavelength",
+  "author": "nina_joue",
+  "players": 6,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Aucune connaissance requise, juste un peu d’imagination. Idéal pour mélanger les groupes d’amis."
+ },
+ {
+  "game": "concept",
+  "author": "lea_boardgames",
+  "players": 5,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Original et malin, mais certains joueurs restent bloqués sur le plateau d’icônes."
+ },
+ {
+  "game": "concept",
+  "author": "hugo_trains",
+  "players": 4,
+  "level": "experts",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Entre habitués, on trouve des façons de poser les pions de plus en plus subtiles."
+ },
+ {
+  "game": "secret-hitler",
+  "author": "loup_du_83",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 9,
+  "comment": "Personne n’a cru que j’étais fasciste. C’était vrai à la manche 1, plus du tout ensuite."
+ },
+ {
+  "game": "secret-hitler",
+  "author": "thom_toulon",
+  "players": 7,
+  "level": "experts",
+  "duration": 60,
+  "rating": 8,
+  "comment": "En grand groupe, les négociations durent : prévoyez une vraie soirée, pas une partie d’appoint."
+ },
+ {
+  "game": "secret-hitler",
+  "author": "max_bluff",
+  "players": 7,
+  "level": "experts",
+  "duration": 45,
+  "rating": 9,
+  "comment": "Le meilleur jeu de rôles cachés pour un groupe qui aime débattre."
+ },
+ {
+  "game": "loup-garou",
+  "author": "camille_ludik",
+  "players": 7,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Indémodable en colonie comme en soirée, à condition d’avoir un bon meneur."
+ },
+ {
+  "game": "loup-garou",
+  "author": "yanis83",
+  "players": 7,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 6,
+  "comment": "Les joueurs éliminés tôt s’ennuient. On joue avec plus de rôles pour accélérer."
+ },
+ {
+  "game": "decrypto",
+  "author": "nour_ludo",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Deux équipes de deux, du bluff tranquille et des débats de mots. On a perdu la notion du temps."
+ },
+ {
+  "game": "decrypto",
+  "author": "antoine_expert",
+  "players": 6,
+  "level": "experts",
+  "duration": 45,
+  "rating": 9,
+  "comment": "Bien plus profond que Codenames entre joueurs réguliers. Les interceptions sont jubilatoires."
+ },
+ {
+  "game": "exploding-kittens",
+  "author": "margaux_petitsjeux",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 6,
+  "comment": "Les ados adorent, les adultes un peu moins. Court, donc ça passe."
+ },
+ {
+  "game": "exploding-kittens",
+  "author": "sophie_en_famille",
+  "players": 5,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Mon fils de 10 ans le réclame tous les soirs. Le dessin fait beaucoup."
+ },
+ {
+  "game": "skull",
+  "author": "sacha13",
+  "players": 4,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Règle apprise en une minute, bluff immédiat. Idéal entre deux parties plus lourdes."
+ },
+ {
+  "game": "skull",
+  "author": "max_bluff",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Le jeu de bluff le plus pur que je connaisse. Il tient dans une poche."
+ },
+ {
+  "game": "blanc-manger-coco",
+  "author": "thom_toulon",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Fou rire garanti entre potes. Pas du tout à sortir avec la belle-famille."
+ },
+ {
+  "game": "blanc-manger-coco",
+  "author": "bastien_meeple",
+  "players": 5,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 5,
+  "comment": "Drôle les deux premières parties, puis on retombe sur les mêmes cartes."
+ },
+ {
+  "game": "taboo",
+  "author": "famille_randault",
+  "players": 6,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Le jeu qui met tout le monde d’accord à Noël. Le buzzer est redoutable."
+ },
+ {
+  "game": "taboo",
+  "author": "camille_ludik",
+  "players": 8,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 7,
+  "comment": "En équipes de 4, ça part vite dans les cris. Prévoyez une table solide."
+ },
+ {
+  "game": "pictionary",
+  "author": "sophie_en_famille",
+  "players": 6,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Les plus mauvais dessinateurs sont les plus drôles. Mention spéciale à mon oncle."
+ },
+ {
+  "game": "pictionary",
+  "author": "yanis83",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 6,
+  "comment": "Un peu long sur le plateau, on joue souvent sans, juste en équipes."
+ },
+ {
+  "game": "perudo",
+  "author": "karim_strat",
+  "players": 5,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Le jeu d’apéro parfait : gobelet, bluff, calcul de probabilités pour ceux qui aiment."
+ },
+ {
+  "game": "perudo",
+  "author": "loup_du_83",
+  "players": 6,
+  "level": "experts",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Entre bluffeurs, les enchères deviennent complètement folles. Gros coup de cœur."
+ },
+ {
+  "game": "jungle-speed",
+  "author": "margaux_petitsjeux",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Attention aux ongles ! Les réflexes des ados sont terrifiants."
+ },
+ {
+  "game": "jungle-speed",
+  "author": "nina_joue",
+  "players": 6,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 6,
+  "comment": "Parfait pour réveiller la table, mais pas plus de trois parties."
+ },
+ {
+  "game": "bang",
+  "author": "hugo_trains",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 7,
+  "comment": "À 6 ou 7, les rôles cachés font tout le sel. À 4, c’est plus plat."
+ },
+ {
+  "game": "bang",
+  "author": "max_bluff",
+  "players": 7,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Ambiance western garantie, surtout quand le renégat arrive au duel final."
+ },
+ {
+  "game": "avalon",
+  "author": "max_bluff",
+  "players": 8,
+  "level": "experts",
+  "duration": 45,
+  "rating": 9,
+  "comment": "Merlin qui doit rester discret, c’est un régal. Meilleur que Loup-Garou pour les grands groupes."
+ },
+ {
+  "game": "avalon",
+  "author": "lea_boardgames",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Personne n’est éliminé, tout le monde participe jusqu’au bout. Énorme avantage."
+ },
+ {
+  "game": "avalon",
+  "author": "toulon_meeple",
+  "players": 7,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 8,
+  "comment": "On l’a sorti au bar à jeux de Toulon : quatre parties d’affilée."
+ },
+ {
+  "game": "telestrations",
+  "author": "camille_ludik",
+  "players": 8,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Le carnet qui revient à la fin, avec un chat devenu un sous-marin : grands moments."
+ },
+ {
+  "game": "telestrations",
+  "author": "nina_joue",
+  "players": 6,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Aucune compétition, que du rire. Parfait pour une soirée qui démarre."
+ },
+ {
+  "game": "saboteur",
+  "author": "yanis83",
+  "players": 6,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Simple et efficace. Les accusations fusent dès la deuxième manche."
+ },
+ {
+  "game": "saboteur",
+  "author": "clem_ludo",
+  "players": 8,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 7,
+  "comment": "À 8, on ne sait jamais qui sabote. Excellent rapport plaisir/prix."
+ },
+ {
+  "game": "insider",
+  "author": "lea_boardgames",
+  "players": 5,
+  "level": "mixtes",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Court, malin, et le vote final crée des fous rires. Bon jeu de transition."
+ },
+ {
+  "game": "insider",
+  "author": "antoine_expert",
+  "players": 6,
+  "level": "experts",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Un très bon jeu de questions, mais il faut un bon maître du jeu."
+ },
+ {
+  "game": "taco-chat",
+  "author": "sophie_en_famille",
+  "players": 5,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 8,
+  "comment": "Les enfants de 7 ans battent tout le monde. On a mal à la main, mais on rit."
+ },
+ {
+  "game": "taco-chat",
+  "author": "margaux_petitsjeux",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Ultra court et ultra bruyant : exactement ce qu’on attend."
+ },
+ {
+  "game": "top-ten",
+  "author": "ines_dixit",
+  "players": 6,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Les thèmes sont hilarants et personne ne perd vraiment. Le jeu préféré de notre bande."
+ },
+ {
+  "game": "top-ten",
+  "author": "camille_ludik",
+  "players": 5,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Coopératif et drôle : même les joueurs timides se lancent."
+ },
+ {
+  "game": "hues-and-cues",
+  "author": "famille_randault",
+  "players": 6,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Plus difficile qu’on ne le croit de décrire un bleu ! Très sympa en famille."
+ },
+ {
+  "game": "hues-and-cues",
+  "author": "bastien_meeple",
+  "players": 8,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Fonctionne très bien à beaucoup, sans temps mort."
+ },
+ {
+  "game": "cortex-challenge",
+  "author": "margaux_petitsjeux",
+  "players": 3,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 6,
+  "comment": "Bien pour les enfants de 8-10 ans, un peu répétitif pour les adultes."
+ },
+ {
+  "game": "cortex-challenge",
+  "author": "sophie_en_famille",
+  "players": 2,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "On l’emporte en vacances : petite boîte, défis variés."
+ },
+ {
+  "game": "azul",
+  "author": "nour_ludo",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Simple à expliquer, vicieux au troisième tour : on croit jouer, en fait on s’empoisonne les couleurs."
+ },
+ {
+  "game": "azul",
+  "author": "thom_toulon",
+  "players": 2,
+  "level": "experts",
+  "duration": 45,
+  "rating": 9,
+  "comment": "À deux, c’est un puzzle assez tendu pour nos soirées de semaine."
+ },
+ {
+  "game": "azul",
+  "author": "chloe_cosy",
+  "players": 3,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Les tuiles sont si belles qu’on a envie de jouer juste pour les toucher."
+ },
+ {
+  "game": "seven-wonders",
+  "author": "clem_ludo",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Draft en simultané : jamais d’attente, et les experts comme les nouveaux gardent le sourire."
+ },
+ {
+  "game": "seven-wonders",
+  "author": "karim_strat",
+  "players": 7,
+  "level": "experts",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Le seul jeu de stratégie qui tient à 7 en 45 minutes. Indispensable."
+ },
+ {
+  "game": "carcassonne",
+  "author": "famille_randault",
+  "players": 4,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Notre porte d’entrée dans les jeux modernes. Les enfants adorent poser les partisans."
+ },
+ {
+  "game": "carcassonne",
+  "author": "hugo_trains",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "À deux, il devient plus tactique : on se bat pour chaque ville."
+ },
+ {
+  "game": "splendor",
+  "author": "lea_boardgames",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Règles en deux minutes, et une vraie course à la fin. Les jetons sont un plaisir."
+ },
+ {
+  "game": "splendor",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Très bien pour débuter, un peu répétitif après une dizaine de parties."
+ },
+ {
+  "game": "catan",
+  "author": "toulon_meeple",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 7,
+  "comment": "Les négociations font tout le jeu. Un mauvais lancer de dés peut frustrer."
+ },
+ {
+  "game": "catan",
+  "author": "yanis83",
+  "players": 3,
+  "level": "debutants",
+  "duration": 60,
+  "rating": 7,
+  "comment": "Le classique qui nous a fait découvrir les jeux. On y revient toujours."
+ },
+ {
+  "game": "catan",
+  "author": "antoine_expert",
+  "players": 4,
+  "level": "experts",
+  "duration": 60,
+  "rating": 6,
+  "comment": "Trop de hasard pour moi aujourd’hui, mais il reste parfait pour initier."
+ },
+ {
+  "game": "ticket-to-ride",
+  "author": "hugo_trains",
+  "players": 4,
+  "level": "debutants",
+  "duration": 60,
+  "rating": 9,
+  "comment": "Mon jeu préféré. Ma grand-mère bloque toutes mes lignes, sans pitié."
+ },
+ {
+  "game": "ticket-to-ride",
+  "author": "famille_randault",
+  "players": 5,
+  "level": "debutants",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Accessible dès 8 ans, et la tension des destinations est réelle."
+ },
+ {
+  "game": "kingdomino",
+  "author": "sophie_en_famille",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 8,
+  "comment": "15 minutes chrono, des choix intéressants : le jeu que l’on sort le plus."
+ },
+ {
+  "game": "kingdomino",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 15,
+  "rating": 7,
+  "comment": "À deux, on joue en 7 × 7, c’est encore mieux."
+ },
+ {
+  "game": "wingspan",
+  "author": "famille_randault",
+  "players": 4,
+  "level": "experts",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Moteur de combo tranquille, sans agression : parfait après une journée de travail."
+ },
+ {
+  "game": "wingspan",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 9,
+  "comment": "Les illustrations d’oiseaux sont magnifiques et le jeu est très apaisant."
+ },
+ {
+  "game": "wingspan",
+  "author": "karim_strat",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 7,
+  "comment": "Bien, mais un peu solitaire : on interagit peu avec les autres."
+ },
+ {
+  "game": "terraforming-mars",
+  "author": "antoine_expert",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Long, riche, jamais deux parties pareilles. Pour un groupe qui aime les jeux experts."
+ },
+ {
+  "game": "terraforming-mars",
+  "author": "karim_strat",
+  "players": 3,
+  "level": "experts",
+  "duration": 120,
+  "rating": 8,
+  "comment": "Le draft de cartes est indispensable. Comptez trois heures la première fois."
+ },
+ {
+  "game": "seven-wonders-duel",
+  "author": "thom_toulon",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Le meilleur jeu à deux, point. Les trois façons de gagner changent tout."
+ },
+ {
+  "game": "seven-wonders-duel",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Un peu dur à expliquer, mais très addictif une fois lancé."
+ },
+ {
+  "game": "coup",
+  "author": "max_bluff",
+  "players": 5,
+  "level": "mixtes",
+  "duration": 15,
+  "rating": 8,
+  "comment": "15 minutes de mensonges purs. On enchaîne les parties sans s’en rendre compte."
+ },
+ {
+  "game": "coup",
+  "author": "loup_du_83",
+  "players": 4,
+  "level": "experts",
+  "duration": 15,
+  "rating": 8,
+  "comment": "Entre bluffeurs aguerris, c’est un duel psychologique."
+ },
+ {
+  "game": "love-letter",
+  "author": "nina_joue",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "16 cartes et beaucoup de fun : on le garde dans le sac."
+ },
+ {
+  "game": "love-letter",
+  "author": "lea_boardgames",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Très court, idéal en attendant les pizzas."
+ },
+ {
+  "game": "ark-nova",
+  "author": "antoine_expert",
+  "players": 3,
+  "level": "experts",
+  "duration": 120,
+  "rating": 10,
+  "comment": "Le meilleur jeu expert de ces dernières années. Le système de cartes d’action est génial."
+ },
+ {
+  "game": "ark-nova",
+  "author": "karim_strat",
+  "players": 2,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Long mais passionnant. Ne le sortez pas avec des débutants."
+ },
+ {
+  "game": "agricola",
+  "author": "antoine_expert",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Nourrir sa famille est un vrai casse-tête. Frustrant au début, génial ensuite."
+ },
+ {
+  "game": "agricola",
+  "author": "karim_strat",
+  "players": 2,
+  "level": "experts",
+  "duration": 120,
+  "rating": 8,
+  "comment": "À deux, la version familiale suffit largement pour découvrir."
+ },
+ {
+  "game": "puerto-rico",
+  "author": "karim_strat",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Un classique qui reste brillant. Le choix des rôles est très subtil."
+ },
+ {
+  "game": "puerto-rico",
+  "author": "lea_boardgames",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 7,
+  "comment": "Un peu sec pour moi, mais très bien conçu."
+ },
+ {
+  "game": "dominion",
+  "author": "hugo_trains",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Le jeu qui a créé le deck-building. Chaque boîte change la partie."
+ },
+ {
+  "game": "dominion",
+  "author": "bastien_meeple",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Les débutants achètent trop de Provinces trop tôt. Une fois compris, c’est très bien."
+ },
+ {
+  "game": "everdell",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 9,
+  "comment": "Le plus beau jeu de ma collection. Le grand arbre fait toujours son effet."
+ },
+ {
+  "game": "everdell",
+  "author": "jeanne_coop",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 8,
+  "comment": "À 4, c’est plus long mais aussi plus tendu pour les lieux."
+ },
+ {
+  "game": "scythe",
+  "author": "antoine_expert",
+  "players": 5,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Peu de combats finalement, mais une tension permanente. Le matériel est somptueux."
+ },
+ {
+  "game": "scythe",
+  "author": "toulon_meeple",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 8,
+  "comment": "Chaque faction se joue différemment, on a envie de toutes les essayer."
+ },
+ {
+  "game": "brass-birmingham",
+  "author": "antoine_expert",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 10,
+  "comment": "L’économie la plus fine que je connaisse. Chaque partie raconte une histoire."
+ },
+ {
+  "game": "brass-birmingham",
+  "author": "karim_strat",
+  "players": 3,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Dur à expliquer, mais énorme. Prévoyez une partie d’apprentissage."
+ },
+ {
+  "game": "dune-imperium",
+  "author": "toulon_meeple",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Le mélange pose d’ouvriers et deck-building fonctionne parfaitement. Combats tendus."
+ },
+ {
+  "game": "dune-imperium",
+  "author": "hugo_trains",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 8,
+  "comment": "Excellent à 3, accessible même sans connaître l’univers de Dune."
+ },
+ {
+  "game": "root",
+  "author": "antoine_expert",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Quatre jeux en un. Il faut que tout le monde connaisse bien les factions."
+ },
+ {
+  "game": "root",
+  "author": "lea_boardgames",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 6,
+  "comment": "Très beau, mais trop asymétrique pour notre groupe occasionnel."
+ },
+ {
+  "game": "viticulture",
+  "author": "chloe_cosy",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 8,
+  "comment": "Faire du vin dans un jeu, c’est très satisfaisant. La gestion est douce."
+ },
+ {
+  "game": "viticulture",
+  "author": "karim_strat",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 8,
+  "comment": "L’édition essentielle corrige tous les défauts. Une valeur sûre."
+ },
+ {
+  "game": "power-grid",
+  "author": "karim_strat",
+  "players": 5,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Le jeu préféré des matheux du groupe. Les enchères sont redoutables."
+ },
+ {
+  "game": "power-grid",
+  "author": "hugo_trains",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 7,
+  "comment": "Long et calculatoire, mais on y repense pendant des jours."
+ },
+ {
+  "game": "castles-of-burgundy",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 9,
+  "comment": "Le jeu qu’on sort le plus à deux. Les dés n’empêchent pas une vraie stratégie."
+ },
+ {
+  "game": "castles-of-burgundy",
+  "author": "antoine_expert",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 8,
+  "comment": "À 4, il y a plus d’attente, mais le jeu reste excellent."
+ },
+ {
+  "game": "lost-ruins-of-arnak",
+  "author": "toulon_meeple",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Le pont parfait entre familial et expert. L’ambiance aventure est réussie."
+ },
+ {
+  "game": "lost-ruins-of-arnak",
+  "author": "bastien_meeple",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 8,
+  "comment": "À deux, très fluide. Le mode solo est aussi très bon."
+ },
+ {
+  "game": "concordia",
+  "author": "karim_strat",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Règles simples, profondeur énorme. Le système de dieux est brillant."
+ },
+ {
+  "game": "concordia",
+  "author": "lea_boardgames",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 7,
+  "comment": "Un peu austère, mais on comprend pourquoi il est si bien noté."
+ },
+ {
+  "game": "small-world",
+  "author": "yanis83",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Le déclin des peuples est une idée géniale. Méchant et drôle."
+ },
+ {
+  "game": "small-world",
+  "author": "famille_randault",
+  "players": 5,
+  "level": "debutants",
+  "duration": 120,
+  "rating": 7,
+  "comment": "Les ados adorent les combinaisons de peuples absurdes."
+ },
+ {
+  "game": "jaipur",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Le meilleur jeu à deux pour débuter. Ma compagne refuse de jouer à autre chose."
+ },
+ {
+  "game": "jaipur",
+  "author": "thom_toulon",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Court, tendu, avec juste ce qu’il faut de hasard."
+ },
+ {
+  "game": "santorini",
+  "author": "hugo_trains",
+  "players": 2,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 8,
+  "comment": "Simple comme les échecs, mais en plus joli. Les dieux le rendent très rejouable."
+ },
+ {
+  "game": "santorini",
+  "author": "yanis83",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Parties très courtes, on en enchaîne trois ou quatre."
+ },
+ {
+  "game": "hive",
+  "author": "thom_toulon",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 15,
+  "rating": 8,
+  "comment": "Je l’emporte partout. Très tactique, sans hasard."
+ },
+ {
+  "game": "hive",
+  "author": "antoine_expert",
+  "players": 2,
+  "level": "experts",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Une vraie alternative aux échecs, avec une prise en main immédiate."
+ },
+ {
+  "game": "patchwork",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Le jeu de couple parfait : calme, malin, et très joli."
+ },
+ {
+  "game": "patchwork",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "La piste du temps est une idée géniale. On y revient sans cesse."
+ },
+ {
+  "game": "mr-jack",
+  "author": "max_bluff",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Jouer Jack est un régal de bluff. Parties très tendues."
+ },
+ {
+  "game": "mr-jack",
+  "author": "nour_ludo",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Un peu dur pour débuter, mais très gratifiant ensuite."
+ },
+ {
+  "game": "the-crew",
+  "author": "jeanne_coop",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Un jeu de plis coopératif, je n’y croyais pas. On a fait 20 missions en une soirée."
+ },
+ {
+  "game": "the-crew",
+  "author": "lea_boardgames",
+  "players": 3,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Les premières missions sont parfaites pour apprendre à jouer aux plis."
+ },
+ {
+  "game": "pandemic",
+  "author": "jeanne_coop",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Le coop par excellence. Attention au joueur qui veut tout diriger."
+ },
+ {
+  "game": "pandemic",
+  "author": "bastien_meeple",
+  "players": 2,
+  "level": "experts",
+  "duration": 45,
+  "rating": 8,
+  "comment": "En mode héroïque, c’est un vrai casse-tête. On perd souvent, on rejoue toujours."
+ },
+ {
+  "game": "forbidden-island",
+  "author": "sophie_en_famille",
+  "players": 4,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Notre premier jeu coopératif avec les enfants : un succès total."
+ },
+ {
+  "game": "forbidden-island",
+  "author": "margaux_petitsjeux",
+  "players": 3,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Simple, joli, et la montée des eaux crée une vraie tension."
+ },
+ {
+  "game": "hanabi",
+  "author": "jeanne_coop",
+  "players": 4,
+  "level": "experts",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Un chef-d’œuvre de communication limitée. Il faut des joueurs patients."
+ },
+ {
+  "game": "hanabi",
+  "author": "nina_joue",
+  "players": 3,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 6,
+  "comment": "Frustrant pour les débutants, on a abandonné au bout de deux parties."
+ },
+ {
+  "game": "the-mind",
+  "author": "ines_dixit",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 8,
+  "comment": "On se regarde dans les yeux pendant dix secondes avant de poser un 23. Magique."
+ },
+ {
+  "game": "the-mind",
+  "author": "max_bluff",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 15,
+  "rating": 6,
+  "comment": "Original, mais on en fait le tour assez vite."
+ },
+ {
+  "game": "sky-team",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 10,
+  "comment": "Le meilleur jeu à deux de ces dernières années. Atterrir à Montréal, quelle tension."
+ },
+ {
+  "game": "sky-team",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 9,
+  "comment": "Joué en couple, on a crié de joie à l’atterrissage. Très accessible."
+ },
+ {
+  "game": "unlock",
+  "author": "camille_ludik",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 8,
+  "comment": "L’application fonctionne bien, les énigmes sont variées. Bonne soirée garantie."
+ },
+ {
+  "game": "unlock",
+  "author": "famille_randault",
+  "players": 3,
+  "level": "debutants",
+  "duration": 60,
+  "rating": 7,
+  "comment": "Les scénarios pour débutants sont parfaits avec des ados."
+ },
+ {
+  "game": "exit",
+  "author": "lea_boardgames",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Découper les cartes fait partie du plaisir. Énigmes très inventives."
+ },
+ {
+  "game": "exit",
+  "author": "bastien_meeple",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 7,
+  "comment": "À usage unique, mais on le donne ensuite à un ami."
+ },
+ {
+  "game": "spirit-island",
+  "author": "antoine_expert",
+  "players": 3,
+  "level": "experts",
+  "duration": 120,
+  "rating": 10,
+  "comment": "Le coop le plus riche qui existe. Inverser les rôles de colons est génial."
+ },
+ {
+  "game": "spirit-island",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "Difficile à apprendre, mais incroyablement satisfaisant."
+ },
+ {
+  "game": "sherlock",
+  "author": "ines_dixit",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 9,
+  "comment": "On joue vraiment aux détectives. Holmes nous humilie à chaque affaire."
+ },
+ {
+  "game": "sherlock",
+  "author": "toulon_meeple",
+  "players": 3,
+  "level": "experts",
+  "duration": 120,
+  "rating": 8,
+  "comment": "À faire en petit groupe, avec du temps devant soi."
+ },
+ {
+  "game": "mysterium",
+  "author": "ines_dixit",
+  "players": 5,
+  "level": "debutants",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Le fantôme qui ne peut pas parler, c’est génial. Très bonne ambiance."
+ },
+ {
+  "game": "mysterium",
+  "author": "nina_joue",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Le rôle du fantôme est épuisant, mais tout le monde veut essayer."
+ },
+ {
+  "game": "so-clover",
+  "author": "camille_ludik",
+  "players": 4,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Le meilleur jeu de mots coopératif. Les cartes pièges rendent fou."
+ },
+ {
+  "game": "so-clover",
+  "author": "jeanne_coop",
+  "players": 5,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Trouver un indice pour deux mots est un vrai défi. On adore."
+ },
+ {
+  "game": "gloomhaven-jaws",
+  "author": "antoine_expert",
+  "players": 4,
+  "level": "experts",
+  "duration": 120,
+  "rating": 9,
+  "comment": "La campagne nous a occupés tout l’hiver. Le tutoriel est très bien fait."
+ },
+ {
+  "game": "gloomhaven-jaws",
+  "author": "toulon_meeple",
+  "players": 3,
+  "level": "experts",
+  "duration": 120,
+  "rating": 8,
+  "comment": "Long à installer, mais chaque scénario est un petit casse-tête."
+ },
+ {
+  "game": "flash-point",
+  "author": "sophie_en_famille",
+  "players": 4,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Les enfants adorent jouer les pompiers. Le mode famille est parfait."
+ },
+ {
+  "game": "flash-point",
+  "author": "bastien_meeple",
+  "players": 5,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 7,
+  "comment": "Plus tendu en mode expert, avec les matières dangereuses."
+ },
+ {
+  "game": "forbidden-desert",
+  "author": "margaux_petitsjeux",
+  "players": 4,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Plus dur que L’Île Interdite, mais tout aussi beau. La tempête met la pression."
+ },
+ {
+  "game": "forbidden-desert",
+  "author": "jeanne_coop",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 8,
+  "comment": "La gestion de l’eau oblige vraiment à coopérer."
+ },
+ {
+  "game": "magic-maze",
+  "author": "nina_joue",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 15,
+  "rating": 8,
+  "comment": "On a fini par taper sur la table en silence pendant 3 minutes. Hilarant."
+ },
+ {
+  "game": "magic-maze",
+  "author": "yanis83",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 6,
+  "comment": "Stressant ! Pas pour tout le monde, mais quelle expérience."
+ },
+ {
+  "game": "micromacro",
+  "author": "ines_dixit",
+  "players": 3,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "On a passé deux heures le nez sur la carte. Aucune règle à expliquer."
+ },
+ {
+  "game": "micromacro",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Parfait pour un dimanche après-midi, avec un café."
+ },
+ {
+  "game": "paleo",
+  "author": "jeanne_coop",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 9,
+  "comment": "Un coop original, avec un vrai sentiment de survie. Les modules varient bien."
+ },
+ {
+  "game": "paleo",
+  "author": "bastien_meeple",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Très bon à deux, on se raconte notre tribu."
+ },
+ {
+  "game": "the-game",
+  "author": "lea_boardgames",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Simple et tendu : on se retient de dire des chiffres en permanence."
+ },
+ {
+  "game": "the-game",
+  "author": "nour_ludo",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 15,
+  "rating": 8,
+  "comment": "À deux, c’est très tactique. On n’a toujours pas posé les 98 cartes."
+ },
+ {
+  "game": "zombicide",
+  "author": "toulon_meeple",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 7,
+  "comment": "Défoulant à 6, avec beaucoup de dés. Peu de réflexion, beaucoup de fun."
+ },
+ {
+  "game": "zombicide",
+  "author": "yanis83",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 7,
+  "comment": "Les figurines sont superbes. Un peu long à la fin des scénarios."
+ },
+ {
+  "game": "andor",
+  "author": "sophie_en_famille",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 120,
+  "rating": 8,
+  "comment": "Notre premier jeu d’aventure avec les enfants. Le premier scénario est un tutoriel parfait."
+ },
+ {
+  "game": "andor",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "experts",
+  "duration": 120,
+  "rating": 7,
+  "comment": "Difficile, il faut optimiser chaque heure. Satisfaisant quand on gagne."
+ },
+ {
+  "game": "sushi-go",
+  "author": "margaux_petitsjeux",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 8,
+  "comment": "Le jeu de draft le plus simple. Les enfants comprennent tout de suite."
+ },
+ {
+  "game": "sushi-go",
+  "author": "nina_joue",
+  "players": 5,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Mignon et rapide, parfait pour démarrer une soirée."
+ },
+ {
+  "game": "camel-up",
+  "author": "camille_ludik",
+  "players": 6,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Les chameaux qui se portent les uns les autres, c’est génial. Très bruyant."
+ },
+ {
+  "game": "camel-up",
+  "author": "yanis83",
+  "players": 5,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Beaucoup de hasard, mais les paris rendent chaque lancer palpitant."
+ },
+ {
+  "game": "draftosaurus",
+  "author": "sophie_en_famille",
+  "players": 4,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 8,
+  "comment": "Les petits dinosaures en bois ont conquis nos enfants. Très rapide."
+ },
+ {
+  "game": "draftosaurus",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Fonctionne bien à deux, mais meilleur à 4."
+ },
+ {
+  "game": "point-salad",
+  "author": "lea_boardgames",
+  "players": 3,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "100 façons de marquer des points, mais simple à jouer."
+ },
+ {
+  "game": "point-salad",
+  "author": "nour_ludo",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Petit jeu de cartes efficace, idéal en apéritif."
+ },
+ {
+  "game": "zooloretto",
+  "author": "famille_randault",
+  "players": 4,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Un classique familial, les camions créent de bons choix."
+ },
+ {
+  "game": "zooloretto",
+  "author": "margaux_petitsjeux",
+  "players": 3,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Les enfants adorent remplir leurs enclos."
+ },
+ {
+  "game": "colt-express",
+  "author": "camille_ludik",
+  "players": 5,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Le train en 3D fait son effet. Les actions programmées créent des situations absurdes."
+ },
+ {
+  "game": "colt-express",
+  "author": "bastien_meeple",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Plus chaotique à 6, mais toujours très drôle."
+ },
+ {
+  "game": "takenoko",
+  "author": "sophie_en_famille",
+  "players": 4,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Le panda qui mange le bambou fait craquer les enfants."
+ },
+ {
+  "game": "takenoko",
+  "author": "chloe_cosy",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Un joli jeu familial, avec un peu de stratégie."
+ },
+ {
+  "game": "isle-of-cats",
+  "author": "chloe_cosy",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 9,
+  "comment": "Placer des chats comme un puzzle, c’est mon bonheur."
+ },
+ {
+  "game": "isle-of-cats",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 8,
+  "comment": "Le mode familial est parfait pour débuter."
+ },
+ {
+  "game": "cascadia",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Calme, joli, avec de vrais choix. Mon jeu cosy préféré."
+ },
+ {
+  "game": "cascadia",
+  "author": "famille_randault",
+  "players": 4,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Accessible aux enfants dès 10 ans."
+ },
+ {
+  "game": "cascadia",
+  "author": "karim_strat",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Plus profond qu’il n’y paraît, les objectifs changent tout."
+ },
+ {
+  "game": "alhambra",
+  "author": "hugo_trains",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 7,
+  "comment": "Un classique un peu daté, mais toujours plaisant."
+ },
+ {
+  "game": "alhambra",
+  "author": "famille_randault",
+  "players": 3,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 7,
+  "comment": "La gestion de l’argent est un bon exercice pour les enfants."
+ },
+ {
+  "game": "six-qui-prend",
+  "author": "clem_ludo",
+  "players": 8,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Le meilleur jeu à 8 ou plus. On rit à chaque carte posée."
+ },
+ {
+  "game": "six-qui-prend",
+  "author": "thom_toulon",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Faussement simple : les bons joueurs gagnent souvent."
+ },
+ {
+  "game": "skyjo",
+  "author": "sophie_en_famille",
+  "players": 5,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Le jeu le plus joué de la famille en vacances."
+ },
+ {
+  "game": "skyjo",
+  "author": "margaux_petitsjeux",
+  "players": 4,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Simple et addictif. Les enfants calculent sans s’en rendre compte."
+ },
+ {
+  "game": "qwirkle",
+  "author": "famille_randault",
+  "players": 4,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Parfait avec les grands-parents. Calme et réfléchi."
+ },
+ {
+  "game": "qwirkle",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "À deux, on fait de très beaux Qwirkles."
+ },
+ {
+  "game": "labyrinth",
+  "author": "margaux_petitsjeux",
+  "players": 3,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Le jeu de mon enfance, toujours aussi bien."
+ },
+ {
+  "game": "labyrinth",
+  "author": "sophie_en_famille",
+  "players": 4,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 6,
+  "comment": "Les enfants adorent, mais les parents s’en lassent vite."
+ },
+ {
+  "game": "cluedo",
+  "author": "famille_randault",
+  "players": 5,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 6,
+  "comment": "Un classique pour les enfants qui découvrent la déduction."
+ },
+ {
+  "game": "cluedo",
+  "author": "nour_ludo",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 5,
+  "comment": "Les déplacements aux dés sont pénibles. Préférez Sherlock."
+ },
+ {
+  "game": "king-of-tokyo",
+  "author": "yanis83",
+  "players": 5,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Les ados se battent pour Tokyo. Rapide et explosif."
+ },
+ {
+  "game": "king-of-tokyo",
+  "author": "margaux_petitsjeux",
+  "players": 4,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Parfait pour initier aux jeux de dés plus modernes."
+ },
+ {
+  "game": "bohnanza",
+  "author": "clem_ludo",
+  "players": 5,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 8,
+  "comment": "La négociation de haricots fait hurler de rire. Ne jamais trier sa main, quelle idée."
+ },
+ {
+  "game": "bohnanza",
+  "author": "lea_boardgames",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 7,
+  "comment": "Un peu long à 7, idéal à 4 ou 5."
+ },
+ {
+  "game": "heat",
+  "author": "hugo_trains",
+  "players": 6,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 9,
+  "comment": "La meilleure course de voitures en jeu de société. Chaque virage est tendu."
+ },
+ {
+  "game": "heat",
+  "author": "toulon_meeple",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 60,
+  "rating": 9,
+  "comment": "Accessible et très tactique. Les extensions ajoutent la météo et les championnats."
+ },
+ {
+  "game": "quacks",
+  "author": "famille_randault",
+  "players": 4,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Le stop-ou-encore qui fait crier tout le monde. Les enfants adorent."
+ },
+ {
+  "game": "quacks",
+  "author": "nina_joue",
+  "players": 3,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Les livres d’ingrédients changent chaque partie. Très rejouable."
+ },
+ {
+  "game": "harmonies",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Le nouveau Cascadia : calme, joli, malin. Joué tous les soirs pendant une semaine."
+ },
+ {
+  "game": "harmonies",
+  "author": "jeanne_coop",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 45,
+  "rating": 8,
+  "comment": "Facile à expliquer, avec un bon niveau de réflexion."
+ },
+ {
+  "game": "sea-salt-paper",
+  "author": "nina_joue",
+  "players": 2,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Petit jeu de cartes origami très malin. Parfait en terrasse."
+ },
+ {
+  "game": "sea-salt-paper",
+  "author": "thom_toulon",
+  "players": 4,
+  "level": "mixtes",
+  "duration": 30,
+  "rating": 8,
+  "comment": "Le moment « dernière chance » est très tendu."
+ },
+ {
+  "game": "pickomino",
+  "author": "clem_ludo",
+  "players": 5,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Les vers grillés font toujours rire. Bon jeu d’apéritif."
+ },
+ {
+  "game": "pickomino",
+  "author": "margaux_petitsjeux",
+  "players": 4,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Les enfants comprennent les probabilités sans le savoir."
+ },
+ {
+  "game": "rummikub",
+  "author": "famille_randault",
+  "players": 4,
+  "level": "debutants",
+  "duration": 60,
+  "rating": 7,
+  "comment": "Indémodable avec les grands-parents, qui nous battent toujours."
+ },
+ {
+  "game": "rummikub",
+  "author": "chloe_cosy",
+  "players": 2,
+  "level": "debutants",
+  "duration": 45,
+  "rating": 6,
+  "comment": "Un peu long à deux, mais toujours agréable."
+ },
+ {
+  "game": "machi-koro",
+  "author": "yanis83",
+  "players": 4,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Bonne introduction à la gestion, mais le hasard est fort."
+ },
+ {
+  "game": "machi-koro",
+  "author": "sophie_en_famille",
+  "players": 3,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 7,
+  "comment": "Les enfants adorent construire leur ville."
+ },
+ {
+  "game": "lucky-numbers",
+  "author": "margaux_petitsjeux",
+  "players": 3,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "Petit, rapide, malin. Parfait avant d’aller au lit."
+ },
+ {
+  "game": "lucky-numbers",
+  "author": "jeanne_coop",
+  "players": 2,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 7,
+  "comment": "À deux, on fait une partie en 10 minutes."
+ },
+ {
+  "game": "flip-7",
+  "author": "clem_ludo",
+  "players": 8,
+  "level": "debutants",
+  "duration": 30,
+  "rating": 9,
+  "comment": "Le jeu de la soirée à 8 : tout le monde crie à chaque carte."
+ },
+ {
+  "game": "flip-7",
+  "author": "thom_toulon",
+  "players": 5,
+  "level": "debutants",
+  "duration": 15,
+  "rating": 8,
+  "comment": "Simple comme un jeu de cartes classique, mais très addictif."
+ }
+]

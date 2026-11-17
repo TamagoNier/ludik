@@ -1,55 +1,156 @@
 # Ludik
 
-Le Letterboxd des jeux de société : trouver le bon jeu pour son groupe, et les règles
-qui vont avec.
+The Letterboxd of board games: find the right game for your group, with the
+rules that go with it.
 
-**Statut** : landing page de la bêta (jalon J3, 31/10/2026). MVP prévu le 18/12/2026.
+**Status**: Toulon beta (December 2026). MVP planned for 18/12/2026.
 
-## Démarrer
+## Run the whole project
+
+Ludik has two parts: the web app (React + Vite, repo root) and the API
+(NestJS + PostgreSQL, `api/`). Both must run for accounts, reviews, lists,
+moderation and events to work.
+
+### Prerequisites
+
+- Node.js 22 or newer (the API scripts use `node --env-file`)
+- Docker, for the local PostgreSQL database
+
+### First run
 
 ```bash
+# 1. Install the web app
 npm install
+
+# 2. Install and configure the API
+cd api
+npm install
+cp .env.example .env        # local defaults, nothing to change in development
+
+# 3. Start PostgreSQL (container "ludik-db", port 5432)
+npm run db:up
+
+# 4. Start the API on http://localhost:3001 (creates the tables on first start)
+npm run start:dev
+```
+
+In a second terminal:
+
+```bash
+# 5. Load the demo data: 23 accounts, ~220 reviews, ~110 community rules
+cd api
+npm run seed
+
+# 6. Start the web app on http://localhost:5173
+cd ..
 npm run dev
 ```
 
+Open http://localhost:5173: the home page links to the app (`/app`), which asks
+you to sign in or create an account.
+
+### Become an admin
+
+Create an account in the app, then, from `api/`:
+
+```bash
+npm run promote -- you@example.com
+```
+
+Sign out and back in: the **Modération** (reported posts) and **Événements**
+(home page event cards) screens appear in the header.
+
+### Demo accounts
+
+`npm run seed` creates accounts named after their pseudo, for example
+`clem_ludo@demo.ludik.test`, all with the password `ludik-demo-2026` (override
+it with `SEED_PASSWORD`). The seed is idempotent: it deletes and recreates only
+the `@demo.ludik.test` accounts and their posts. The list of pseudos is in
+`api/seed/users.json`.
+
+### Every day after that
+
+```bash
+cd api && npm run db:up && npm run start:dev   # terminal 1
+npm run dev                                    # terminal 2, repo root
+```
+
+`npm run db:down` (in `api/`) stops the database; data is kept in the
+`ludik-db-data` Docker volume.
+
 ## Scripts
 
-| Commande | Rôle |
+Web app (repo root):
+
+| Command | Purpose |
 |---|---|
-| `npm run dev` | Serveur de développement |
-| `npm run build` | Build de production |
+| `npm run dev` | Development server (port 5173) |
+| `npm run build` | Type check (`tsc --noEmit`) + production build |
 | `npm run lint` | Oxlint |
-| `npm run preview` | Prévisualiser le build |
+| `npm run preview` | Preview the production build |
+| `npm run covers` | Regenerate the box covers in `public/games/` |
+
+API (`api/`):
+
+| Command | Purpose |
+|---|---|
+| `npm run db:up` / `db:down` | Start / stop PostgreSQL in Docker |
+| `npm run start:dev` | API in watch mode (port 3001) |
+| `npm run build` / `start` | Production build / run |
+| `npm run seed` | Load the demo accounts, reviews and community rules |
+| `npm run promote -- <email>` | Give an account the admin role |
+
+The web app reads the API URL from `VITE_API_URL` (default
+`http://localhost:3001`). The API allows the origin set in `CORS_ORIGIN`
+(`api/.env`).
+
+## How it works
+
+- **Catalog**: ~105 games written by the team, in `src/data/catalog/`, with
+  official and short rule summaries in `src/data/rules/`. No external games
+  API (see D013 in `docs/decisions.md`).
+- **Community**: reviews, variants and short versions are published at once
+  and stored by the API. Any member can report a post with a written reason;
+  only reported posts reach the admin queue, where the admin keeps the post,
+  deletes it, or deletes it and bans the author.
+- **Lists**: every account has a Favoris list and can create its own lists.
+- **Events**: admins post event cards (date, place) shown on the home page.
 
 ## Structure
 
 ```
 src/
-  Landing.tsx                 page d'accueil (route /)
-  main.tsx                    routeur (createBrowserRouter)
-  components/landing/         sections de la landing (TSX)
-  components/app/             coquille de l'app et puces de filtre
-  pages/                      écrans du parcours (Écran 1 = Qui est là ?)
-  data/games.ts               jeux d'amorçage (mock, avant import BGG)
-  data/rules.ts               résumés de règles d'amorçage (Écran 3)
-  types/group.ts              configuration du groupe (Étape 1)
-  types/game.ts               fiches jeu, pertinence, filtres (Écran 2)
-  styles/tokens.css           design tokens (charte v1.0)
-  styles/landing.css          styles de la landing
-  styles/app.css              styles de l'application
-  index.css                   reset et base
-tsconfig.json                  TypeScript strict, noEmit (gate du build)
-docs/                          documentation distillée (voir docs/README.md)
-AGENTS.md                      contexte pour les agents IA
+  Landing.tsx                 home page (route /)
+  main.tsx                    router (createBrowserRouter)
+  components/landing/         home page sections
+  components/app/             app shell, chips, covers, report button
+  pages/                      app screens (/app/...)
+  data/catalog/               game catalog, by style
+  data/rules/                 rule summaries, by style
+  data/news.ts                beta news shown on the home page
+  data/covers.ts              optional real box photos
+  lib/api.ts                  API client
+  state/                      auth, app state, lists
+  styles/                     design tokens, home page and app styles
+public/games/                 generated box covers (npm run covers)
+tools/generate-covers.mjs     cover generator
+api/
+  src/auth, src/users         accounts and JWT auth
+  src/community               reviews, community rules, reports, moderation
+  src/lists                   personal lists
+  src/events                  home page events
+  seed/, tools/seed.mjs       demo data and its loader
+  tools/promote.mjs           admin promotion
+docs/                         product, design and decision docs (docs/README.md)
+AGENTS.md                     context for AI agents
 ```
 
 ## Documentation
 
-Tout le contexte produit, design et technique est dans `docs/` :
-périmètre MVP, parcours, charte, recherche utilisateur, décisions.
-Les documents d'origine ne sont pas versionnés.
+Product, design and technical context lives in `docs/`: MVP scope, user
+journeys, design system, user research, decisions.
 
-## Équipe
+## Team
 
-Egor Gututui (CEO, recherche) · Romain Clément (CTO, développement) ·
-Arthur Demoisson (CFO, modèle économique et partenariats). Équipe Chisinau, Toulon.
+Egor Gututui (CEO, research) · Romain Clément (CTO, development) ·
+Arthur Demoisson (CFO, business model and partnerships). Chisinau team, Toulon.

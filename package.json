@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "bgg:import": "node tools/bgg-import.mjs"
+    "covers": "node tools/generate-covers.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.46.0",

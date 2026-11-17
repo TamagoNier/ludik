@@ -1,4 +1,5 @@
 import { Dices } from 'lucide-react';
+import { Link } from 'react-router';
 
 export default function Navigation() {
   return (
@@ -15,12 +16,13 @@ export default function Navigation() {
 
         <nav className="nav__links" aria-label="Sommaire">
           <a href="#parcours">Comment ça marche</a>
-          <a href="#pourquoi">Pourquoi Ludik</a>
+          <a href="#actu">Actu</a>
+          <a href="#evenements">Événements</a>
         </nav>
 
-        <a className="btn btn--ghost btn--small" href="#waitlist">
-          Rejoindre la bêta
-        </a>
+        <Link className="btn btn--ghost btn--small" to="/app">
+          Ouvrir l’app
+        </Link>
       </div>
     </header>
   );

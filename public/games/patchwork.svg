@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="Patchwork">
+  <rect width="300" height="400" rx="18" fill="#4B4453"/>
+  <g opacity="0.55">
+    <polygon points="30.0,14.0 52.6,27.0 52.6,53.0 30.0,66.0 7.4,53.0 7.4,27.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="100.0,14.0 122.6,27.0 122.6,53.0 100.0,66.0 77.4,53.0 77.4,27.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="170.0,14.0 192.6,27.0 192.6,53.0 170.0,66.0 147.4,53.0 147.4,27.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="240.0,14.0 262.6,27.0 262.6,53.0 240.0,66.0 217.4,53.0 217.4,27.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="310.0,14.0 332.6,27.0 332.6,53.0 310.0,66.0 287.4,53.0 287.4,27.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="65.0,74.0 87.6,87.0 87.6,113.0 65.0,126.0 42.4,113.0 42.4,87.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="135.0,74.0 157.6,87.0 157.6,113.0 135.0,126.0 112.4,113.0 112.4,87.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="205.0,74.0 227.6,87.0 227.6,113.0 205.0,126.0 182.4,113.0 182.4,87.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="275.0,74.0 297.6,87.0 297.6,113.0 275.0,126.0 252.4,113.0 252.4,87.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="345.0,74.0 367.6,87.0 367.6,113.0 345.0,126.0 322.4,113.0 322.4,87.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="30.0,134.0 52.6,147.0 52.6,173.0 30.0,186.0 7.4,173.0 7.4,147.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="100.0,134.0 122.6,147.0 122.6,173.0 100.0,186.0 77.4,173.0 77.4,147.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="170.0,134.0 192.6,147.0 192.6,173.0 170.0,186.0 147.4,173.0 147.4,147.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="240.0,134.0 262.6,147.0 262.6,173.0 240.0,186.0 217.4,173.0 217.4,147.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="310.0,134.0 332.6,147.0 332.6,173.0 310.0,186.0 287.4,173.0 287.4,147.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="65.0,194.0 87.6,207.0 87.6,233.0 65.0,246.0 42.4,233.0 42.4,207.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="135.0,194.0 157.6,207.0 157.6,233.0 135.0,246.0 112.4,233.0 112.4,207.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="205.0,194.0 227.6,207.0 227.6,233.0 205.0,246.0 182.4,233.0 182.4,207.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="275.0,194.0 297.6,207.0 297.6,233.0 275.0,246.0 252.4,233.0 252.4,207.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="345.0,194.0 367.6,207.0 367.6,233.0 345.0,246.0 322.4,233.0 322.4,207.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="30.0,254.0 52.6,267.0 52.6,293.0 30.0,306.0 7.4,293.0 7.4,267.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="100.0,254.0 122.6,267.0 122.6,293.0 100.0,306.0 77.4,293.0 77.4,267.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="170.0,254.0 192.6,267.0 192.6,293.0 170.0,306.0 147.4,293.0 147.4,267.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="240.0,254.0 262.6,267.0 262.6,293.0 240.0,306.0 217.4,293.0 217.4,267.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="310.0,254.0 332.6,267.0 332.6,293.0 310.0,306.0 287.4,293.0 287.4,267.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="65.0,314.0 87.6,327.0 87.6,353.0 65.0,366.0 42.4,353.0 42.4,327.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="135.0,314.0 157.6,327.0 157.6,353.0 135.0,366.0 112.4,353.0 112.4,327.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="205.0,314.0 227.6,327.0 227.6,353.0 205.0,366.0 182.4,353.0 182.4,327.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="275.0,314.0 297.6,327.0 297.6,353.0 275.0,366.0 252.4,353.0 252.4,327.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="345.0,314.0 367.6,327.0 367.6,353.0 345.0,366.0 322.4,353.0 322.4,327.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="30.0,374.0 52.6,387.0 52.6,413.0 30.0,426.0 7.4,413.0 7.4,387.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="100.0,374.0 122.6,387.0 122.6,413.0 100.0,426.0 77.4,413.0 77.4,387.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="170.0,374.0 192.6,387.0 192.6,413.0 170.0,426.0 147.4,413.0 147.4,387.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="240.0,374.0 262.6,387.0 262.6,413.0 240.0,426.0 217.4,413.0 217.4,387.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+    <polygon points="310.0,374.0 332.6,387.0 332.6,413.0 310.0,426.0 287.4,413.0 287.4,387.0" fill="none" stroke="#5C5466" stroke-width="3"/>
+  </g>
+  <rect x="18" y="18" width="264" height="364" rx="12" fill="none" stroke="#FFFBF4" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="34" y="110" width="232" height="190" rx="14" fill="#4B4453" fill-opacity="0.92"/>
+  <g font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="150" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#E9E1D2" letter-spacing="2">STRATÉGIE</text>
+    <text x="150" y="215.0" text-anchor="middle" font-size="40" font-weight="800" fill="#FFFBF4" letter-spacing="-0.5">Patchwork</text>
+    <text x="150" y="352" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFBF4">2 joueurs · 30 min · 8+</text>
+  </g>
+  <circle cx="150" cy="326" r="3" fill="#F7755B"/>
+</svg>

@@ -1,5 +1,6 @@
 import {
   ConflictException,
+  ForbiddenException,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -49,6 +50,9 @@ export class AuthService {
     if (!user || !(await bcrypt.compare(dto.password, user.passwordHash))) {
       throw new UnauthorizedException('Email ou mot de passe incorrect.');
     }
+    if (user.banned) {
+      throw new ForbiddenException('Ce compte a été suspendu par la modération.');
+    }
     return this.issueTokens(user);
   }
 
@@ -63,7 +67,9 @@ export class AuthService {
       throw new UnauthorizedException('Session expirée, reconnecte-toi.');
     }
     const user = await this.usersService.findById(payload.sub);
-    if (!user) throw new UnauthorizedException('Session expirée, reconnecte-toi.');
+    if (!user || user.banned) {
+      throw new UnauthorizedException('Session expirée, reconnecte-toi.');
+    }
     return this.issueTokens(user);
   }
 

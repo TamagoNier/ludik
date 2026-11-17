@@ -17,7 +17,7 @@ export type GameMechanic =
 /** Ambiances de soirée pour les filtres de l'écran 2. */
 export type GameMood = 'soiree' | 'famille' | 'duo' | 'cosy' | 'reflexion' | 'tension';
 
-/** Fiche jeu de la base d'amorçage (l'import BGG vérifiera et complètera les ids). */
+/** A game of the local catalog (src/data/catalog), written by the team. */
 export interface BoardGame {
   id: string;
   title: string;
@@ -40,13 +40,6 @@ export interface BoardGame {
   socialProof: string;
   mechanics: GameMechanic[];
   moods: GameMood[];
-  /**
-   * Identifiant BoardGameGeek, vérifié via Wikidata (P2339) au 03/11/2026.
-   * L'import BGG complètera les fiches sans id (ex. Blanc Manger Coco).
-   */
-  bggId?: number;
-  /** Nom anglais utilisé par BGG, pour la vérification croisée de l'import. */
-  bggName?: string;
 }
 
 /** Avis d'un joueur, ancré sur la configuration du groupe de la partie (F04). */
@@ -59,6 +52,9 @@ export interface GameReview {
   comment: string;
   /** Pseudonyme communautaire, affiché en Violet. */
   author: string;
+  /** Set for posts stored by the API: they can be reported. */
+  id?: string;
+  authorId?: string;
 }
 
 /**
@@ -96,21 +92,15 @@ export const PUBLISHED_RULE_KIND_LABELS: Record<PublishedRuleKind, string> = {
   maison: 'Maison',
 };
 
-export interface RuleVariant {
-  kind: RuleVariantKind;
-  title: string;
-  summary: string;
-  /** Pseudo communautaire de l'auteur, affiché en Violet. */
-  credit: string;
-}
-
+/**
+ * Team-written rules of a game. Community short versions and variants are
+ * posts stored by the API, credited to their authors.
+ */
 export interface GameRules {
   /** Résumé officiel rédigé par l'équipe — jamais la copie du livret (D009). */
   officiel: string[];
-  /** Version courte pour débutants, créditée à son auteur. */
-  simplifie: { credit: string; steps: string[] };
-  /** Variantes de la communauté, créditées. */
-  variantes: RuleVariant[];
+  /** Short version for beginners, written by the team. */
+  simplifie: string[];
 }
 
 export const RULE_VARIANT_KIND_LABELS: Record<RuleVariantKind, string> = {
