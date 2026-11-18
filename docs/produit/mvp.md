@@ -39,6 +39,10 @@ N03 disponibilité 99 % · T03 CI + conteneurs.
 F12 actualités et événements partenaires · F13 premium (sans pub, stats) ·
 F14 affiliation boutiques.
 
+POC demo (18/11/2026, D014): F13 premium, F14 partner shops with QR codes,
+sponsored games, an ad slot and an admin revenue dashboard are simulated in the
+app, without payment.
+
 ### Won't (v1)
 
 F15 mise en relation entre joueurs — nécessite une masse critique.
@@ -74,6 +78,8 @@ O01 charte graphique · O02 charte communautaire et procédure de modération.
 - Coûts année 1 : 400 à 850 € (VPS 25-35 €/mois, domaine 15-30 €/an).
 - Revenus : pub, premium 2,99 €/mois, mise en avant éditeurs, événements, affiliation.
 - Seuil : ~35 abonnés premium couvrent l'infrastructure.
+  Corrected 18/11/2026: after 20 % VAT and card fees (1.5 % + 0.25 €), a
+  subscriber brings ~2.20 € a month, so ~46 subscribers cover 100 €/month.
 
 ## Stack validée
 

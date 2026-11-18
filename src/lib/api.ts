@@ -2,11 +2,16 @@
 
 export type UserRole = 'member' | 'admin';
 
+/** Subscription plan. POC: premium is simulated, no payment is taken. */
+export type UserPlan = 'free' | 'premium';
+
 export interface PublicUser {
   id: string;
   email: string;
   pseudo: string;
   role: UserRole;
+  plan: UserPlan;
+  premiumSince: string | null;
   createdAt: string;
 }
 
@@ -333,4 +338,61 @@ export function formatEventDate(iso: string): string {
     .toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
     .replace(':', ' h ');
   return `${day} · ${time}`;
+}
+
+/* ----- Business model demo: metrics, premium, revenue summary ------------- */
+
+export type MetricType =
+  | 'qr_scan'
+  | 'shop_click'
+  | 'ad_view'
+  | 'ad_click'
+  | 'sponsor_view'
+  | 'sponsor_click'
+  | 'premium_start'
+  | 'premium_cancel';
+
+export interface MetricInput {
+  type: Exclude<MetricType, 'premium_start' | 'premium_cancel'>;
+  gameId?: string;
+  shopId?: string;
+  adId?: string;
+}
+
+/** Fire and forget: a lost measurement must never break the screen. */
+export function track(metric: MetricInput): void {
+  void request<null>('/metrics', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(metric),
+  }).catch(() => undefined);
+}
+
+/** Simulated subscription: switches the plan, no payment. */
+export function startPremium(): Promise<PublicUser> {
+  return authed<PublicUser>('/me/premium', { method: 'POST' });
+}
+
+export function cancelPremium(): Promise<PublicUser> {
+  return authed<PublicUser>('/me/premium', { method: 'DELETE' });
+}
+
+export interface ClickStats {
+  id: string;
+  views: number;
+  clicks: number;
+}
+
+export interface MetricsSummary {
+  days: number;
+  totals: Record<MetricType, number>;
+  premiumSubscribers: number;
+  /** views = QR scans, clicks = clicks from game pages. */
+  shops: ClickStats[];
+  sponsored: ClickStats[];
+  ads: ClickStats[];
+}
+
+export function fetchMetricsSummary(days = 30): Promise<MetricsSummary> {
+  return authed<MetricsSummary>(`/admin/metrics/summary?days=${days}`);
 }

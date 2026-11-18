@@ -87,3 +87,15 @@ Ludik se désolidarise de BGG : le script `tools/bgg-import.mjs` et les champs
 `src/data/rules/` (toujours des résumés, D009). Les avis, variantes et versions
 courtes de la communauté sont des posts de l'API ; des comptes, avis et variantes
 de démonstration se chargent avec `npm run seed` (dossier `api/`).
+
+## D014 — Simulated business model in the POC (18/11/2026)
+
+The POC demonstrates the revenue streams of the business plan without taking
+any money or calling any outside service: Premium switches a flag on the
+account (`/app/premium`), ads come from made-up advertisers, shop links and ad
+clicks show a demo message instead of leaving the app. Every view, click, QR
+scan and plan change is stored in the API's `metrics` table; the admin screen
+`/app/revenus` estimates revenue from these counts and the hypotheses in
+`src/data/revenueAssumptions.ts`. A sponsored game is shown only when the group
+can play it (player count and time available), at most one per results page.
+

@@ -7,6 +7,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { UsersService, toPublicUser, type PublicUser } from '../users/users.service';
+import type { User } from '../users/user.entity';
 import { LoginDto, PASSWORD_MIN, RegisterDto } from './dto/auth.dto';
 
 /** Charge utile d'un jeton : identifiant de compte, plus rien d'autre. */
@@ -73,23 +74,11 @@ export class AuthService {
     return this.issueTokens(user);
   }
 
-  private async issueTokens(user: {
-    id: string;
-    email: string;
-    pseudo: string;
-    role: string;
-    createdAt: Date;
-  }): Promise<AuthPayload> {
+  private async issueTokens(user: User): Promise<AuthPayload> {
     const payload: TokenPayload = { sub: user.id };
     const secret = this.signSecret();
     return {
-      user: {
-        id: user.id,
-        email: user.email,
-        pseudo: user.pseudo,
-        role: user.role as 'member' | 'admin',
-        createdAt: user.createdAt,
-      },
+      user: toPublicUser(user),
       accessToken: await this.jwtService.signAsync(payload, {
         secret,
         expiresIn: `${this.accessMinutes()}m`,

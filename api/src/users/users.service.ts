@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from './user.entity';
+import { User, type UserPlan } from './user.entity';
 
 /** Représentation publique d'un compte : jamais de hash sortie de l'API. */
 export interface PublicUser {
@@ -9,6 +9,8 @@ export interface PublicUser {
   email: string;
   pseudo: string;
   role: 'member' | 'admin';
+  plan: UserPlan;
+  premiumSince: Date | null;
   createdAt: Date;
 }
 
@@ -18,6 +20,8 @@ export function toPublicUser(user: User): PublicUser {
     email: user.email,
     pseudo: user.pseudo,
     role: user.role,
+    plan: user.plan,
+    premiumSince: user.premiumSince,
     createdAt: user.createdAt,
   };
 }
@@ -47,5 +51,18 @@ export class UsersService {
       pseudo,
     });
     return this.users.save(user);
+  }
+
+  /** Simulated subscription: switches the plan, no payment involved. */
+  async setPlan(id: string, plan: UserPlan): Promise<User | null> {
+    const user = await this.findById(id);
+    if (!user) return null;
+    user.plan = plan;
+    user.premiumSince = plan === 'premium' ? new Date() : null;
+    return this.users.save(user);
+  }
+
+  countPremium(): Promise<number> {
+    return this.users.count({ where: { plan: 'premium', banned: false } });
   }
 }

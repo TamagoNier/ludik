@@ -66,7 +66,8 @@ Sign out and back in: the **Modération** (reported posts) and **Événements**
 `clem_ludo@demo.ludik.test`, all with the password `ludik-demo-2026` (override
 it with `SEED_PASSWORD`). The seed is idempotent: it deletes and recreates only
 the `@demo.ludik.test` accounts and their posts. The list of pseudos is in
-`api/seed/users.json`.
+`api/seed/users.json`. It also makes 7 of them Premium and adds 30 days of
+demo measurements, so the revenue dashboard is not empty.
 
 ### Every day after that
 
@@ -97,7 +98,7 @@ API (`api/`):
 | `npm run db:up` / `db:down` | Start / stop PostgreSQL in Docker |
 | `npm run start:dev` | API in watch mode (port 3001) |
 | `npm run build` / `start` | Production build / run |
-| `npm run seed` | Load the demo accounts, reviews and community rules |
+| `npm run seed` | Load the demo accounts, reviews, community rules and measurements |
 | `npm run promote -- <email>` | Give an account the admin role |
 
 The web app reads the API URL from `VITE_API_URL` (default
@@ -115,6 +116,17 @@ The web app reads the API URL from `VITE_API_URL` (default
   deletes it, or deletes it and bans the author.
 - **Lists**: every account has a Favoris list and can create its own lists.
 - **Events**: admins post event cards (date, place) shown on the home page.
+- **Business model (demo, no payment, D014)**:
+  - `/app/premium` switches the account to Premium (no ads, collection
+    statistics at `/app/stats`) and back.
+  - Results show at most one sponsored game, only if the group can play it,
+    and one ad slot for free accounts.
+  - Game pages list the Toulon partner shops that stock the game.
+    `/qr/<shop>/<game>` is the link to print as a QR code on a box: it counts
+    the scan and opens the game page.
+  - Admins see `/app/revenus`: measurements of the last 30 days, revenue
+    estimated from `src/data/revenueAssumptions.ts`, the Premium break-even
+    point and a QR link builder.
 
 ## Structure
 

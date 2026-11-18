@@ -15,6 +15,10 @@ import OnboardingScreen from './pages/OnboardingScreen';
 import ModerationScreen from './pages/ModerationScreen';
 import EventsAdminScreen from './pages/EventsAdminScreen';
 import AuthScreen from './pages/AuthScreen';
+import QrRedirect from './pages/QrRedirect';
+import PremiumScreen from './pages/PremiumScreen';
+import StatsScreen from './pages/StatsScreen';
+import RevenueScreen from './pages/RevenueScreen';
 import RequireAuth from './components/app/RequireAuth';
 import RequireAdmin from './components/app/RequireAdmin';
 import { AuthProvider } from './state/auth';
@@ -22,6 +26,7 @@ import { AuthProvider } from './state/auth';
 const router = createBrowserRouter([
   { path: '/', element: <Landing /> },
   { path: '/app/connexion', element: <AuthScreen /> },
+  { path: '/qr/:shopId/:gameId', element: <QrRedirect /> },
   {
     path: '/app',
     element: (
@@ -35,6 +40,8 @@ const router = createBrowserRouter([
       { path: 'jeu/:gameId', element: <GameScreen /> },
       { path: 'listes', element: <ListsScreen /> },
       { path: 'onboarding', element: <OnboardingScreen /> },
+      { path: 'premium', element: <PremiumScreen /> },
+      { path: 'stats', element: <StatsScreen /> },
       {
         path: 'moderation',
         element: (
@@ -48,6 +55,14 @@ const router = createBrowserRouter([
         element: (
           <RequireAdmin>
             <EventsAdminScreen />
+          </RequireAdmin>
+        ),
+      },
+      {
+        path: 'revenus',
+        element: (
+          <RequireAdmin>
+            <RevenueScreen />
           </RequireAdmin>
         ),
       },

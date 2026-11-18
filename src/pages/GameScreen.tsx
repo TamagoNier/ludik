@@ -26,6 +26,7 @@ import { ApiError, fetchReviews, postReview, type ApiReview } from '../lib/api';
 import type { GameReview } from '../types/game';
 import type { GroupConfig as Config } from '../types/group';
 import GameCover from '../components/app/GameCover';
+import WhereToBuy from '../components/app/WhereToBuy';
 
 function fromApi(review: ApiReview): GameReview {
   return {
@@ -197,6 +198,8 @@ export default function GameScreen() {
           </p>
         )}
       </div>
+
+      <WhereToBuy gameId={game.id} />
 
       <div className="game__section">
         <h2 className="game__section-title">Tags</h2>

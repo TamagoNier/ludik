@@ -12,8 +12,10 @@ import { ListsModule } from './lists/lists.module';
 import { GameList } from './lists/game-list.entity';
 import { EventsModule } from './events/events.module';
 import { LudikEvent } from './events/event.entity';
+import { MetricsModule } from './metrics/metrics.module';
+import { Metric } from './metrics/metric.entity';
 
-/** API root: accounts, community posts and moderation, lists, events. */
+/** API root: accounts, community posts and moderation, lists, events, metrics. */
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -25,7 +27,7 @@ import { LudikEvent } from './events/event.entity';
           'postgres://ludik:ludik@localhost:5432/ludik',
         // Dev : le schéma suit les entités. Passer à false en production.
         synchronize: true,
-        entities: [User, Review, RulePost, Report, GameList, LudikEvent],
+        entities: [User, Review, RulePost, Report, GameList, LudikEvent, Metric],
         logging: false,
       }),
     }),
@@ -34,6 +36,7 @@ import { LudikEvent } from './events/event.entity';
     CommunityModule,
     ListsModule,
     EventsModule,
+    MetricsModule,
   ],
 })
 export class AppModule {}
